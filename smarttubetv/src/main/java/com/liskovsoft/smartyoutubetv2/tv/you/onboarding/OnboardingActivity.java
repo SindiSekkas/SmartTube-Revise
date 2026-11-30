@@ -3,7 +3,6 @@ package com.liskovsoft.smartyoutubetv2.tv.you.onboarding;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
@@ -15,6 +14,7 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.browse.BrowseActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.signin.SignInScreen;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.TopBarView;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 
 /**
@@ -68,8 +68,20 @@ public class OnboardingActivity extends MotherActivity {
         }
     }
 
+    /** The step on screen fades out first; if steps change again meanwhile, the last one wins. */
     private void showStep(int step) {
         mStep = step;
+        View current = mContent.getChildAt(0);
+
+        if (current == null) {
+            swapStep();
+        } else {
+            YouMotion.fadeOut(current, this::swapStep);
+        }
+    }
+
+    private void swapStep() {
+        int step = mStep;
         mContent.removeAllViews();
 
         View view;
@@ -90,12 +102,7 @@ public class OnboardingActivity extends MotherActivity {
 
         mContent.addView(view);
         view.requestFocus();
-        view.setAlpha(0);
-        view.animate()
-                .alpha(1)
-                .setDuration(getResources().getInteger(R.integer.you_anim_panel))
-                .setInterpolator(new DecelerateInterpolator())
-                .start();
+        YouMotion.fadeIn(view);
     }
 
     private View inflate(int layout) {
@@ -121,7 +128,8 @@ public class OnboardingActivity extends MotherActivity {
     private final WelcomeView.Listener mWelcomeListener = new WelcomeView.Listener() {
         @Override
         public void onLanguageChanged() {
-            recreate();
+            // The screen comes back in the new language and fades in like any step.
+            YouMotion.fadeOut(mContent.getChildAt(0), OnboardingActivity.this::recreate);
         }
 
         @Override

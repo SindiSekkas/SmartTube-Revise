@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- YouMotion.setShown: whether the view is heading to shown or hidden while it fades -->
+    <item name="you_motion_shown" type="id" />
+</resources>
