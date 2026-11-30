@@ -7,7 +7,6 @@ import android.text.format.Formatter;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -18,6 +17,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AppUpdatePre
 import com.liskovsoft.smartyoutubetv2.common.app.views.AppUpdateView;
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 
@@ -37,13 +37,7 @@ public class UpdateActivity extends MotherActivity implements AppUpdateView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.you_system_update);
 
-        View root = findViewById(R.id.you_system_update);
-        root.setAlpha(0);
-        root.animate()
-                .alpha(1)
-                .setDuration(getResources().getInteger(R.integer.you_anim_panel))
-                .setInterpolator(new DecelerateInterpolator())
-                .start();
+        YouMotion.fadeIn(findViewById(R.id.you_system_update));
 
         mPresenter = AppUpdatePresenter.instance(this);
         findViewById(R.id.you_system_update_install).setOnClickListener(v -> mPresenter.installUpdate());

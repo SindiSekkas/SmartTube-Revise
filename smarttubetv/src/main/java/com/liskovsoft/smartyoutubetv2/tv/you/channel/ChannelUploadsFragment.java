@@ -15,6 +15,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.ChannelUploadsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ChannelUploadsView;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -145,5 +146,6 @@ public class ChannelUploadsFragment extends Fragment implements ChannelUploadsVi
         mPlaylistPage = null;
         mContainer.removeAllViews();
         LayoutInflater.from(getContext()).inflate(layoutResId, mContainer, true);
+        YouMotion.fadeIn(mContainer.getChildAt(0));
     }
 }

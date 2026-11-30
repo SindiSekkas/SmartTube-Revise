@@ -23,6 +23,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.adapter.VideoGroupObjectAdapter;
 import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.GridFragmentHelper;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 
 import java.util.ArrayList;
@@ -272,6 +273,7 @@ public class ChannelPage implements ChannelView, ChannelUploadsView {
         mGrid.setNumColumns(mColumns);
         mCardGrid.setAdapter(adapter, shorts ? ViewUtil.GRID_SCROLL_CONTINUE_NUM * 2 : ViewUtil.GRID_SCROLL_CONTINUE_NUM);
         mGrid.setSelectedPosition(0);
+        YouMotion.fadeIn(mGrid);
         mSorting.setShown(index == 0);
         updateSkeleton();
     }
@@ -327,7 +329,7 @@ public class ChannelPage implements ChannelView, ChannelUploadsView {
 
     private void updateSkeleton() {
         boolean empty = mCardGrid.getAdapter() == null || mCardGrid.getAdapter().size() == 0;
-        mSkeleton.setVisibility(mLoading && empty ? View.VISIBLE : View.GONE);
+        YouMotion.setShown(mSkeleton, mLoading && empty);
     }
 
     private void updateCollapse() {

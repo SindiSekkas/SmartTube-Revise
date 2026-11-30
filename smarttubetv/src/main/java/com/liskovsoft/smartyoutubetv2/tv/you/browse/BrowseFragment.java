@@ -36,6 +36,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.browse.interfaces.VideoSection;
 import com.liskovsoft.smartyoutubetv2.tv.you.settings.SettingsLauncher;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.TopBarView;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 
 import java.util.ArrayList;
@@ -250,8 +251,8 @@ public class BrowseFragment extends Fragment implements BrowseView {
         }
 
         changeContent(() -> {
-            mError.setVisibility(View.GONE);
-            ((View) mPane).setVisibility(View.VISIBLE);
+            YouMotion.setShown(mError, false);
+            revealPane((View) mPane);
             mPane.update(group);
         });
     }
@@ -290,7 +291,7 @@ public class BrowseFragment extends Fragment implements BrowseView {
 
         changeContent(() -> {
             bindError(data);
-            mError.setVisibility(View.VISIBLE);
+            YouMotion.setShown(mError, true);
             if (mPane != null) {
                 ((View) mPane).setVisibility(View.GONE);
             }
@@ -335,12 +336,11 @@ public class BrowseFragment extends Fragment implements BrowseView {
             showPane(section);
             mSkeleton.build(section.getType(), isHome(section), rowGap(section));
 
-            if (section.getType() == BrowseSection.TYPE_ERROR) {
+            boolean error = section.getType() == BrowseSection.TYPE_ERROR;
+            if (error) {
                 bindError((ErrorFragmentData) section.getData());
-                mError.setVisibility(View.VISIBLE);
-            } else {
-                mError.setVisibility(View.GONE);
             }
+            YouMotion.setShown(mError, error);
         });
         mPresenter.onSectionFocused(section.getId());
     }
@@ -380,11 +380,19 @@ public class BrowseFragment extends Fragment implements BrowseView {
         }
 
         if (pane != null) {
-            pane.setVisibility(View.VISIBLE);
+            revealPane(pane);
         }
 
         mPane = (VideoSection) pane;
         mPaneType = type;
+    }
+
+    /** A pane that comes back after another one or after an error fades in; an open pane stays as it is. */
+    private static void revealPane(View pane) {
+        if (pane.getVisibility() != View.VISIBLE) {
+            pane.setVisibility(View.VISIBLE);
+            YouMotion.fadeIn(pane);
+        }
     }
 
     private View createPane(int type) {
@@ -432,7 +440,7 @@ public class BrowseFragment extends Fragment implements BrowseView {
             return false;
         }
 
-        if (mError.getVisibility() == View.VISIBLE) {
+        if (YouMotion.isShown(mError)) {
             return mErrorAction.getVisibility() == View.VISIBLE && mErrorAction.requestFocus();
         }
 
@@ -457,11 +465,11 @@ public class BrowseFragment extends Fragment implements BrowseView {
 
     /** Placeholders while the section is empty, a quiet spinner in the corner while it appends. */
     private void updateState() {
-        boolean error = mError.getVisibility() == View.VISIBLE;
+        boolean error = YouMotion.isShown(mError);
         boolean empty = mPane == null || mPane.isEmpty();
 
-        mSkeleton.setVisibility(mIsLoading && empty && !error ? View.VISIBLE : View.GONE);
-        mLoading.setVisibility(mIsLoading && !empty && !error ? View.VISIBLE : View.GONE);
+        YouMotion.setShown(mSkeleton, mIsLoading && empty && !error);
+        YouMotion.setShown(mLoading, mIsLoading && !empty && !error);
     }
 
     private void bindError(ErrorFragmentData data) {

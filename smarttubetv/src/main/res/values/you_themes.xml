@@ -5,6 +5,13 @@
     that still come from Leanback (windows, progress bars, dialogs).
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Screen transitions of every scheme (styles.xml): the new screen fades in over the old one and back. -->
+    <style name="you_screen_animations">
+        <item name="android:activityOpenEnterAnimation">@anim/you_screen_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/you_screen_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/you_screen_hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/you_screen_exit</item>
+    </style>
     <style name="App.Theme.You.Player" parent="App.Theme.DarkGrey.Player">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="playbackProgressPrimaryColor">@color/you_accent</item>

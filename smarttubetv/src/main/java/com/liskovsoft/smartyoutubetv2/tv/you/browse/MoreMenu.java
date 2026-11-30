@@ -5,7 +5,6 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
@@ -14,6 +13,7 @@ import androidx.core.content.ContextCompat;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.BrowseSection;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 
@@ -38,7 +38,7 @@ final class MoreMenu {
     }
 
     boolean isShown() {
-        return mPanel.getVisibility() == View.VISIBLE;
+        return YouMotion.isShown(mPanel);
     }
 
     /** Opens the menu under the "More" tab, focused on the open section if it is one of them. */
@@ -68,15 +68,10 @@ final class MoreMenu {
 
         keepFocusInside();
         placeUnder(anchor);
-        mPanel.setVisibility(View.VISIBLE);
-        mPanel.setAlpha(0);
+        // It fades in and settles down from just above, under the tab it drops from.
         mPanel.setTranslationY(-YouViews.dp(mPanel.getContext(), 4));
-        mPanel.animate()
-                .alpha(1)
-                .translationY(0)
-                .setDuration(mPanel.getResources().getInteger(R.integer.you_anim_panel))
-                .setInterpolator(new DecelerateInterpolator())
-                .start();
+        YouMotion.setShown(mPanel, true);
+        mPanel.animate().translationY(0);
         focus.requestFocus();
     }
 
@@ -86,8 +81,7 @@ final class MoreMenu {
             return;
         }
 
-        mPanel.animate().cancel();
-        mPanel.setVisibility(View.GONE);
+        YouMotion.setShown(mPanel, false);
 
         if (mAnchor != null) {
             mAnchor.requestFocus();

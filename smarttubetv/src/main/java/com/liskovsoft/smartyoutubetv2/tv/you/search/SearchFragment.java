@@ -40,6 +40,7 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.common.LeanbackActivity;
 import com.liskovsoft.smartyoutubetv2.tv.you.channel.FaceSpan;
 import com.liskovsoft.smartyoutubetv2.tv.you.channel.PageChrome;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 
 import java.util.List;
@@ -215,8 +216,8 @@ public class SearchFragment extends Fragment implements SearchView {
             return;
         }
 
-        mNothing.setVisibility(View.GONE);
-        mSkeleton.setVisibility(View.GONE);
+        YouMotion.setShown(mNothing, false);
+        YouMotion.setShown(mSkeleton, false);
 
         if (mFocusResults) {
             mFocusResults = false;
@@ -227,7 +228,7 @@ public class SearchFragment extends Fragment implements SearchView {
     @Override
     public void clearSearch() {
         mResults.clear();
-        mNothing.setVisibility(View.GONE);
+        YouMotion.setShown(mNothing, false);
     }
 
     @Override
@@ -259,11 +260,11 @@ public class SearchFragment extends Fragment implements SearchView {
         mHandler.post(() -> {
             boolean finished = mLoading && !show;
             mLoading = show;
-            mSkeleton.setVisibility(show && mResults.isEmpty() ? View.VISIBLE : View.GONE);
+            YouMotion.setShown(mSkeleton, show && mResults.isEmpty());
 
             if (finished && mResults.isEmpty() && !TextUtils.isEmpty(mSubmittedQuery)) {
                 mNothingTitle.setText(getString(R.string.you_search_nothing_found, mSubmittedQuery));
-                mNothing.setVisibility(View.VISIBLE);
+                YouMotion.setShown(mNothing, true);
             }
         });
     }

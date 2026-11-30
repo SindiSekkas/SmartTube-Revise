@@ -26,6 +26,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.VideoMe
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 
 import java.util.ArrayList;
@@ -169,6 +170,7 @@ public final class PanelFactory {
         tabs.setListener(index -> {
             tabs.select(index);
             grid.setAdapter(index == 0 ? comments : description);
+            YouMotion.fadeIn(grid);
         });
     }
 

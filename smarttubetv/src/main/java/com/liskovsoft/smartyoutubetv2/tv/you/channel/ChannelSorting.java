@@ -15,6 +15,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.sharedutils.rx.RxHelper;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
@@ -73,7 +74,7 @@ public class ChannelSorting {
     }
 
     private void updateVisibility() {
-        mSegments.setVisibility(mShown && mAvailable ? View.VISIBLE : View.GONE);
+        YouMotion.setShown(mSegments, mShown && mAvailable);
     }
 
     private void showOptions(List<MediaGroup> options) {

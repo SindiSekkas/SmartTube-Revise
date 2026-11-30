@@ -36,8 +36,8 @@
         <item name="android:colorAccent" tools:targetApi="21">@color/fastlane_background</item>
         <item name="itemsVerticalGridStyle">@style/GridViewStyle</item>
         <item name="rowHorizontalGridStyle">@style/RowViewStyle</item>
-        <!-- Disable activity transition animations -->
-        <item name="android:windowAnimationStyle">@null</item>
+        <!-- Screens fade into each other (you_screen_*.xml) -->
+        <item name="android:windowAnimationStyle">@style/you_screen_animations</item>
         <!-- Make activity fullscreen -->
         <item name="android:windowFullscreen">true</item>
         <!-- Overlay bottom bar (can't hide it from styles) -->
@@ -59,8 +59,8 @@
         <item name="itemsVerticalGridStyle">@style/GridViewStyle</item>
         <item name="rowHorizontalGridStyle">@style/RowViewStyle</item>
         <item name="headersVerticalGridStyle">@style/BrowseHeaderStyle</item>
-        <!-- Disable activity transition animations -->
-        <item name="android:windowAnimationStyle">@null</item>
+        <!-- Screens fade into each other (you_screen_*.xml) -->
+        <item name="android:windowAnimationStyle">@style/you_screen_animations</item>
         <!-- Make activity fullscreen -->
         <item name="android:windowFullscreen">true</item>
         <!-- Overlay bottom bar (can't hide it from styles) -->
@@ -72,8 +72,8 @@
     <style name="App.Theme.Leanback.GuidedStep" parent="Theme.Leanback.GuidedStep">
         <item name="android:windowBackground">@color/shelf_background_dark</item>
         <item name="shelfBackground">@color/shelf_background_dark</item>
-        <!-- Disable activity transition animations -->
-        <item name="android:windowAnimationStyle">@null</item>
+        <!-- Screens fade into each other (you_screen_*.xml) -->
+        <item name="android:windowAnimationStyle">@style/you_screen_animations</item>
         <!-- Make activity fullscreen -->
         <item name="android:windowFullscreen">true</item>
         <!-- Overlay bottom bar (can't hide it from styles) -->
