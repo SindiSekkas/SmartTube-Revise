@@ -1,14 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
+<!--
+    Scrims behind the player controls, Player.dc.html: 160 dp from the top behind the title and
+    280 dp from the bottom behind the seek bar and the buttons (the screen is 540 dp high).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="380dp">
         <shape>
             <gradient
-                android:angle="90"
-                android:centerY="0.2"
-                android:startColor="#E6000000"
-                android:centerColor="#E6000000"
-                android:endColor="#00000000"
+                android:angle="270"
+                android:endColor="#000D0E10"
+                android:startColor="#E00D0E10"
                 android:type="linear" />
         </shape>
     </item>
-</selector>
+    <item android:top="260dp">
+        <shape>
+            <gradient
+                android:angle="90"
+                android:centerColor="#F00D0E10"
+                android:centerY="0.3"
+                android:endColor="#000D0E10"
+                android:startColor="#F00D0E10"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

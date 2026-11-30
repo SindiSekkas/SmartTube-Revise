@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Browse screen, Main.dc.html: the top bar over the feed of the open section. The feed panes are added
+    in code; the loading placeholders and the error panel of States.dc.html share their place.
+-->
+<com.liskovsoft.smartyoutubetv2.tv.you.browse.BrowseLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg">
+
+    <FrameLayout
+        android:id="@+id/you_browse_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/you_browse_content_top">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.browse.SkeletonView
+            android:id="@+id/you_browse_skeleton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/you_browse_error"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/you_browse_error_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/you_browse_state_icon"
+                android:importantForAccessibility="no"
+                android:padding="11dp" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_browse_error_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxWidth="440dp"
+                android:maxLines="2"
+                android:textColor="@color/you_text"
+                android:textSize="15sp"
+                app:youFont="bodyBold" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_browse_error_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxWidth="440dp"
+                android:maxLines="6"
+                android:textColor="@color/you_text_secondary"
+                android:textSize="10.5sp" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_browse_error_action"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/you_btn_primary"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:textColor="@color/you_on_accent"
+                android:textSize="10.5sp"
+                app:youFont="bodyExtraBold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <include
+        android:id="@+id/you_browse_top_bar"
+        layout="@layout/you_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:layout_marginLeft="56dp"
+        android:layout_marginTop="@dimen/you_browse_top_bar_top"
+        android:layout_marginRight="56dp" />
+
+    <ProgressBar
+        android:id="@+id/you_browse_loading"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:indeterminateTint="@color/you_text_caption"
+        android:visibility="gone"
+        tools:targetApi="21" />
+
+    <LinearLayout
+        android:id="@+id/you_browse_more"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/you_browse_more_bg"
+        android:minWidth="140dp"
+        android:orientation="vertical"
+        android:padding="3dp"
+        android:visibility="gone" />
+</com.liskovsoft.smartyoutubetv2.tv.you.browse.BrowseLayout>

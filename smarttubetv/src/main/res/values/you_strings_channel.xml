@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Channel, playlist and uploads screens (Channel.dc.html, Playlist.dc.html). -->
+<resources>
+    <string name="you_channel_back">Back</string>
+    <string name="you_channel_subscribe">Subscribe</string>
+    <string name="you_channel_subscribed">Subscribed</string>
+    <string name="you_channel_notifications">Notifications</string>
+    <string name="you_channel_card_eyebrow">CHANNEL</string>
+    <string name="you_playlist_play_all">Play all</string>
+    <string name="you_playlist_shuffle">Shuffle</string>
+    <plurals name="you_playlist_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <string name="you_playlist_hours_minutes">%1$d h %2$d min</string>
+    <string name="you_playlist_minutes">%d min</string>
+</resources>

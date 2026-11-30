@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Title of a suggestion row, PlayerUpNext.dc.html, or of the playing playlist with its position,
+    PlayerQueue.dc.html. The top padding is the 28 dp gap to the row above; the bottom padding
+    leaves 12 dp to the thumbnails, which start 5 dp inside their cards.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="true"
+    android:orientation="horizontal"
+    android:paddingLeft="56dp"
+    android:paddingTop="28dp"
+    android:paddingRight="56dp"
+    android:paddingBottom="7dp">
+
+    <androidx.leanback.widget.RowHeaderView
+        android:id="@+id/row_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/you_text_caption"
+        android:textSize="12sp" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/row_header_description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:maxLines="1"
+        android:textColor="@color/you_text_caption"
+        android:textSize="11sp" />
+</LinearLayout>

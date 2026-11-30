@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Section label above a group of options, with an optional value on the right. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="5dp">
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/you_text_caption"
+        android:textSize="9.5sp"
+        app:youFont="bodySemibold" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:maxLines="1"
+        android:textColor="@color/you_text_secondary"
+        android:textSize="9sp"
+        android:visibility="gone"
+        app:youFont="mono" />
+</LinearLayout>

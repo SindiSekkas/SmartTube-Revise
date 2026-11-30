@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Video title at the top of the description and comments, Description.dc.html. -->
+<com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/you_dialog_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:letterSpacing="-0.02"
+    android:padding="5dp"
+    android:textColor="@color/you_text"
+    android:textSize="15sp"
+    app:youFont="displayMedium"
+    tools:targetApi="21" />

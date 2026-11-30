@@ -1,34 +1,32 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.LinearLayout.LayoutParams;
 import androidx.leanback.media.PlayerAdapter;
-import androidx.leanback.widget.AbstractDetailsDescriptionPresenter;
 import androidx.leanback.widget.PlaybackControlsRow;
 import androidx.leanback.widget.PlaybackRowPresenter;
+import androidx.leanback.widget.Presenter;
 import androidx.leanback.widget.RowPresenter;
-import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.LiveStateProvider;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarSegment;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.controller.PlayerView;
-import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.framedrops.PlaybackBaseControlGlue;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.framedrops.PlaybackTransportControlGlue;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlaybackTransportRowPresenter.TopEdgeFocusListener;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlaybackTransportRowPresenter.ViewHolder;
+import com.liskovsoft.smartyoutubetv2.tv.you.player.PlayerTitlePresenter;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
 
 public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
         extends PlaybackTransportControlGlue<T> implements TopEdgeFocusListener, PlayerView {
-    private String mQualityInfo;
     private Video mVideo;
+    private String mChannelIconUrl;
+    private int mLeftInset;
+    private int mRightInset;
     private LiveStateProvider mLiveStateProvider;
     private WeakReference<PlaybackTransportRowPresenter.ViewHolder> mTransportViewHolder;
-    private WeakReference<AbstractDetailsDescriptionPresenter.ViewHolder> mDescriptionViewHolder;
+    private WeakReference<PlayerTitlePresenter.ViewHolder> mTitleViewHolder;
 
     /**
      * Constructor for the glue.
@@ -42,48 +40,13 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
 
     @Override
     protected PlaybackRowPresenter onCreateRowPresenter() {
-        final AbstractDetailsDescriptionPresenter detailsPresenter =
-                new AbstractDetailsDescriptionPresenter() {
-                    @Override
-                    protected void onBindDescription(ViewHolder viewHolder, Object obj) {
-                        mDescriptionViewHolder = new WeakReference<>(viewHolder);
-
-                        fixClippedTitle(viewHolder);
-                        //fixOverlappedTitle(viewHolder);
-                        fixThumbOverlapping(viewHolder);
-
-                        PlaybackBaseControlGlue<?> glue = (PlaybackBaseControlGlue<?>) obj;
-                        viewHolder.getTitle().setText(glue.getTitle());
-                        viewHolder.getSubtitle().setText(glue.getSubtitle());
-                        // MOD: add extra title line
-                        //viewHolder.getBody().setText(glue.getBody());
-                    }
-
-                    private void fixOverlappedTitle(ViewHolder viewHolder) {
-                        // Fix overlapped title on big size fonts
-                        Integer titleLineSpacing = (Integer) Helpers.getField(viewHolder, "mTitleLineSpacing");
-                        if (titleLineSpacing != null) {
-                            Helpers.setField(viewHolder, "mTitleLineSpacing", titleLineSpacing * 1.2);
-                        }
-                    }
-
-                    private void fixClippedTitle(ViewHolder viewHolder) {
-                        // Fix clipped title on videos with embedded icons
-                        Helpers.setField(viewHolder, "mTitleMargin", 0);
-                    }
-
-                    /**
-                     * MOD: Also fixes cropped title, subtitle, body
-                     */
-                    private void fixThumbOverlapping(ViewHolder viewHolder) {
-                        LinearLayout.LayoutParams textParam = new LinearLayout.LayoutParams
-                                (LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
-
-                        viewHolder.getTitle().setLayoutParams(textParam);
-                        viewHolder.getSubtitle().setLayoutParams(textParam);
-                        viewHolder.getBody().setLayoutParams(textParam);
-                    }
-                };
+        final PlayerTitlePresenter titlePresenter = new PlayerTitlePresenter() {
+            @Override
+            public void onBindViewHolder(Presenter.ViewHolder viewHolder, Object item) {
+                super.onBindViewHolder(viewHolder, item);
+                mTitleViewHolder = new WeakReference<>((PlayerTitlePresenter.ViewHolder) viewHolder);
+            }
+        };
 
         PlaybackTransportRowPresenter rowPresenter = new PlaybackTransportRowPresenter() {
             @Override
@@ -95,8 +58,9 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
                 mTransportViewHolder = new WeakReference<>(viewHolder);
 
                 viewHolder.setTopEdgeFocusListener(MaxControlsVideoPlayerGlue.this);
-                viewHolder.setQualityInfo(mQualityInfo);
                 viewHolder.setDateVisibility(isControlsVisible());
+                viewHolder.setSideInsets(mLeftInset, mRightInset);
+                applyVideo(viewHolder);
                 // Don't uncomment
                 // Reset to defaults
                 //viewHolder.setSeekPreviewTitle(null);
@@ -109,7 +73,7 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
                 vh.setOnKeyListener(null);
             }
         };
-        rowPresenter.setDescriptionPresenter(detailsPresenter);
+        rowPresenter.setDescriptionPresenter(titlePresenter);
         return rowPresenter;
     }
 
@@ -123,17 +87,63 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
     }
 
     @Override
-    public void setQualityInfo(String info) {
-        mQualityInfo = info;
+    public void setVideo(Video video) {
+        mVideo = video;
 
-        if (getTransportViewHolder() != null) {
-            getTransportViewHolder().setQualityInfo(info);
+        // The title block and the layout (regular, live, Shorts) depend on the video
+        if (getHost() != null) {
+            getHost().notifyPlaybackRowChanged();
         }
     }
 
-    @Override
-    public void setVideo(Video video) {
-        mVideo = video;
+    public Video getVideo() {
+        return mVideo;
+    }
+
+    public String getChannelIconUrl() {
+        return mChannelIconUrl;
+    }
+
+    public void setChannelIcon(String iconUrl) {
+        mChannelIconUrl = iconUrl;
+
+        if (getTitleViewHolder() != null) {
+            getTitleViewHolder().setChannelIcon(iconUrl);
+        }
+        if (getTransportViewHolder() != null) {
+            getTransportViewHolder().getShorts().setChannelIcon(iconUrl);
+        }
+    }
+
+    /** Keeps the overlay clear of a side panel such as the live chat. Insets are in px. */
+    public void setSideInsets(int left, int right) {
+        mLeftInset = left;
+        mRightInset = right;
+
+        if (getTransportViewHolder() != null) {
+            getTransportViewHolder().setSideInsets(left, right);
+        }
+    }
+
+    protected boolean isShorts() {
+        return mVideo != null && mVideo.isShorts;
+    }
+
+    protected boolean isLive() {
+        return mVideo != null && mVideo.isLive;
+    }
+
+    /** True while a live stream plays noticeably behind its live edge. */
+    protected boolean isBehindLiveEdge() {
+        PlaybackControlsRow row = getControlsRow();
+        return isLive() && !isSeekBlocked() && row != null
+                && row.getDuration() - row.getCurrentPosition() > PlaybackTransportRowPresenter.LIVE_EDGE_MS;
+    }
+
+    private void applyVideo(ViewHolder viewHolder) {
+        viewHolder.setLive(isLive());
+        viewHolder.setShorts(isShorts());
+        viewHolder.getShorts().bind(mVideo, mChannelIconUrl);
     }
 
     @Override
@@ -175,10 +185,6 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
     public void setSeekPreviewTitle(String title) {
         if (getTransportViewHolder() != null) { // the chapter title when show seeking ui
             getTransportViewHolder().setSeekPreviewTitle(title);
-        }
-        if (getDescriptionViewHolder() != null) { // the chapter title when show full ui
-            getDescriptionViewHolder().getBody().setText(title);
-            getDescriptionViewHolder().getBody().setVisibility(title != null ? View.VISIBLE: View.GONE);
         }
     }
 
@@ -239,8 +245,8 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
         return mTransportViewHolder != null ? mTransportViewHolder.get() : null;
     }
 
-    private AbstractDetailsDescriptionPresenter.ViewHolder getDescriptionViewHolder() {
-        return mDescriptionViewHolder != null ? mDescriptionViewHolder.get() : null;
+    private PlayerTitlePresenter.ViewHolder getTitleViewHolder() {
+        return mTitleViewHolder != null ? mTitleViewHolder.get() : null;
     }
 
     public abstract void onTopEdgeFocused();

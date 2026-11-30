@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Geometry of the Browse screen (Main.dc.html, mockup px / 2). Focusable cards carry 5 dp of ring
+    space on every side, so the gaps between views are 10 dp smaller than the visible gaps of the mockup.
+-->
+<resources>
+    <!-- The top bar pills sit 32 dp from the top edge; the feed starts right below them. -->
+    <dimen name="you_browse_top_bar_top">27dp</dimen>
+    <dimen name="you_browse_content_top">60dp</dimen>
+    <dimen name="you_browse_pad_h">51dp</dimen>
+
+    <!-- 28 dp from the top bar to the first row label, 12 dp from a label to its thumbnails. -->
+    <dimen name="you_browse_rows_top">28dp</dimen>
+    <dimen name="you_browse_label_gap">7dp</dimen>
+    <dimen name="you_browse_row_gap">32dp</dimen>
+    <dimen name="you_browse_row_gap_playlists">28dp</dimen>
+    <dimen name="you_browse_card_spacing">6dp</dimen>
+    <dimen name="you_browse_grid_top">23dp</dimen>
+    <dimen name="you_browse_grid_gap">23dp</dimen>
+
+    <!--
+        The heading has a line height of 1.05 while Unbounded draws 1.24 em tall: the half-leading
+        the browser trims from both sides (3.04 dp) comes off the margins here. Android rounds the font
+        metrics up to whole pixels, so the bottom margin gives back another half dp to keep the first row
+        on the mockup's pixel rows.
+    -->
+    <dimen name="you_browse_heading_top">-3.04dp</dimen>
+    <dimen name="you_browse_heading_bottom">24.5dp</dimen>
+
+    <!-- Shorts: six 9:16 cards across -->
+    <dimen name="you_browse_shorts_width">138dp</dimen>
+    <dimen name="you_browse_shorts_thumb_height">227.5dp</dimen>
+</resources>

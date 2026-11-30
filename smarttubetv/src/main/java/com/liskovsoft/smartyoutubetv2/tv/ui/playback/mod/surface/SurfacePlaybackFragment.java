@@ -1,5 +1,6 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.playback.mod.surface;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -8,6 +9,7 @@ import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import androidx.core.content.ContextCompat;
 import androidx.leanback.app.PlaybackSupportFragment;
 import com.google.android.exoplayer2.ui.AspectRatioFrameLayout;
 import com.google.android.exoplayer2.ui.AspectRatioFrameLayout.ResizeMode;
@@ -189,6 +191,28 @@ public class SurfacePlaybackFragment extends PlaybackSupportFragment {
             backgroundView.setBackgroundResource(resId);
             mBackgroundResId = resId;
         }
+    }
+
+    /**
+     * Shorts.dc.html: the video sits 30 dp from the top and bottom with rounded corners on the
+     * plain background instead of filling the screen.
+     */
+    protected void setShortsFrame(boolean enabled) {
+        View root = getView();
+        if (root == null) {
+            return;
+        }
+
+        int margin = enabled ? Math.round(30 * getResources().getDisplayMetrics().density) : 0;
+        FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) mVideoSurfaceRoot.getLayoutParams();
+        if (params.topMargin != margin) {
+            params.topMargin = margin;
+            params.bottomMargin = margin;
+            mVideoSurfaceRoot.setLayoutParams(params);
+        }
+        mVideoSurfaceRoot.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.you_player_video_corners)
+                .setVisibility(enabled ? View.VISIBLE : View.GONE);
+        root.setBackgroundColor(enabled ? ContextCompat.getColor(root.getContext(), com.liskovsoft.smartyoutubetv2.tv.R.color.you_bg) : Color.TRANSPARENT);
     }
 
     protected void setGravity(int gravity) {

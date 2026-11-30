@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Row of the playlist in Playlist.dc.html: number, thumbnail with duration and watch progress,
+    title and channel. The view is 4 dp larger than the row on every side for the focus ring.
+-->
+<com.liskovsoft.smartyoutubetv2.tv.you.channel.PlaylistRowView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/you_playlist_row_bg"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="11dp"
+    android:paddingTop="11dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="11dp">
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_playlist_row_number"
+        android:layout_width="22dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/you_text_caption"
+        android:textSize="@dimen/you_text_body"
+        app:youFont="display" />
+
+    <FrameLayout
+        android:id="@+id/you_playlist_row_thumb_frame"
+        android:layout_width="112dp"
+        android:layout_height="63dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginLeft="12dp"
+        android:background="@color/you_card_raised">
+
+        <ImageView
+            android:id="@+id/you_playlist_row_thumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_playlist_row_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="4dp"
+            android:layout_marginRight="4dp"
+            android:layout_marginBottom="5dp"
+            android:background="@drawable/you_badge"
+            android:paddingLeft="4dp"
+            android:paddingTop="1dp"
+            android:paddingRight="4dp"
+            android:paddingBottom="1dp"
+            android:textColor="@color/you_text"
+            android:textSize="8sp"
+            android:visibility="gone"
+            app:youFont="bodyBold" />
+
+        <FrameLayout
+            android:id="@+id/you_playlist_row_progress"
+            android:layout_width="match_parent"
+            android:layout_height="2.5dp"
+            android:layout_gravity="bottom"
+            android:background="@color/you_scrim_light"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/you_playlist_row_progress_fill"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@color/you_accent" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginLeft="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_playlist_row_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lineSpacingMultiplier="1.15"
+            android:maxLines="2"
+            android:textColor="@color/you_text"
+            android:textSize="@dimen/you_text_card_title"
+            app:youFont="bodyBold" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_playlist_row_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:textColor="@color/you_text_caption"
+            android:textSize="@dimen/you_text_meta" />
+    </LinearLayout>
+</com.liskovsoft.smartyoutubetv2.tv.you.channel.PlaylistRowView>

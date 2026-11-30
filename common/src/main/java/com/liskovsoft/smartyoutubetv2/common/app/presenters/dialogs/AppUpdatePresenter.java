@@ -2,35 +2,40 @@ package com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.net.Uri;
 import com.liskovsoft.appupdatechecker2.AppUpdateChecker;
 import com.liskovsoft.appupdatechecker2.AppUpdateCheckerListener;
+import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
+import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.smartyoutubetv2.common.R;
 import com.liskovsoft.smartyoutubetv2.common.app.models.errors.ErrorFragmentData;
-import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem;
-import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
-import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.base.BasePresenter;
+import com.liskovsoft.smartyoutubetv2.common.app.views.AppUpdateView;
+import com.liskovsoft.smartyoutubetv2.common.prefs.AppPrefs;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.utils.LoadingManager;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 
-import java.util.ArrayList;
+import java.io.File;
 import java.util.List;
 
-public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdateCheckerListener {
+public class AppUpdatePresenter extends BasePresenter<AppUpdateView> implements AppUpdateCheckerListener {
+    private static final String TAG = AppUpdatePresenter.class.getSimpleName();
+    private static final String SKIPPED_VERSION = "skipped_update_version";
     @SuppressLint("StaticFieldLeak")
     private static AppUpdatePresenter sInstance;
     private final AppUpdateChecker mUpdateChecker;
-    private final AppDialogPresenter mSettingsPresenter;
     private final String[] mUpdateManifestUrls;
     private boolean mIsForceCheck;
+    private String mVersionName;
+    private List<String> mChangelog;
+    private String mApkPath;
 
     public AppUpdatePresenter(Context context) {
         super(context);
         mUpdateChecker = new AppUpdateChecker(context, this);
-        mSettingsPresenter = AppDialogPresenter.instance(context);
         mUpdateManifestUrls = context.getResources().getStringArray(R.array.update_urls);
     }
 
@@ -64,6 +69,8 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
         if (mIsForceCheck) {
             LoadingManager.showLoading(getContext(), false);
             showUpdateDialog(versionName, changelog, apkPath);
+        } else if (Helpers.equals(versionName, AppPrefs.instance(getContext()).getString(SKIPPED_VERSION, null))) {
+            Log.d(TAG, "Update %s was skipped", versionName);
         } else if (GeneralData.instance(getContext()).isOldUpdateNotificationsEnabled()) {
             showUpdateDialog(versionName, changelog, apkPath);
         } else {
@@ -93,18 +100,47 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
             return;
         }
 
-        mSettingsPresenter.appendSingleButton(
-                UiOptionItem.from(getContext().getString(R.string.install_update), optionItem -> {
-                    GeneralData.instance(getContext()).setChangelog(changelog);
-                    mUpdateChecker.installUpdate();
-                }, false));
-        mSettingsPresenter.appendStringsCategory(getContext().getString(R.string.update_changelog), createChangelogOptions(changelog));
-        //mSettingsPresenter.appendSingleSwitch(UiOptionItem.from(getContext().getString(R.string.show_again), optionItem -> {
-        //    mUpdateChecker.enableUpdateCheck(optionItem.isSelected());
-        //}, mUpdateChecker.isUpdateCheckEnabled()));
+        mVersionName = versionName;
+        mChangelog = changelog;
+        mApkPath = apkPath;
+        getViewManager().startView(AppUpdateView.class);
+    }
 
-        //mSettingsPresenter.setOnFinish(getOnFinish());
-        mSettingsPresenter.showDialog(String.format("%s %s", getContext().getString(R.string.app_name), versionName), AppUpdatePresenter::unhold);
+    @Override
+    public void onViewInitialized() {
+        super.onViewInitialized();
+
+        if (getView() == null) {
+            return;
+        }
+
+        if (mVersionName == null) { // the process was restarted under the view
+            getView().close();
+            return;
+        }
+
+        getView().showUpdate(mVersionName, mChangelog, new File(mApkPath).length(),
+                mUpdateManifestUrls.length > 0 ? Uri.parse(mUpdateManifestUrls[0]).getHost() : null);
+    }
+
+    @Override
+    public void onViewDestroyed() {
+        super.onViewDestroyed();
+        unhold();
+    }
+
+    public void installUpdate() {
+        GeneralData.instance(getContext()).setChangelog(mChangelog);
+        mUpdateChecker.installUpdate();
+    }
+
+    /** Automatic checks stay quiet about this version; "Check for updates" still offers it. */
+    public void skipVersion() {
+        AppPrefs.instance(getContext()).putString(SKIPPED_VERSION, mVersionName);
+
+        if (getView() != null) {
+            getView().close();
+        }
     }
 
     private void pinUpdateSection(String versionName, List<String> changelog, String apkPath) {
@@ -132,16 +168,6 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
                 return getContext().getString(R.string.install_update);
             }
         });
-    }
-
-    private List<OptionItem> createChangelogOptions(List<String> changelog) {
-        List<OptionItem> options = new ArrayList<>();
-
-        for (String change : changelog) {
-            options.add(UiOptionItem.from(change));
-        }
-
-        return options;
     }
 
     private String createChangelog(List<String> changelog) {

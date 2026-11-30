@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Channel.dc.html. The header block and the grid are laid out at their places in the mockup;
+    once the grid scrolls past its first row both slide up by 112 dp, so the tabs sit under the top bar.
+    The grid is tall enough to fill the screen in that state.
+-->
+<androidx.leanback.widget.BrowseFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_channel_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:id="@+id/you_channel_head"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/you_screen_pad_h"
+        android:paddingRight="@dimen/you_screen_pad_h">
+
+        <include
+            android:id="@+id/you_channel_header"
+            layout="@layout/you_channel_header"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="28dp" />
+
+        <!-- Clips the scrolling tabs; it reaches into the ring space of the first tab and the sort control. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_marginStart="-5dp"
+            android:layout_marginLeft="-5dp"
+            android:layout_marginTop="23dp"
+            android:layout_marginEnd="-2dp"
+            android:layout_marginRight="-2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.channel.ChannelTabsView
+                android:id="@+id/you_channel_tabs"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/you_channel_sort"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginLeft="16dp"
+                android:background="@drawable/you_channel_segments_bg"
+                android:clipChildren="false"
+                android:orientation="horizontal"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/you_channel_body"
+        android:layout_width="match_parent"
+        android:layout_height="409dp"
+        android:layout_marginTop="243dp"
+        android:clipChildren="false">
+
+        <androidx.leanback.widget.VerticalGridView
+            android:id="@+id/you_channel_grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingLeft="51dp"
+            android:paddingRight="51dp"
+            app:focusOutFront="true" />
+
+        <include
+            android:id="@+id/you_channel_skeleton"
+            layout="@layout/you_channel_skeleton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/you_screen_pad_h"
+            android:layout_marginTop="5dp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <include layout="@layout/you_channel_top_bar" />
+</androidx.leanback.widget.BrowseFrameLayout>

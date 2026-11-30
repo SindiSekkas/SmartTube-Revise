@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chapter row, Description.dc.html: time code, name and the "Now" tag of the playing chapter. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="42dp"
+    android:background="@drawable/you_dialog_row_bg"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp">
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_value"
+        android:layout_width="38dp"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textColor="@color/you_text_secondary"
+        android:textSize="10sp"
+        app:youFont="mono" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/you_text"
+        android:textSize="10.5sp"
+        app:youFont="bodySemibold" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="16dp"
+        android:layout_marginLeft="10dp"
+        android:background="@drawable/you_dialog_badge_light"
+        android:gravity="center"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
+        android:text="@string/you_dialog_now"
+        android:textColor="@color/you_on_accent"
+        android:textSize="7.5sp"
+        android:visibility="gone"
+        app:youFont="bodyExtraBold" />
+</LinearLayout>

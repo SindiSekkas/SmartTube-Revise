@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_browse_heading">Что посмотрим?</string>
+    <string name="you_browse_more">Ещё</string>
+    <plurals name="you_browse_playlist_videos">
+        <item quantity="one">видео</item>
+        <item quantity="few">видео</item>
+        <item quantity="many">видео</item>
+        <item quantity="other">видео</item>
+    </plurals>
+</resources>

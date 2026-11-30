@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Track of the sort control (Channel.dc.html). Its children carry 5 dp of ring space, so the track is inset by 2 dp. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="2dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/you_panel" />
+        <corners android:radius="100dp" />
+    </shape>
+</inset>

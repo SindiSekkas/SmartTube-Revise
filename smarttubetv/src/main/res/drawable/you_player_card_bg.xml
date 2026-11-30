@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Up next" and comments cards under the player, PlayerUpNext.dc.html. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/you_panel" />
+    <corners android:radius="16dp" />
+</shape>

@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.main;
 
 import android.os.Build.VERSION;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
@@ -8,13 +9,17 @@ import androidx.work.Configuration;
 
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
+import com.liskovsoft.sharedutils.locale.LocaleUpdater;
+import com.liskovsoft.sharedutils.prefs.GlobalPreferences;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.BrowseSection;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AddDeviceView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AppDialogView;
+import com.liskovsoft.smartyoutubetv2.common.app.views.AppUpdateView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ChannelUploadsView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ChannelView;
+import com.liskovsoft.smartyoutubetv2.common.app.views.OfflineView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.PlaybackView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SearchView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SignInView;
@@ -34,6 +39,10 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.playback.PlaybackActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.search.tags.SearchTagsActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.signin.SignInActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.webbrowser.WebBrowserActivity;
+import com.liskovsoft.smartyoutubetv2.tv.you.onboarding.OnboardingActivity;
+import com.liskovsoft.smartyoutubetv2.tv.you.system.OfflineActivity;
+import com.liskovsoft.smartyoutubetv2.tv.you.system.UpdateActivity;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
 
 import org.conscrypt.Conscrypt;
 
@@ -84,7 +93,22 @@ public class MainApplication extends MultiDexApplication implements Configuratio
         }
 
         setupGlobalExceptionHandler();
+        YouFonts.preload(this);
+        useEnglishUntilChosen();
         setupViewManager();
+    }
+
+    /**
+     * English is the default language of "you". The system language is used only after the
+     * person picks it on the welcome screen or in settings.
+     */
+    private void useEnglishUntilChosen() {
+        GlobalPreferences prefs = GlobalPreferences.instance(this);
+
+        if (TextUtils.isEmpty(prefs.getPreferredLanguage())) {
+            prefs.setPreferredLanguage("en");
+            LocaleUpdater.clearCache();
+        }
     }
 
     /**
@@ -103,7 +127,9 @@ public class MainApplication extends MultiDexApplication implements Configuratio
 
         Class<? extends AppDialogActivity> dialogClass = getDialogClass();
 
-        viewManager.setRoot(BrowseActivity.class);
+        // Until the first run is finished, the onboarding opens wherever the app would open its start screen.
+        // Links to a video or a channel don't go through the start screen, so they still work.
+        viewManager.setRoot(OnboardingActivity.isFinished(this) ? BrowseActivity.class : OnboardingActivity.class);
         viewManager.register(SplashView.class, SplashActivity.class); // no parent, because it's root activity
         viewManager.register(BrowseView.class, BrowseActivity.class); // no parent, because it's root activity
         viewManager.register(PlaybackView.class, PlaybackActivity.class, BrowseActivity.class);
@@ -114,6 +140,9 @@ public class MainApplication extends MultiDexApplication implements Configuratio
         viewManager.register(ChannelView.class, ChannelActivity.class, BrowseActivity.class);
         viewManager.register(ChannelUploadsView.class, ChannelUploadsActivity.class, BrowseActivity.class);
         viewManager.register(WebBrowserView.class, WebBrowserActivity.class, BrowseActivity.class);
+        // Overlays: they close back to whatever screen is under them
+        viewManager.register(OfflineView.class, OfflineActivity.class);
+        viewManager.register(AppUpdateView.class, UpdateActivity.class);
     }
 
     /**

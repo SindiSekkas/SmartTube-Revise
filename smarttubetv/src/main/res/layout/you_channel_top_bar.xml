@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Top bar of the channel, playlist and search screens: logo, a back chip or a plain label, clock.
+    It has the page background and is drawn last, so content sliding up goes under it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_channel_top_bar"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:background="@color/you_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/you_screen_pad_h"
+    android:paddingTop="@dimen/you_screen_pad_top"
+    android:paddingRight="@dimen/you_screen_pad_h">
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_channel_logo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:letterSpacing="-0.02"
+        android:textColor="@color/you_text"
+        android:textSize="@dimen/you_text_logo"
+        app:youFont="displayMedium" />
+
+    <LinearLayout
+        android:id="@+id/you_channel_back"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginLeft="15dp"
+        android:background="@drawable/you_channel_chip_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="14dp"
+        android:paddingRight="17dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/you_ic_chevron_left"
+            android:tint="@color/you_text_secondary" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_channel_back_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginLeft="6dp"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="@dimen/you_text_body"
+            app:youFont="bodySemibold" />
+    </LinearLayout>
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_channel_top_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginLeft="20dp"
+        android:textColor="@color/you_text_caption"
+        android:textSize="@dimen/you_text_body"
+        android:visibility="gone"
+        app:youFont="bodySemibold" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextClock
+        android:id="@+id/you_channel_clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
+        android:textColor="@color/you_text"
+        android:textSize="@dimen/you_text_clock" />
+</LinearLayout>

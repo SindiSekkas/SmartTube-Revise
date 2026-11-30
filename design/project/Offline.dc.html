@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Нет интернета</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 72px 112px; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; gap: 120px">
+
+  <section style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+    <div style="display: flex; flex-direction: column; gap: 40px">
+      <span style="width: 112px; height: 112px; border-radius: 56px; background: #17191C; color: {{accent}}; display: grid; place-items: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.5-1.8M2 9.3a15 15 0 0 1 4.2-2.6M22 9.3A15 15 0 0 0 11 5.1"></path><path d="M12 20h.01"></path></svg></span>
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 96px; line-height: 1.04; letter-spacing: -0.035em">Нет интернета</h1>
+      <p style="margin: 0; max-width: 780px; font-size: 30px; line-height: 1.45; color: #A3A7AE">Телевизор не видит сеть. Проверьте Wi‑Fi или кабель, а мы будем пробовать подключиться сами.</p>
+      <div style="display: flex; gap: 14px">
+        <button type="button" style="height: 80px; padding: 0 40px; border: 0; border-radius: 40px; background: {{accent}}; color: #0D0E10; font-family: Manrope, sans-serif; font-size: 24px; font-weight: 800; outline: 4px solid {{accent}}; outline-offset: 6px">Повторить сейчас</button>
+        <button type="button" style="height: 80px; padding: 0 34px; border: 0; border-radius: 40px; background: #202328; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Настройки сети</button>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px; font-size: 24px; color: #A3A7AE">
+      <span style="width: 14px; height: 14px; border-radius: 7px; background: #8C919A"></span>
+      <span style="margin-left: 6px">Следующая попытка через <span style="font-family: 'JetBrains Mono', monospace; color: #F2F2EE">7 с</span></span>
+    </div>
+  </section>
+
+  <section style="width: 680px; flex: none; align-self: center; box-sizing: border-box; padding: 48px 52px; border-radius: 48px; background: #17191C; display: flex; flex-direction: column; gap: 26px">
+    <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 32px; letter-spacing: -0.02em">Что проверить</h2>
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px">
+      <li style="display: flex; gap: 20px; font-size: 23px; line-height: 1.4"><b style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 19px; font-weight: 500">1</b><span>Роутер включён, другие устройства дома в сети</span></li>
+      <li style="display: flex; gap: 20px; font-size: 23px; line-height: 1.4"><b style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 19px; font-weight: 500">2</b><span>Телевизор подключён к той же сети: <span style="color: #A3A7AE">Настройки → Сеть</span></span></li>
+      <li style="display: flex; gap: 20px; font-size: 23px; line-height: 1.4"><b style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 24px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 19px; font-weight: 500">3</b><span>Дата и время на телевизоре верные. Если часы сбились, YouTube не откроется даже при рабочей сети</span></li>
+    </ol>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#FF5A45' };
+  }
+}
+</script>
+</body>
+</html>

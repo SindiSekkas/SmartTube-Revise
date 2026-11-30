@@ -193,6 +193,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
         if (!mDialogPresenter.isEmpty()) {
             String title = mVideo != null ? mVideo.getTitle() : null;
             // No need to add author because: 1) This could be a channel card. 2) This info isn't so important.
+            mDialogPresenter.setId(VIDEO_MENU_DIALOG_ID);
             mDialogPresenter.showDialog(title);
         }
     }
@@ -213,6 +214,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
 
         if (!mDialogPresenter.isEmpty()) {
             String title = mVideo != null ? mVideo.getTitle() : null;
+            mDialogPresenter.setId(VIDEO_MENU_DIALOG_ID);
             mDialogPresenter.showDialog(title);
         }
     }

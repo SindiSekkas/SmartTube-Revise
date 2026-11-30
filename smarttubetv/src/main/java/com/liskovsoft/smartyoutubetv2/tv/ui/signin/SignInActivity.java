@@ -1,23 +1,20 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.signin;
 
 import android.os.Bundle;
-import androidx.leanback.app.GuidedStepSupportFragment;
+
+import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.common.LeanbackActivity;
 
+/**
+ * Adding an account outside the first run (settings, the account button, sign-in errors).
+ */
 public class SignInActivity extends LeanbackActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if (null == savedInstanceState) {
-            GuidedStepSupportFragment.addAsRoot(this, new SignInFragment(), android.R.id.content);
-        }
-    }
-
-    @Override
-    public void finish() {
-        super.finish();
-
-        finishReally();
+        setContentView(R.layout.you_signin_screen);
+        SignInScreen screen = findViewById(R.id.you_signin_screen);
+        screen.setOnDoneListener(this::finish);
     }
 }

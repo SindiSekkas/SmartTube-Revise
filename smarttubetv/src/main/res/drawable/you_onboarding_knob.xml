@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch knob: dark on the accent track, grey when off. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="@integer/you_anim_focus"
+    android:exitFadeDuration="@integer/you_anim_focus">
+    <item android:state_activated="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/you_bg" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/you_text_secondary" />
+        </shape>
+    </item>
+</selector>

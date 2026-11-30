@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход в аккаунт</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 72px 112px; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; gap: 120px">
+
+  <section style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+    <div style="display: flex; flex-direction: column; gap: 44px">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 96px; line-height: 1.04; letter-spacing: -0.035em">Войдите<br>в аккаунт</h1>
+      <p style="margin: 0; max-width: 780px; font-size: 30px; line-height: 1.45; color: #A3A7AE">Тогда здесь будут ваши подписки, история и рекомендации. Смотреть можно и без входа.</p>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+        <li style="display: flex; align-items: center; gap: 24px; font-size: 28px"><b style="width: 56px; height: 56px; flex: none; box-sizing: border-box; border-radius: 28px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500">1</b><span>Наведите камеру на QR-код или откройте <span style="font-family: 'JetBrains Mono', monospace; color: {{accent}}">yt.be/activate</span></span></li>
+        <li style="display: flex; align-items: center; gap: 24px; font-size: 28px"><b style="width: 56px; height: 56px; flex: none; box-sizing: border-box; border-radius: 28px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500">2</b>Введите код с экрана</li>
+        <li style="display: flex; align-items: center; gap: 24px; font-size: 28px"><b style="width: 56px; height: 56px; flex: none; box-sizing: border-box; border-radius: 28px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500">3</b>Выберите аккаунт и нажмите «Разрешить»</li>
+      </ol>
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px; font-size: 24px; color: #A3A7AE">
+      <span style="width: 14px; height: 14px; border-radius: 7px; background: {{accent}}; box-shadow: 0 0 0 8px {{halo}}"></span>
+      <span style="margin-left: 6px">Ждём подтверждения…</span>
+      <button type="button" style="margin-left: auto; height: 72px; padding: 0 34px; border: 0; border-radius: 36px; background: #202328; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600; outline: 4px solid {{accent}}; outline-offset: 6px">Без аккаунта →</button>
+    </div>
+  </section>
+
+  <section style="width: 720px; flex: none; box-sizing: border-box; padding: 64px; border-radius: 48px; background: #17191C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px">
+    <div role="img" aria-label="QR-код со ссылкой yt.be/activate" style="width: 464px; height: 464px; box-sizing: border-box; padding: 32px; border-radius: 32px; background: #F2F2EE; display: grid; grid-template-columns: repeat(25, minmax(0, 1fr))">
+      <sc-for list="{{qr}}" as="q" hint-placeholder-count="625">
+        <span style="height: 16px; background: {{q.c}}"></span>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 20px">
+      <span style="font-size: 22px; color: #A3A7AE">или откройте <span style="font-family: 'JetBrains Mono', monospace; color: #F2F2EE">yt.be/activate</span> и введите код</span>
+      <div style="display: flex; gap: 28px">
+        <sc-for list="{{code}}" as="g" hint-placeholder-count="3">
+          <div style="display: flex; gap: 10px">
+            <sc-for list="{{g.chars}}" as="ch" hint-placeholder-count="3">
+              <span style="width: 52px; height: 68px; border-radius: 16px; background: #202328; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 30px; font-weight: 500">{{ch}}</span>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const hex = accent.replace('#', '');
+    const halo = 'rgba(' + [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',') + ',0.22)';
+    // Placeholder pattern shaped like a QR code; the app draws the real one.
+    const N = 25;
+    let seed = 20261130;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const finder = (r, c) => {
+      const corners = [[0, 0], [0, N - 7], [N - 7, 0]];
+      for (let i = 0; i < corners.length; i++) {
+        const y = r - corners[i][0];
+        const x = c - corners[i][1];
+        if (y >= -1 && y <= 7 && x >= -1 && x <= 7) {
+          if (y < 0 || y > 6 || x < 0 || x > 6) return false;
+          return y === 0 || y === 6 || x === 0 || x === 6 || (y >= 2 && y <= 4 && x >= 2 && x <= 4);
+        }
+      }
+      return null;
+    };
+    const qr = [];
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const f = finder(r, c);
+        let on;
+        if (f !== null) on = f;
+        else if (r === 6) on = c % 2 === 0;
+        else if (c === 6) on = r % 2 === 0;
+        else on = rnd() > 0.5;
+        qr.push({ c: on ? '#0D0E10' : 'transparent' });
+      }
+    }
+    const code = ['KQX', 'PMR', '7TD'].map((g) => ({ chars: g.split('') }));
+    return { accent, halo, qr, code };
+  }
+}
+</script>
+</body>
+</html>

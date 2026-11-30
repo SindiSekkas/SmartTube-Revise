@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Shorts layout of the player overlay, Shorts.dc.html: logo, the 9:16 video frame with its progress
+    line, channel and title on the left, the action column next to the video and the arrow keys hint.
+    The video itself is shrunk to the frame and rounded by the playback fragment.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    tools:ignore="RtlHardcoded">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginLeft="56dp"
+        android:layout_marginTop="32dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_player_shorts_wordmark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="-0.02"
+            android:textColor="@color/you_text"
+            android:textSize="20sp"
+            app:youFont="displayMedium" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="14dp"
+            android:text="@string/you_player_shorts"
+            android:textColor="@color/you_text_caption"
+            android:textSize="11sp"
+            app:youFont="bodySemibold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/you_player_shorts_frame"
+        android:layout_width="270dp"
+        android:layout_height="480dp"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="bottom"
+            android:background="@color/you_scrim_light">
+
+            <View
+                android:id="@+id/you_player_shorts_progress"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/you_accent" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Before the channel block so that the overlay opens with the first action focused -->
+    <FrameLayout
+        android:id="@+id/you_player_shorts_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="19dp"
+        android:layout_marginBottom="24dp"
+        android:layout_toRightOf="@id/you_player_shorts_frame" />
+
+    <LinearLayout
+        android:layout_width="257dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="56dp"
+        android:layout_marginBottom="32dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-5dp"
+            android:layout_marginBottom="-5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/you_player_shorts_avatar"
+                layout="@layout/you_player_avatar"
+                android:layout_width="26dp"
+                android:layout_height="26dp" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_player_shorts_channel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="7dp"
+                android:ellipsize="end"
+                android:maxWidth="150dp"
+                android:maxLines="1"
+                android:textColor="@color/you_text"
+                android:textSize="11.5sp"
+                app:youFont="bodyBold" />
+
+            <FrameLayout
+                android:id="@+id/you_player_shorts_subscribe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp" />
+        </LinearLayout>
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_player_shorts_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:ellipsize="end"
+            android:letterSpacing="-0.02"
+            android:lineSpacingMultiplier="0.95"
+            android:maxLines="3"
+            android:textColor="@color/you_text"
+            android:textSize="17sp"
+            app:youFont="displayMedium" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_player_shorts_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/you_player_shorts_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="56dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_player_shorts_key_previous"
+                style="@style/YouPlayerShortsKey" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                style="@style/YouPlayerShortsKeyLabel"
+                android:text="@string/you_player_previous" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_player_shorts_key_next"
+                style="@style/YouPlayerShortsKey" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                style="@style/YouPlayerShortsKeyLabel"
+                android:text="@string/you_player_next" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

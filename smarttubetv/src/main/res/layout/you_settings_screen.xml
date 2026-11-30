@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Settings.dc.html: sections on the left, the open section's options on the right. Lists are
+    5 dp wider than the content on every side for the focus rings of their rows.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/you_settings_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="279.5dp"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingLeft="56dp"
+        android:paddingTop="36dp"
+        android:paddingRight="32dp"
+        android:paddingBottom="32dp">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_settings_logo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="-0.02"
+            android:textColor="@color/you_text"
+            android:textSize="20sp"
+            app:youFont="displayMedium"
+            tools:targetApi="21" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:layout_marginBottom="20dp"
+            android:letterSpacing="-0.03"
+            android:maxLines="1"
+            android:text="@string/you_settings_title"
+            android:textColor="@color/you_text"
+            android:textSize="28sp"
+            app:youFont="displayMedium"
+            tools:targetApi="21" />
+
+        <androidx.leanback.widget.VerticalGridView
+            android:id="@+id/you_settings_nav"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginLeft="-5dp"
+            android:layout_marginTop="-5dp"
+            android:layout_marginRight="-5dp"
+            android:layout_weight="1" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_settings_version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/you_text_caption"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="0.5dp"
+        android:layout_height="match_parent"
+        android:background="@color/you_card_raised" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingLeft="40dp"
+        android:paddingTop="36dp"
+        android:paddingRight="56dp">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_settings_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:ellipsize="end"
+            android:letterSpacing="-0.03"
+            android:maxLines="1"
+            android:textColor="@color/you_text"
+            android:textSize="32sp"
+            app:youFont="displayMedium"
+            tools:targetApi="21" />
+
+        <androidx.leanback.widget.VerticalGridView
+            android:id="@+id/you_settings_content"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginLeft="-5dp"
+            android:layout_marginTop="-5dp"
+            android:layout_marginRight="-5dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="27dp" />
+    </LinearLayout>
+</LinearLayout>

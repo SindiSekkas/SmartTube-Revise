@@ -30,6 +30,10 @@ import io.reactivex.Observable;
 import java.util.List;
 
 public abstract class BaseMenuPresenter extends BasePresenter<Void> {
+    /** Dialog id of the section and channel menus, so the dialog view can draw them as context menus. */
+    public static final int MENU_DIALOG_ID = 700;
+    /** Dialog id of the video menu. Its video is {@link VideoMenuPresenter#sVideoHolder}. */
+    public static final int VIDEO_MENU_DIALOG_ID = 701;
     private final MediaServiceManager mServiceManager;
     private boolean mIsPinToSidebarEnabled;
     private boolean mIsSaveRemovePlaylistEnabled;

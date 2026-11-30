@@ -29,7 +29,6 @@ class ControlBar extends LinearLayout {
         public void onChildFocusedListener(View child, View focused);
     }
 
-    private int mChildMarginFromCenter;
     private OnChildFocusedListener mOnChildFocusedListener;
     // Can't set to static. Because we have two control bars.
     private int mLastFocusIndex = -1;
@@ -95,7 +94,7 @@ class ControlBar extends LinearLayout {
 
     @Override
     public void addFocusables(ArrayList<View> views, int direction, int focusableMode) {
-        if ((direction == ViewGroup.FOCUS_UP || direction == ViewGroup.FOCUS_DOWN)) {
+        if (isCrossDirection(direction)) {
             if (getFocusIndex() >= 0 && getFocusIndex() < getChildCount()) {
                 views.add(getChildAt(getFocusIndex()));
             } else if (getChildCount() > 0) {
@@ -110,10 +109,6 @@ class ControlBar extends LinearLayout {
         mOnChildFocusedListener = listener;
     }
 
-    public void setChildMarginFromCenter(int marginFromCenter) {
-        mChildMarginFromCenter = marginFromCenter;
-    }
-
     @Override
     public void requestChildFocus(View child, View focused) {
         super.requestChildFocus(child, focused);
@@ -125,26 +120,15 @@ class ControlBar extends LinearLayout {
         }
     }
 
-    @Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-        if (mChildMarginFromCenter <= 0) {
-            return;
+    /**
+     * Moving across the bar (up or down for a row, left or right for a column) enters it at the
+     * remembered button instead of the nearest one.
+     */
+    private boolean isCrossDirection(int direction) {
+        if (getOrientation() == VERTICAL) {
+            return direction == ViewGroup.FOCUS_LEFT || direction == ViewGroup.FOCUS_RIGHT;
         }
-
-        int totalExtraMargin = 0;
-        for (int i = 0; i < getChildCount() - 1; i++) {
-            View first = getChildAt(i);
-            View second = getChildAt(i+1);
-            int measuredWidth = first.getMeasuredWidth() + second.getMeasuredWidth();
-            int marginStart = mChildMarginFromCenter - measuredWidth / 2;
-            LayoutParams lp = (LayoutParams) second.getLayoutParams();
-            int extraMargin = marginStart - lp.getMarginStart();
-            lp.setMarginStart(marginStart);
-            second.setLayoutParams(lp);
-            totalExtraMargin += extraMargin;
-        }
-        setMeasuredDimension(getMeasuredWidth() + totalExtraMargin, getMeasuredHeight());
+        return direction == ViewGroup.FOCUS_UP || direction == ViewGroup.FOCUS_DOWN;
     }
 
     private void setFocusIndex(int index) {

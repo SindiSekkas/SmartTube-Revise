@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loading state of States.dc.html: grey cards in place of the first row, no spinner. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:importantForAccessibility="noHideDescendants"
+    android:orientation="horizontal">
+
+    <include layout="@layout/you_channel_skeleton_card" />
+
+    <include
+        layout="@layout/you_channel_skeleton_card"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp" />
+
+    <include
+        layout="@layout/you_channel_skeleton_card"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp" />
+
+    <include
+        layout="@layout/you_channel_skeleton_card"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp" />
+</LinearLayout>

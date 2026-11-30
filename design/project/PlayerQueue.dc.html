@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Плеер — далее в плейлисте</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #163440; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0">
+    <div style="position: absolute; left: 60%; top: 8%; width: 520px; height: 520px; border-radius: 50%; background: #7FD0DC"></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: #22495A"></div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(13,14,16,0.86)"></div>
+
+  <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 56px 112px 0; display: flex; flex-direction: column">
+
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 48px">
+        <div style="min-width: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 28px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Оживляем телевизор 2009 года: замена подсветки</div>
+        <div style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #A3A7AE"><b style="color: #F2F2EE; font-weight: 500">7:12</b> / 19:48</div>
+      </div>
+      <div style="height: 6px; border-radius: 3px; background: rgba(242,242,238,0.22); overflow: hidden"><div style="width: 36%; height: 100%; background: {{accent}}"></div></div>
+    </div>
+
+    <div style="margin-top: 56px; display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: baseline; gap: 16px">
+        <b style="font-size: 28px; font-weight: 700">Ремонт техники</b>
+        <span style="font-size: 22px; color: #8C919A">2 из 12</span>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <button type="button" aria-pressed="false" style="height: 56px; padding: 0 24px 0 20px; border: 0; border-radius: 28px; background: #202328; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h5M3 17h3c1.7 0 3-1.8 4.2-4M14 9.5C15 8 15.6 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg>Вперемешку</button>
+        <button type="button" aria-pressed="true" style="height: 56px; padding: 0 24px 0 20px; border: 0; border-radius: 28px; background: #202328; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{accent}}"></span>Повтор плейлиста</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px">
+      <sc-for list="{{queue}}" as="v" hint-placeholder-count="5">
+        <div style="min-width: 0; display: flex; flex-direction: column; gap: 14px; transform: scale({{v.scale}}); transform-origin: center top">
+          <div style="position: relative; height: 180px; border-radius: 18px; overflow: hidden; background: {{v.bg}}; outline: {{v.ring}}; outline-offset: 6px">
+            <div style="position: absolute; left: {{v.sx}}%; top: {{v.sy}}%; width: {{v.ss}}px; height: {{v.ss}}px; border-radius: 50%; background: {{v.sun}}"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{v.bh}}%; background: {{v.band}}"></div>
+            <sc-if value="{{v.dim}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: rgba(13,14,16,0.55)"></div></sc-if>
+            <span style="position: absolute; left: 12px; top: 12px; height: 32px; padding: 0 12px; border-radius: 16px; background: {{v.tagBg}}; color: {{v.tagFg}}; display: flex; align-items: center; font-size: 16px; font-weight: 800">{{v.tag}}</span>
+            <span style="position: absolute; right: 12px; bottom: 12px; padding: 3px 9px; border-radius: 9px; background: rgba(13,14,16,0.82); font-size: 17px; font-weight: 700">{{v.dur}}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+            <div style="font-size: 21px; font-weight: 700; line-height: 1.3; color: {{v.titleFg}}; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</div>
+            <div style="font-size: 18px; color: #8C919A">{{v.meta}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #8C919A">Похожие</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+        <sc-for list="{{rel}}" as="v" hint-placeholder-count="4">
+          <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px">
+            <div style="position: relative; height: 225px; border-radius: 20px; overflow: hidden; background: {{v.bg}}">
+              <div style="position: absolute; left: {{v.sx}}%; top: {{v.sy}}%; width: {{v.ss}}px; height: {{v.ss}}px; border-radius: 50%; background: {{v.sun}}"></div>
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{v.bh}}%; background: {{v.band}}"></div>
+              <span style="position: absolute; right: 14px; bottom: 14px; padding: 4px 10px; border-radius: 10px; background: rgba(13,14,16,0.82); font-size: 18px; font-weight: 700">{{v.dur}}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+              <div style="font-size: 24px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</div>
+              <div style="font-size: 19px; color: #8C919A">{{v.meta}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const P = {
+      blue: ['#1B3149', '#7CB8FF', '#264766'],
+      purple: ['#2B2350', '#B9A3FF', '#3B3170'],
+      yellow: ['#3E3519', '#F4D58D', '#5C4E24'],
+      orange: ['#45280F', '#FFB347', '#6A3D18'],
+      teal: ['#163440', '#7FD0DC', '#22495A'],
+      green: ['#1B3727', '#9EE6B5', '#285238'],
+      red: ['#45191A', '#FF8A7A', '#682824']
+    };
+    const paint = (v) => {
+      const c = P[v.pal];
+      return Object.assign({}, v, { bg: c[0], sun: c[1], band: c[2] });
+    };
+    const tags = {
+      done: ['Просмотрено', 'rgba(13,14,16,0.82)', '#A3A7AE'],
+      now: ['Сейчас', '#F2F2EE', '#0D0E10'],
+      next: ['Далее', accent, '#0D0E10']
+    };
+    const queue = [
+      { pal: 'blue', sx: 58, sy: 14, ss: 70, bh: 34, dur: '24:13', title: 'Как устроен ЖК-экран: разбираем старый телевизор', meta: 'Техно Гараж', state: 'done' },
+      { pal: 'teal', sx: 60, sy: 10, ss: 66, bh: 36, dur: '19:48', title: 'Оживляем телевизор 2009 года: замена подсветки', meta: 'Техно Гараж', state: 'now' },
+      { pal: 'purple', sx: 64, sy: 22, ss: 58, bh: 32, dur: '22:41', title: 'Чиним колонку, которая хрипит на басах', meta: 'Техно Гараж', state: 'next', focus: true },
+      { pal: 'green', sx: 66, sy: 26, ss: 54, bh: 28, dur: '33:10', title: 'Чиним блок питания: где искать вздутые конденсаторы', meta: 'Паяльник и кофе' },
+      { pal: 'orange', sx: 14, sy: 26, ss: 58, bh: 30, dur: '31:02', title: 'Паяльная станция за 2000 рублей против дорогой', meta: 'Техно Гараж' }
+    ].map((v) => {
+      const t = tags[v.state] || ['', 'transparent', 'transparent'];
+      return Object.assign(paint(v), {
+        tag: t[0], tagBg: t[1], tagFg: t[2],
+        dim: v.state === 'done',
+        titleFg: v.state === 'done' ? '#8C919A' : '#F2F2EE',
+        ring: v.focus ? '4px solid ' + accent : '0px solid transparent',
+        scale: v.focus ? 1.04 : 1
+      });
+    });
+    const rel = [
+      { pal: 'red', sx: 14, sy: 18, ss: 150, bh: 34, dur: '27:36', title: 'Проектор с барахолки: стоит ли он своих денег', meta: 'Техно Гараж · 342 тыс.' },
+      { pal: 'yellow', sx: 40, sy: 10, ss: 120, bh: 40, dur: '9:58', title: 'OLED или ЖК: что выбрать для тёмной комнаты', meta: 'Экран и свет · 1,4 млн' },
+      { pal: 'purple', sx: 60, sy: 22, ss: 130, bh: 30, dur: '17:22', title: 'Как устроен процессор, если объяснять на кухне', meta: 'Простая физика · 980 тыс.' },
+      { pal: 'green', sx: 20, sy: 12, ss: 130, bh: 40, dur: '15:20', title: 'Пульт из старого телефона за вечер', meta: 'Техно Гараж · 173 тыс.' }
+    ].map(paint);
+    return { accent, queue, rel };
+  }
+}
+</script>
+</body>
+</html>

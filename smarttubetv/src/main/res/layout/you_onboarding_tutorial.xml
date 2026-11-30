@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tutorial.dc.html: the remote cheat sheet on the left, a TV and a remote drawn on the right. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingStart="56dp"
+    android:paddingTop="32dp"
+    android:paddingEnd="56dp"
+    android:paddingBottom="32dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_onboarding_wordmark"
+            style="@style/you_onboarding_wordmark" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/you_onboarding_tutorial_back"
+            android:textColor="@color/you_text_caption"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.04"
+                android:text="@string/you_onboarding_tutorial_step"
+                android:textAllCaps="true"
+                android:textColor="@color/you_accent"
+                android:textSize="11sp"
+                app:youFont="bodyBold" />
+
+            <!-- line-height 1.08 (Unbounded's own is 1.24) -->
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9.6dp"
+                android:layout_marginBottom="-2.4dp"
+                android:letterSpacing="-0.03"
+                android:lineSpacingMultiplier="0.871"
+                android:text="@string/you_onboarding_tutorial_title"
+                android:textColor="@color/you_text"
+                android:textSize="30sp"
+                app:youFont="displayMedium" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/you_onboarding_sheet"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="11dp">
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/you_onboarding_tutorial_lists"
+                    android:textColor="@color/you_text"
+                    android:textSize="12sp"
+                    app:youFont="bodyBold" />
+
+                <LinearLayout style="@style/you_onboarding_key_row">
+
+                    <LinearLayout style="@style/you_onboarding_keys">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key"
+                            android:text="◀" />
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key"
+                            android:text="▲" />
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key"
+                            android:text="▶" />
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key"
+                            android:text="▼" />
+                    </LinearLayout>
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        style="@style/you_onboarding_key_action"
+                        android:text="@string/you_onboarding_tutorial_pick" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/you_onboarding_key_row">
+
+                    <LinearLayout style="@style/you_onboarding_keys">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key_ok"
+                            android:text="OK" />
+                    </LinearLayout>
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        style="@style/you_onboarding_key_action"
+                        android:text="@string/you_onboarding_tutorial_watch" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/you_onboarding_key_row">
+
+                    <LinearLayout style="@style/you_onboarding_keys">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key_wide"
+                            android:text="@string/you_onboarding_tutorial_hold_ok" />
+                    </LinearLayout>
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        style="@style/you_onboarding_key_action"
+                        android:text="@string/you_onboarding_tutorial_hold_ok_action" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/you_onboarding_sheet"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="11dp">
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/you_onboarding_tutorial_player"
+                    android:textColor="@color/you_text"
+                    android:textSize="12sp"
+                    app:youFont="bodyBold" />
+
+                <LinearLayout style="@style/you_onboarding_key_row">
+
+                    <LinearLayout style="@style/you_onboarding_keys">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key_ok"
+                            android:text="OK" />
+                    </LinearLayout>
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        style="@style/you_onboarding_key_action"
+                        android:text="@string/you_onboarding_tutorial_controls" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/you_onboarding_key_row">
+
+                    <LinearLayout style="@style/you_onboarding_keys">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key_accent"
+                            android:text="◀" />
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key_accent"
+                            android:text="▶" />
+                    </LinearLayout>
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        style="@style/you_onboarding_key_action"
+                        android:text="@string/you_onboarding_tutorial_seek" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/you_onboarding_key_row">
+
+                    <LinearLayout style="@style/you_onboarding_keys">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key"
+                            android:text="▼" />
+                    </LinearLayout>
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        style="@style/you_onboarding_key_action"
+                        android:text="@string/you_onboarding_tutorial_more" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/you_onboarding_key_row">
+
+                    <LinearLayout style="@style/you_onboarding_keys">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            style="@style/you_onboarding_key_wide"
+                            android:text="@string/you_onboarding_tutorial_menu" />
+                    </LinearLayout>
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        style="@style/you_onboarding_key_action"
+                        android:text="@string/you_onboarding_tutorial_menu_action" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_onboarding_got_it"
+                style="@style/you_onboarding_button_primary"
+                android:layout_height="46dp"
+                android:layout_marginStart="-5dp"
+                android:layout_marginBottom="-5dp"
+                android:paddingStart="27dp"
+                android:paddingEnd="27dp"
+                android:text="@string/you_onboarding_tutorial_got_it"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <!-- The drawing: positions are the mockup's, halved -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="36dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:importantForAccessibility="noHideDescendants">
+
+            <FrameLayout
+                android:layout_width="450dp"
+                android:layout_height="253dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/you_onboarding_tv"
+                android:padding="5dp">
+
+                <include layout="@layout/you_onboarding_tutorial_screen" />
+            </FrameLayout>
+
+            <ImageView
+                android:layout_width="492dp"
+                android:layout_height="428dp"
+                android:contentDescription="@null"
+                android:src="@drawable/you_onboarding_tutorial_curve" />
+
+            <include layout="@layout/you_onboarding_tutorial_remote" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_onboarding_seek_hint"
+                android:layout_width="145dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="200dp"
+                android:layout_marginTop="300dp"
+                android:gravity="end"
+                android:lineSpacingMultiplier="1.025"
+                android:textColor="@color/you_text_caption"
+                android:textSize="9.5sp" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 64px 112px 0; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 56px">
+      <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+      <nav aria-label="Разделы" style="display: flex; align-items: center; gap: 8px">
+        <button type="button" style="height: 56px; padding: 0 26px 0 22px; border: 0; border-radius: 28px; background: #1B1D21; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 12px"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{accent}}"></span>Главная</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Подписки</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Shorts</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">История</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Плейлисты</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Музыка</button>
+        <button type="button" style="height: 56px; padding: 0 18px 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 8px">Ещё<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <button type="button" aria-label="Поиск" style="width: 56px; height: 56px; border: 0; border-radius: 28px; background: #17191C; color: #F2F2EE; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+      <button type="button" aria-label="Аккаунт" style="width: 56px; height: 56px; border: 0; border-radius: 28px; background: #2B2350; color: #B9A3FF; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500; display: grid; place-items: center">А</button>
+      <div style="margin-left: 20px; font-family: Unbounded, sans-serif; font-size: 36px; font-weight: 400; font-variant-numeric: tabular-nums">21:40</div>
+    </div>
+  </header>
+
+  <h1 style="margin: 56px 0 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 64px; line-height: 1.05; letter-spacing: -0.03em">Что посмотрим?</h1>
+
+  <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #8C919A">Продолжить просмотр</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+      <sc-for list="{{cont}}" as="v" hint-placeholder-count="4">
+        <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px; transform: scale({{v.scale}}); transform-origin: center top">
+          <div style="position: relative; height: 225px; border-radius: 20px; overflow: hidden; background: {{v.bg}}; outline: {{v.ring}}; outline-offset: 6px">
+            <div style="position: absolute; left: {{v.sx}}%; top: {{v.sy}}%; width: {{v.ss}}px; height: {{v.ss}}px; border-radius: 50%; background: {{v.sun}}"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{v.bh}}%; background: {{v.band}}"></div>
+            <sc-if value="{{v.word}}" hint-placeholder-val="{{ true }}">
+              <div style="position: absolute; left: 24px; top: 22px; width: 250px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em; color: #F2F2EE">{{v.word}}</div>
+            </sc-if>
+            <div style="position: absolute; right: 14px; bottom: 20px; padding: 4px 10px; border-radius: 10px; background: rgba(13,14,16,0.82); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{v.dur}}</div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(13,14,16,0.6)"><div style="width: {{v.prog}}%; height: 100%; background: {{accent}}"></div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+            <div style="font-size: 24px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</div>
+            <div style="font-size: 19px; color: #8C919A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.meta}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="margin-top: 64px; display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #8C919A">Рекомендации</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+      <sc-for list="{{recs}}" as="v" hint-placeholder-count="4">
+        <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px">
+          <div style="position: relative; height: 225px; border-radius: 20px; overflow: hidden; background: {{v.bg}}">
+            <div style="position: absolute; left: {{v.sx}}%; top: {{v.sy}}%; width: {{v.ss}}px; height: {{v.ss}}px; border-radius: 50%; background: {{v.sun}}"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{v.bh}}%; background: {{v.band}}"></div>
+            <sc-if value="{{v.word}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; left: 24px; top: 22px; width: 250px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em; color: #F2F2EE">{{v.word}}</div>
+            </sc-if>
+            <div style="position: absolute; right: 14px; bottom: 14px; padding: 4px 10px; border-radius: 10px; background: {{v.badgeBg}}; color: {{v.badgeFg}}; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{v.dur}}</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+            <div style="font-size: 24px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</div>
+            <div style="font-size: 19px; color: #8C919A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.meta}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const P = {
+      blue: ['#1B3149', '#7CB8FF', '#264766'],
+      purple: ['#2B2350', '#B9A3FF', '#3B3170'],
+      pink: ['#45213A', '#FF8FC7', '#632D52'],
+      yellow: ['#3E3519', '#F4D58D', '#5C4E24'],
+      orange: ['#45280F', '#FFB347', '#6A3D18'],
+      teal: ['#163440', '#7FD0DC', '#22495A'],
+      green: ['#1B3727', '#9EE6B5', '#285238'],
+      red: ['#45191A', '#FF8A7A', '#682824']
+    };
+    const paint = (v) => {
+      const p = P[v.pal];
+      return Object.assign({}, v, {
+        bg: p[0], sun: p[1], band: p[2],
+        ring: v.focus ? '4px solid ' + accent : '0px solid transparent',
+        scale: v.focus ? 1.04 : 1,
+        badgeBg: v.live ? accent : 'rgba(13,14,16,0.82)',
+        badgeFg: v.live ? '#0D0E10' : '#F2F2EE',
+        word: v.word || ''
+      });
+    };
+    const cont = [
+      { pal: 'blue', sx: 58, sy: 14, ss: 150, bh: 34, word: 'ЧТО ВНУТРИ ЭКРАНА', dur: '24:13', prog: 62, focus: true,
+        title: 'Как устроен ЖК-экран: разбираем старый телевизор', meta: 'Техно Гараж · осталось 9 мин' },
+      { pal: 'orange', sx: 10, sy: 22, ss: 120, bh: 40, dur: '18:40', prog: 30,
+        title: 'Ферментация дома: кимчи за три дня', meta: 'Кухня без спешки · осталось 13 мин' },
+      { pal: 'purple', sx: 40, sy: 30, ss: 170, bh: 22, dur: '3:02:11', prog: 15,
+        title: 'Lo-fi для работы и учёбы — три часа', meta: 'Тихая волна · осталось 2 ч 34 мин' },
+      { pal: 'teal', sx: 66, sy: 8, ss: 110, bh: 46, word: 'МОСТЫ', dur: '16:05', prog: 80,
+        title: 'Почему мосты не падают: инженерия на пальцах', meta: 'Простая физика · осталось 3 мин' }
+    ].map(paint);
+    const recs = [
+      { pal: 'green', sx: 18, sy: 12, ss: 130, bh: 38, dur: '42:17',
+        title: 'Байкал зимой: 400 км по льду на велосипеде', meta: 'Северный маршрут · 860 тыс. · 2 недели' },
+      { pal: 'red', sx: 60, sy: 26, ss: 140, bh: 30, word: 'СИНТ ИЗ ПРИНТЕРА', dur: '21:50',
+        title: 'Собрал синтезатор из старого принтера', meta: 'Паяльник и кофе · 312 тыс. · 5 дней' },
+      { pal: 'yellow', sx: 36, sy: 18, ss: 160, bh: 26, dur: '12:34',
+        title: 'Как гроссмейстер ловит в ловушку за 12 ходов', meta: 'Шахматный клуб · 1,1 млн · месяц' },
+      { pal: 'pink', sx: 8, sy: 30, ss: 120, bh: 36, dur: 'В ЭФИРЕ', live: true,
+        title: 'Собираем бюджетный ПК вместе со зрителями', meta: 'Техно Гараж · 2,4 тыс. смотрят' }
+    ].map(paint);
+    return { accent, cont, recs };
+  }
+}
+</script>
+</body>
+</html>

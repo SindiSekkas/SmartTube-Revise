@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Segment of a segmented control: filled when selected, ringed when focused.
+    The ring sits 1 dp outside the segment, so the view is 3 dp larger than the segment on every side.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector
+            android:enterFadeDuration="@integer/you_anim_focus"
+            android:exitFadeDuration="@integer/you_anim_focus">
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <stroke android:width="@dimen/you_focus_ring" android:color="@color/you_accent" />
+                    <corners android:radius="17dp" />
+                </shape>
+            </item>
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+        <selector
+            android:enterFadeDuration="@integer/you_anim_focus"
+            android:exitFadeDuration="@integer/you_anim_focus">
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/you_border" />
+                    <corners android:radius="14dp" />
+                </shape>
+            </item>
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+</layer-list>

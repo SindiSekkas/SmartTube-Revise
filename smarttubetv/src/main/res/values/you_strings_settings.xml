@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen. English is the default language. -->
+<resources>
+    <string name="you_settings_title">Settings</string>
+    <string name="you_settings_version">you %s · Android TV</string>
+</resources>

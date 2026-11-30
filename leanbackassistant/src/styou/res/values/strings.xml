@@ -1,0 +1,5 @@
+<resources translatable="false">
+    <string name="search_label">you</string>
+    <string name="settings_description">you videos</string>
+    <string name="search_authority">app.you.search_provider</string>
+</resources>

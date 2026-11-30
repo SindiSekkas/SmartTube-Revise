@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search screen (Search.dc.html) and its empty state (States.dc.html). -->
+<resources>
+    <string name="you_search_hint">What are we looking for?</string>
+    <string name="you_search_voice">Voice</string>
+    <string name="you_search_listening">Listening…</string>
+    <string name="you_search_key_search">Search</string>
+    <string name="you_search_key_space">Space</string>
+    <string name="you_search_key_backspace">Delete</string>
+    <string name="you_search_found">Found</string>
+    <string name="you_search_nothing_found">Nothing found for “%s”</string>
+</resources>

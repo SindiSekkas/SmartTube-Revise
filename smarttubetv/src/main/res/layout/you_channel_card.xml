@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Channel result card of Search.dc.html: a panel the size of a thumbnail with the avatar, "CHANNEL",
+    the name and the subscriber count. Same outer size and focus behaviour as the video card.
+-->
+<com.liskovsoft.smartyoutubetv2.tv.you.channel.ChannelCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="210dp"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="122.5dp"
+        android:duplicateParentState="true"
+        android:foreground="@drawable/you_focus_ring_thumb"
+        android:padding="5dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/you_channel_card_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.channel.AvatarView
+                android:id="@+id/you_channel_card_avatar"
+                android:layout_width="56dp"
+                android:layout_height="56dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginLeft="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.06"
+                    android:text="@string/you_channel_card_eyebrow"
+                    android:textColor="@color/you_text_caption"
+                    android:textSize="@dimen/you_text_eyebrow"
+                    app:youFont="bodyBold" />
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_channel_card_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/you_text"
+                    android:textSize="13sp"
+                    app:youFont="bodyBold" />
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_channel_card_meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textColor="@color/you_text_caption"
+                    android:textSize="@dimen/you_text_meta" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</com.liskovsoft.smartyoutubetv2.tv.you.channel.ChannelCardView>

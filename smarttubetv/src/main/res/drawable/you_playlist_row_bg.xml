@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Row of the playlist (Playlist.dc.html): raised fill and the accent ring 2 dp outside it when focused.
+    The view is 4 dp larger than the row on every side.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector
+            android:enterFadeDuration="@integer/you_anim_focus"
+            android:exitFadeDuration="@integer/you_anim_focus">
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <stroke android:width="@dimen/you_focus_ring" android:color="@color/you_accent" />
+                    <corners android:radius="17dp" />
+                </shape>
+            </item>
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+    <item android:left="4dp" android:top="4dp" android:right="4dp" android:bottom="4dp">
+        <selector
+            android:enterFadeDuration="@integer/you_anim_focus"
+            android:exitFadeDuration="@integer/you_anim_focus">
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/you_card_raised" />
+                    <corners android:radius="13dp" />
+                </shape>
+            </item>
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+</layer-list>

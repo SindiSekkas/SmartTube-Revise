@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player buttons that have no SmartTube action behind them. -->
+<resources>
+    <item name="you_player_action_more" type="id" />
+    <item name="you_player_action_go_live" type="id" />
+    <!-- Not a button: the line between the video and the playback groups of Player.dc.html -->
+    <item name="you_player_divider" type="id" />
+</resources>

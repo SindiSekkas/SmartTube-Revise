@@ -13,11 +13,11 @@
  */
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks;
 
-import android.content.Context;
 import android.util.SparseArray;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import androidx.leanback.R;
 import androidx.leanback.widget.Action;
 import androidx.leanback.widget.ObjectAdapter;
@@ -132,15 +132,6 @@ class ControlBarPresenter extends Presenter {
             };
         }
 
-        int getChildMarginFromCenter(Context context, int numControls) {
-            // Includes margin between icons plus two times half the icon width.
-            //return getChildMarginDefault(context) + getControlIconWidth(context);
-
-            // TODO: modified
-            // Decrease margin between player's buttons
-            return getChildMarginDefault(context) + getControlIconWidth(context) / 3;
-        }
-
         void showControls(Presenter presenter) {
             ObjectAdapter adapter = getDisplayedAdapter();
             int adapterSize = adapter == null ? 0 : adapter.size();
@@ -157,8 +148,6 @@ class ControlBarPresenter extends Presenter {
                     position++) {
                 bindControlToAction(position, adapter, presenter);
             }
-            mControlBar.setChildMarginFromCenter(
-                    getChildMarginFromCenter(mControlBar.getContext(), adapterSize));
         }
 
         void bindControlToAction(int position, Presenter presenter) {
@@ -200,8 +189,20 @@ class ControlBarPresenter extends Presenter {
             }
             if (vh.view.getParent() == null) {
                 mControlBar.addView(vh.view);
+                setSpacing(vh.view, position);
             }
             presenter.onBindViewHolder(vh, item);
+        }
+
+        private void setSpacing(View child, int position) {
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) child.getLayoutParams();
+            int spacing = position > 0 ? mChildSpacing : 0;
+            if (mControlBar.getOrientation() == LinearLayout.VERTICAL) {
+                lp.topMargin = spacing;
+            } else {
+                lp.leftMargin = spacing;
+            }
+            child.setLayoutParams(lp);
         }
 
         /**
@@ -217,8 +218,7 @@ class ControlBarPresenter extends Presenter {
     OnControlLongClickedListener mOnControlLongClickedListener;
     OnControlSelectedListener mOnControlSelectedListener;
     private int mLayoutResourceId;
-    private static int sChildMarginDefault;
-    private static int sControlIconWidth;
+    private int mChildSpacing;
     boolean mDefaultFocusToMiddle = true;
     boolean mFocusRecovery = true;
     boolean mIsSharedFocusEnabled = true;
@@ -310,20 +310,12 @@ class ControlBarPresenter extends Presenter {
         vh.mData = null;
     }
 
-    int getChildMarginDefault(Context context) {
-        if (sChildMarginDefault == 0) {
-            sChildMarginDefault = context.getResources().getDimensionPixelSize(
-                    R.dimen.lb_playback_controls_child_margin_default);
-        }
-        return sChildMarginDefault;
-    }
-
-    int getControlIconWidth(Context context) {
-        if (sControlIconWidth == 0) {
-            sControlIconWidth = context.getResources().getDimensionPixelSize(
-                    R.dimen.lb_control_icon_width);
-        }
-        return sControlIconWidth;
+    /**
+     * Space between neighbouring controls in px. Negative values let the focus ring margins
+     * of the buttons overlap.
+     */
+    void setChildSpacing(int spacing) {
+        mChildSpacing = spacing;
     }
 
     /**

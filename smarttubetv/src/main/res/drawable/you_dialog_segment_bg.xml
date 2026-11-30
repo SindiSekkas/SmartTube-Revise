@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One option of a segmented control. The view is 3 dp larger than the pill: the ring sits 1 dp outside it. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/you_focus_ring_pill" />
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+        <selector
+            android:enterFadeDuration="@integer/you_anim_focus"
+            android:exitFadeDuration="@integer/you_anim_focus">
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/you_border" />
+                    <corners android:radius="100dp" />
+                </shape>
+            </item>
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+</layer-list>
