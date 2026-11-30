@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_system_offline_title">Нет интернета</string>
+    <string name="you_system_offline_lead">Телевизор не видит сеть. Проверьте Wi‑Fi или кабель, а мы будем пробовать подключиться сами.</string>
+    <string name="you_system_offline_retry">Повторить сейчас</string>
+    <string name="you_system_offline_settings">Настройки сети</string>
+    <string name="you_system_offline_next_attempt">Следующая попытка через %s</string>
+    <string name="you_system_offline_seconds">%d с</string>
+    <string name="you_system_offline_checking">Проверяем подключение…</string>
+    <string name="you_system_offline_what_to_check">Что проверить</string>
+    <string name="you_system_offline_check_router">Роутер включён, другие устройства дома в сети</string>
+    <string name="you_system_offline_check_network">Телевизор подключён к той же сети: %s</string>
+    <string name="you_system_offline_check_network_path">Настройки → Сеть</string>
+    <string name="you_system_offline_check_clock">Дата и время на телевизоре верные. Если часы сбились, YouTube не откроется даже при рабочей сети</string>
+
+    <string name="you_system_update_eyebrow">Обновление</string>
+    <string name="you_system_update_title">Вышла версия %s</string>
+    <string name="you_system_update_whats_new">Что нового</string>
+    <string name="you_system_update_install">Обновить</string>
+    <string name="you_system_update_later">Позже</string>
+    <string name="you_system_update_skip">Пропустить эту версию</string>
+    <string name="you_system_update_permission">Android попросит разрешить установку из этого приложения. Это нужно один раз.</string>
+</resources>

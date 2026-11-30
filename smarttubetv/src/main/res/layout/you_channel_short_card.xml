@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Vertical card for Shorts: the shared video card with a 9:16 thumbnail of 128 x 227.5 dp, six to a row
+    in the width of four video cards. The frame is 5 dp wider on every side for the focus ring.
+-->
+<com.liskovsoft.smartyoutubetv2.tv.you.widget.VideoCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="138dp"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/you_card_ring"
+        android:layout_width="match_parent"
+        android:layout_height="237.5dp"
+        android:duplicateParentState="true"
+        android:foreground="@drawable/you_focus_ring_thumb"
+        android:padding="5dp">
+
+        <FrameLayout
+            android:id="@+id/you_card_thumb_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/you_thumb_placeholder">
+
+            <ImageView
+                android:id="@+id/you_card_thumb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_card_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="7dp"
+                android:layout_marginRight="7dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/you_badge"
+                android:paddingLeft="5dp"
+                android:paddingTop="2dp"
+                android:paddingRight="5dp"
+                android:paddingBottom="2dp"
+                android:textColor="@color/you_text"
+                android:textSize="@dimen/you_text_badge"
+                android:visibility="gone"
+                app:youFont="bodyBold" />
+
+            <FrameLayout
+                android:id="@+id/you_card_progress"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_gravity="bottom"
+                android:background="@color/you_scrim_light"
+                android:visibility="gone">
+
+                <View
+                    android:id="@+id/you_card_progress_fill"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/you_accent" />
+            </FrameLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_card_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:lineSpacingMultiplier="1.15"
+        android:maxLines="2"
+        android:paddingLeft="7dp"
+        android:paddingRight="7dp"
+        android:textColor="@color/you_text"
+        android:textSize="@dimen/you_text_card_title"
+        app:youFont="bodySemibold" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_card_meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingLeft="7dp"
+        android:paddingRight="7dp"
+        android:textColor="@color/you_text_caption"
+        android:textSize="@dimen/you_text_meta" />
+</com.liskovsoft.smartyoutubetv2.tv.you.widget.VideoCardView>

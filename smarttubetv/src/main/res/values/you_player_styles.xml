@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Arrow key of the hint next to a Short, Shorts.dc.html -->
+    <style name="YouPlayerShortsKey">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:background">@drawable/you_player_key_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/you_text</item>
+        <item name="android:textSize">8sp</item>
+    </style>
+
+    <style name="YouPlayerShortsKeyLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">7dp</item>
+        <item name="android:textColor">@color/you_text_secondary</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+</resources>

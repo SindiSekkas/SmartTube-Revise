@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "What shall we watch?" above the first row of Home (Main.dc.html h1). -->
+<com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="56dp"
+    android:layout_marginLeft="56dp"
+    android:layout_marginTop="@dimen/you_browse_heading_top"
+    android:layout_marginBottom="@dimen/you_browse_heading_bottom"
+    android:letterSpacing="-0.03"
+    android:singleLine="true"
+    android:text="@string/you_browse_heading"
+    android:textColor="@color/you_text"
+    android:textSize="@dimen/you_text_display"
+    app:youFont="displayMedium" />

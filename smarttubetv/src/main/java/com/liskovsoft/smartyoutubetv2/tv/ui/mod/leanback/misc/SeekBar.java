@@ -16,9 +16,9 @@
 
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.misc;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -26,20 +26,26 @@ import android.graphics.drawable.Drawable;
 import android.os.Build.VERSION;
 import android.os.Bundle;
 import android.util.AttributeSet;
+import android.util.SparseIntArray;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import androidx.annotation.RestrictTo;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import androidx.leanback.R;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarSegment;
+import com.liskovsoft.smartyoutubetv2.tv.R;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static androidx.annotation.RestrictTo.Scope.LIBRARY_GROUP;
 
 /**
- * Replacement of SeekBar, has two bar heights and two thumb size when focused/not_focused.
+ * Seek bar of Player.dc.html: chapters are separate rounded pieces with gaps between them, the played
+ * part is drawn in the accent colour over the buffered part, SponsorBlock segments are drawn on top in
+ * their colours, and a white thumb gets an accent ring while the bar holds focus.
  * The widget does not deal with KeyEvent, it's client's responsibility to set a key listener.
  * @hide
  */
@@ -64,125 +70,176 @@ public final class SeekBar extends View {
         public abstract boolean onAccessibilitySeekProgress(int progress);
     }
 
-    private static class SeekBarRectangle {
-        public final RectF rect = new RectF();
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static class ColoredSegment {
+        final float start;
+        final float end;
+        final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        ColoredSegment(float start, float end, int color) {
+            this.start = start;
+            this.end = end;
+            paint.setColor(color);
+        }
     }
 
-    private final RectF mProgressRect = new RectF();
-    private final RectF mSecondProgressRect = new RectF();
-    private final RectF mBackgroundRect = new RectF();
+    /** Jumps longer than this (px) are animated, so holding a seek key moves the thumb smoothly. */
+    private static final float ANIMATE_JUMP_PX = 2;
+    private static final long SCRUB_ANIMATION_MS = 120;
+
+    private final RectF mPiece = new RectF();
+    private final RectF mSegment = new RectF();
+    private final Paint mTrackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mSecondProgressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mProgressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mKnobPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mThumbPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mRingPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final List<Float> mChapterStarts = new ArrayList<>();
+    private final List<ColoredSegment> mColoredSegments = new ArrayList<>();
+    private final SparseIntArray mSegmentColors = new SparseIntArray();
+    private final int mChapterMarkerColor;
+    private final float mBarHeight;
+    private final float mChapterGap;
+    private final float mSegmentRadius;
+    private final float mThumbRadius;
+    private final float mRingRadius;
+    private final ValueAnimator mScrubAnimator = ValueAnimator.ofFloat(0, 1);
 
     private int mProgress;
     private int mSecondProgress;
     private int mMax;
-    private int mKnobx;
-
-    private int mActiveRadius;
-    private int mBarHeight;
-    private int mActiveBarHeight;
-    private final List<SeekBarRectangle> mSeekBarRectangles = new ArrayList<>();
+    private float mDisplayedProgress;
 
     private AccessibilitySeekListener mAccessibilitySeekListener;
 
     public SeekBar(Context context, AttributeSet attrs) {
         super(context, attrs);
+        float density = context.getResources().getDisplayMetrics().density;
+        mBarHeight = 6 * density;
+        mChapterGap = 3 * density;
+        mSegmentRadius = 1.5f * density;
+        mThumbRadius = 8 * density;
+        // The ring is 2 dp wide and starts 2.5 dp outside the thumb
+        mRingRadius = mThumbRadius + 3.5f * density;
+
+        mTrackPaint.setColor(ContextCompat.getColor(context, R.color.you_track));
+        mSecondProgressPaint.setColor(ContextCompat.getColor(context, R.color.you_track_buffered));
+        mProgressPaint.setColor(ContextCompat.getColor(context, R.color.you_accent));
+        mThumbPaint.setColor(ContextCompat.getColor(context, R.color.you_text));
+        mRingPaint.setColor(ContextCompat.getColor(context, R.color.you_accent));
+        mRingPaint.setStyle(Paint.Style.STROKE);
+        mRingPaint.setStrokeWidth(2 * density);
+
+        // Chapters arrive as thin black markers at their start
+        mChapterMarkerColor = ContextCompat.getColor(context, R.color.black);
+        mapSegmentColor(context, R.color.green, R.color.you_segment_sponsor);
+        mapSegmentColor(context, R.color.cyan, R.color.you_segment_intro);
+        mapSegmentColor(context, R.color.blue, R.color.you_segment_outro);
+        mapSegmentColor(context, R.color.yellow, R.color.you_tint_orange_fg);
+        mapSegmentColor(context, R.color.magenta, R.color.you_tint_purple_fg);
+        mapSegmentColor(context, R.color.orange_peel, R.color.you_tint_red_fg);
+        mapSegmentColor(context, R.color.light_blue, R.color.you_tint_blue_fg);
+        mapSegmentColor(context, R.color.light_pink, R.color.you_tint_pink_fg);
+        mapSegmentColor(context, R.color.electric_violet, R.color.you_tint_purple_fg);
+
+        mScrubAnimator.setDuration(SCRUB_ANIMATION_MS);
+        mScrubAnimator.setInterpolator(new DecelerateInterpolator());
         setWillNotDraw(false);
-        mBackgroundPaint.setColor(Color.GRAY);
-        mSecondProgressPaint.setColor(Color.LTGRAY);
-        mProgressPaint.setColor(Color.RED);
-        mKnobPaint.setColor(Color.WHITE);
-        mBarHeight = context.getResources().getDimensionPixelSize(
-                R.dimen.lb_playback_transport_progressbar_bar_height);
-        mActiveBarHeight = context.getResources().getDimensionPixelSize(
-                R.dimen.lb_playback_transport_progressbar_active_bar_height);
-        mActiveRadius = context.getResources().getDimensionPixelSize(
-                R.dimen.lb_playback_transport_progressbar_active_radius);
     }
 
-    /**
-     * Set radius in pixels for thumb when SeekBar is focused.
-     */
-    public void setActiveRadius(int radius) {
-        mActiveRadius = radius;
-        calculate();
-    }
-
-    /**
-     * Set horizontal bar height in pixels when SeekBar is not focused.
-     */
-    public void setBarHeight(int barHeight) {
-        mBarHeight = barHeight;
-        calculate();
-    }
-
-    /**
-     * Set horizontal bar height in pixels when SeekBar is focused.
-     */
-    public void setActiveBarHeight(int activeBarHeight) {
-        mActiveBarHeight = activeBarHeight;
-        calculate();
+    private void mapSegmentColor(Context context, int sponsorBlockColor, int youColor) {
+        mSegmentColors.put(ContextCompat.getColor(context, sponsorBlockColor), ContextCompat.getColor(context, youColor));
     }
 
     @Override
-    protected void onFocusChanged(boolean gainFocus,
-            int direction, Rect previouslyFocusedRect) {
+    protected void onFocusChanged(boolean gainFocus, int direction, Rect previouslyFocusedRect) {
         super.onFocusChanged(gainFocus, direction, previouslyFocusedRect);
-        calculate();
-        //calculateSegments();
-    }
-
-    @Override
-    protected void onSizeChanged(final int w, final int h, final int oldw, final int oldh) {
-        super.onSizeChanged(w, h, oldw, oldh);
-        calculate();
+        invalidate();
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        final int radius = isFocused() ? mActiveRadius : mBarHeight / 2;
-        canvas.drawRoundRect(mBackgroundRect, radius, radius, mBackgroundPaint);
-        if (mSecondProgressRect.right > mSecondProgressRect.left) {
-            canvas.drawRoundRect(mSecondProgressRect, radius, radius, mSecondProgressPaint);
-        }
-        canvas.drawRoundRect(mProgressRect, radius, radius, mProgressPaint);
 
-        for (SeekBarRectangle rectangle : mSeekBarRectangles) {
-            canvas.drawRoundRect(rectangle.rect, radius, radius, rectangle.paint);
+        float width = getWidth();
+        float top = (getHeight() - mBarHeight) / 2;
+        float bottom = top + mBarHeight;
+        float radius = mBarHeight / 2;
+        float playedX = fraction(mDisplayedProgress) * width;
+        float bufferedX = fraction(mSecondProgress) * width;
+
+        int pieces = mChapterStarts.size() + 1;
+        for (int i = 0; i < pieces; i++) {
+            float start = i == 0 ? 0 : mChapterStarts.get(i - 1) * width + mChapterGap / 2;
+            float end = i == pieces - 1 ? width : mChapterStarts.get(i) * width - mChapterGap / 2;
+            if (end <= start) {
+                continue;
+            }
+            mPiece.set(start, top, end, bottom);
+            canvas.drawRoundRect(mPiece, radius, radius, mTrackPaint);
+            drawPieceUpTo(canvas, bufferedX, radius, mSecondProgressPaint);
+            drawPieceUpTo(canvas, playedX, radius, mProgressPaint);
         }
 
-        canvas.drawCircle(mKnobx, getHeight() / 2, radius, mKnobPaint);
+        for (ColoredSegment segment : mColoredSegments) {
+            mSegment.set(segment.start * width, top, segment.end * width, bottom);
+            canvas.drawRoundRect(mSegment, mSegmentRadius, mSegmentRadius, segment.paint);
+        }
+
+        float centerY = getHeight() / 2f;
+        canvas.drawCircle(playedX, centerY, mThumbRadius, mThumbPaint);
+        if (isFocused()) {
+            canvas.drawCircle(playedX, centerY, mRingRadius, mRingPaint);
+        }
+    }
+
+    /**
+     * Fills the current chapter piece up to x. The piece keeps its rounded start and gets a straight
+     * cut at x, like the overflow-clipped fill of the mockup.
+     */
+    private void drawPieceUpTo(Canvas canvas, float x, float radius, Paint paint) {
+        if (x <= mPiece.left) {
+            return;
+        }
+        canvas.save();
+        canvas.clipRect(mPiece.left, mPiece.top, Math.min(x, mPiece.right), mPiece.bottom);
+        canvas.drawRoundRect(mPiece, radius, radius, paint);
+        canvas.restore();
+    }
+
+    private float fraction(float progress) {
+        return mMax > 0 ? Math.max(0, Math.min(1, progress / mMax)) : 0;
     }
 
     /**
      * Set progress within 0 and {@link #getMax()}
      */
     public void setProgress(int progress) {
-        if (progress > mMax) {
-            progress = mMax;
-        } else if (progress < 0) {
-            progress = 0;
+        mProgress = Math.max(0, Math.min(progress, mMax));
+
+        float jumpPx = Math.abs(fraction(mProgress) - fraction(mDisplayedProgress)) * getWidth();
+        mScrubAnimator.cancel();
+        mScrubAnimator.removeAllUpdateListeners();
+
+        if (isFocused() && jumpPx > ANIMATE_JUMP_PX) {
+            float from = mDisplayedProgress;
+            float to = mProgress;
+            mScrubAnimator.addUpdateListener(animation -> {
+                mDisplayedProgress = from + (to - from) * animation.getAnimatedFraction();
+                invalidate();
+            });
+            mScrubAnimator.start();
+        } else {
+            mDisplayedProgress = mProgress;
+            invalidate();
         }
-        mProgress = progress;
-        calculate();
     }
 
     /**
      * Set secondary progress within 0 and {@link #getMax()}
      */
     public void setSecondaryProgress(int progress) {
-        if (progress > mMax) {
-            progress = mMax;
-        } else if (progress < 0) {
-            progress = 0;
-        }
-        mSecondProgress = progress;
-        calculate();
+        mSecondProgress = Math.max(0, Math.min(progress, mMax));
+        invalidate();
     }
 
     /**
@@ -190,13 +247,6 @@ public final class SeekBar extends View {
      */
     public int getProgress() {
         return mProgress;
-    }
-
-    /**
-     * Get secondary progress within 0 and {@link #getMax()}
-     */
-    public int getSecondProgress() {
-        return mSecondProgress;
     }
 
     /**
@@ -210,8 +260,8 @@ public final class SeekBar extends View {
      * Set max value.
      */
     public void setMax(int max) {
-        this.mMax = max;
-        calculate();
+        mMax = max;
+        invalidate();
     }
 
     /**
@@ -219,6 +269,7 @@ public final class SeekBar extends View {
      */
     public void setProgressColor(int color) {
         mProgressPaint.setColor(color);
+        mRingPaint.setColor(color);
     }
 
     /**
@@ -229,39 +280,10 @@ public final class SeekBar extends View {
     }
 
     /**
-     * Set color for second progress which is usually for buffering indication.
+     * Returns where the thumb is drawn, in px from the left edge of the bar.
      */
-    public int getSecondaryProgressColor() {
-        return mSecondProgressPaint.getColor();
-    }
-
-    private void calculate() {
-        final int barHeight = isFocused() ? mActiveBarHeight : mBarHeight;
-
-        final int width = getWidth();
-        final int height = getHeight();
-        final int verticalPadding = (height - barHeight) / 2;
-
-        mBackgroundRect.set(mBarHeight / 2, verticalPadding,
-                width - mBarHeight / 2, height - verticalPadding);
-
-        final int radius = isFocused() ? mActiveRadius : mBarHeight / 2;
-        final int progressWidth = width - radius * 2;
-        final float progressPixels = mProgress / (float) mMax * progressWidth;
-        mProgressRect.set(mBarHeight / 2, verticalPadding, mBarHeight / 2 + progressPixels,
-                height - verticalPadding);
-
-        final float secondProgressPixels = mSecondProgress / (float) mMax * progressWidth;
-        mSecondProgressRect.set(mProgressRect.right, verticalPadding,
-                mBarHeight / 2 + secondProgressPixels, height - verticalPadding);
-
-        mKnobx = radius + (int) progressPixels;
-
-        for (SeekBarRectangle seekBarRectangle : mSeekBarRectangles) {
-            seekBarRectangle.rect.set(seekBarRectangle.rect.left, verticalPadding, seekBarRectangle.rect.right, height - verticalPadding);
-        }
-
-        invalidate();
+    public float getThumbX() {
+        return fraction(mProgress) * getWidth();
     }
 
     @Override
@@ -286,51 +308,32 @@ public final class SeekBar extends View {
         return super.performAccessibilityAction(action, arguments);
     }
 
+    /**
+     * Adds chapter markers and SponsorBlock segments to the ones already shown. Null clears them all.
+     */
     public void setSegments(List<SeekBarSegment> segments) {
-        calculateSegments(segments);
-    }
-
-    private void calculateSegments(List<SeekBarSegment> segments) {
         if (segments == null) {
-            mSeekBarRectangles.clear();
-            //invalidate();
+            mChapterStarts.clear();
+            mColoredSegments.clear();
+            invalidate();
             return;
         }
-
-        final int barHeight = isFocused() ? mActiveBarHeight : mBarHeight;
-
-        final int width = getWidth();
-        final int height = getHeight();
-        final int verticalPadding = (height - barHeight) / 2;
-
-        //final int radius = isFocused() ? mActiveRadius : mBarHeight / 2;
-        //final int progressWidth = width - radius * 2;
 
         for (SeekBarSegment segment : segments) {
             if (segment.endProgress < 0 || segment.startProgress < 0 || segment.startProgress >= 1) {
                 continue;
             }
 
-            if (segment.endProgress > 1) {
-                segment.endProgress = 1;
+            if (segment.color == mChapterMarkerColor) {
+                mChapterStarts.add(segment.startProgress);
+            } else {
+                int color = mSegmentColors.get(segment.color, segment.color);
+                mColoredSegments.add(new ColoredSegment(segment.startProgress, Math.min(segment.endProgress, 1), color));
             }
-
-            float rightPixels = segment.endProgress * width;
-            float leftPixels = segment.startProgress * width;
-
-            // Bookmark segment (1px width) fix
-            float bookmarkWidth = mBarHeight / 2f;
-            if (rightPixels - leftPixels < bookmarkWidth) {
-                rightPixels += bookmarkWidth;
-            }
-
-            SeekBarRectangle rect = new SeekBarRectangle();
-            rect.rect.set(leftPixels, verticalPadding, rightPixels, height - verticalPadding);
-            rect.paint.setColor(segment.color);
-            mSeekBarRectangles.add(rect);
         }
 
-        //invalidate();
+        Collections.sort(mChapterStarts);
+        invalidate();
     }
 
     // Touch interceptor
@@ -395,7 +398,6 @@ public final class SeekBar extends View {
 
         onStartTrackingTouch();
         trackTouchEvent(event);
-        attemptClaimDrag();
     }
 
     private void setHotspot(float x, float y) {
@@ -408,7 +410,7 @@ public final class SeekBar extends View {
             bg.setHotspot(x, y);
         }
     }
-    
+
     private void trackTouchEvent(MotionEvent event) {
         final int x = Math.round(event.getX());
         final int y = Math.round(event.getY());
@@ -434,16 +436,6 @@ public final class SeekBar extends View {
         if (mAccessibilitySeekListener != null) {
             mAccessibilitySeekListener.onAccessibilitySeekProgress(mProgress);
         }
-    }
-
-    /**
-     * Tries to claim the user's drag motion, and requests disallowing any
-     * ancestors from stealing events in the drag.
-     */
-    private void attemptClaimDrag() {
-        //if (mParent != null) {
-        //    mParent.requestDisallowInterceptTouchEvent(true);
-        //}
     }
 
     /**

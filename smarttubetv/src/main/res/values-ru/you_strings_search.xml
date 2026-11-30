@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_search_hint">Что ищем</string>
+    <string name="you_search_voice">Голосом</string>
+    <string name="you_search_listening">Слушаю…</string>
+    <string name="you_search_key_search">Найти</string>
+    <string name="you_search_key_space">Пробел</string>
+    <string name="you_search_key_backspace">Стереть</string>
+    <string name="you_search_found">Найдено</string>
+    <string name="you_search_nothing_found">По запросу «%s» ничего нет</string>
+</resources>

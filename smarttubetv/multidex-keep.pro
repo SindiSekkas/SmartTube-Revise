@@ -187,9 +187,6 @@
 -keepclassmembers class com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController {
     <init>(...);
 }
--keepclassmembers class com.liskovsoft.smartyoutubetv2.tv.ui.browse.BrowseSectionFragmentFactory {
-    <init>(...);
-}
 -keepclassmembers class androidx.room.RoomDatabase {
     <init>(...);
     androidx.sqlite.db.SupportSQLiteDatabase mDatabase;

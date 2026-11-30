@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paragraph of the description or a chat message. It takes focus so long texts scroll with the remote. -->
+<com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_dialog_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/you_focus_ring_row"
+    android:focusable="true"
+    android:lineSpacingMultiplier="1.12"
+    android:padding="5dp"
+    android:textColor="@color/you_text_soft"
+    android:textSize="10.5sp" />

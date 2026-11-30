@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player strings: Player, PlayerUpNext, PlayerQueue, Live and Shorts mockups. -->
+<resources>
+    <string name="you_player_replay">Back 10 seconds</string>
+    <string name="you_player_forward">Forward 10 seconds</string>
+    <string name="you_player_more">More</string>
+    <string name="you_player_go_live">Go live</string>
+    <string name="you_player_chat">Chat</string>
+    <string name="you_player_down_hint">Up next, related and comments</string>
+    <string name="you_player_behind_live">behind by %s</string>
+    <string name="you_player_up_next">Up next</string>
+    <string name="you_player_watch_now">Watch now</string>
+    <string name="you_player_about">About this video</string>
+    <string name="you_player_all_comments">All comments</string>
+    <string name="you_player_comments">Comments</string>
+    <string name="you_player_description">Description</string>
+    <string name="you_player_queue_position">%1$d of %2$d</string>
+    <string name="you_player_tag_watched">Watched</string>
+    <string name="you_player_tag_now">Now</string>
+    <string name="you_player_tag_next">Next</string>
+    <string name="you_player_chat_read_only">Chat is read-only</string>
+    <string name="you_player_shorts">Shorts</string>
+    <string name="you_player_subscribe">Subscribe</string>
+    <string name="you_player_subscribed">Subscribed</string>
+    <string name="you_player_previous">previous</string>
+    <string name="you_player_next">next</string>
+</resources>

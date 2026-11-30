@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Система: цвет, шрифт, фокус</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 72px 112px 64px; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 64px">
+    <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 96px; letter-spacing: -0.03em; line-height: 0.9">you<span style="color: {{accent}}">.</span></div>
+    <p style="margin: 0; max-width: 760px; font-size: 22px; line-height: 1.45; color: #A3A7AE; text-align: right">Клиент YouTube для Android TV. Экран 1920×1080, смотрят с трёх метров, управляют стрелками пульта.</p>
+  </header>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px">
+
+    <section style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">ЦВЕТ</h2>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{colors}}" as="c" hint-placeholder-count="10">
+          <div style="display: flex; align-items: center; gap: 20px">
+            <span style="width: 52px; height: 52px; flex: none; box-sizing: border-box; border-radius: 14px; background: {{c.hex}}; border: 1px solid #2A2D33"></span>
+            <span style="flex: 1; min-width: 0; font-size: 22px; font-weight: 600">{{c.name}}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 19px; color: #A3A7AE">{{c.hex}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">ШРИФТ</h2>
+      <div style="display: flex; flex-direction: column; gap: 32px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em">Что посмотрим?</div>
+          <div style="font-size: 19px; color: #8C919A">Unbounded 500 · заголовки 64, 44, 28 · трекинг −3%</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 30px; font-weight: 700; line-height: 1.25">Как устроен ЖК-экран</div>
+          <div style="font-size: 22px; color: #A3A7AE">Техно Гараж · 410 тыс. · неделю назад</div>
+          <div style="font-size: 19px; color: #8C919A">Manrope · текст 30, 24, 22, 19 · не мельче 18</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 30px"><span style="color: {{accent}}">14:52</span> / 24:13</div>
+          <div style="font-size: 19px; color: #8C919A">JetBrains Mono · время, коды, адреса</div>
+        </div>
+        <div style="padding: 24px 28px; border-radius: 24px; background: #141518; display: flex; flex-direction: column; gap: 12px; font-size: 20px; line-height: 1.4">
+          <div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #A3A7AE">Поля экрана</span><span>112 по бокам, 64 сверху</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #A3A7AE">Сетка карточек</span><span>4 × 400, шаг 32</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #A3A7AE">Радиусы</span><span>20 · 24 · 40 · круг</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #A3A7AE">Кнопки</span><span>56 · 64 · 80, иконки 96</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">ФОКУС И СОСТОЯНИЯ</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 24px">
+        <sc-for list="{{states}}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="position: relative; height: 136px; border-radius: 16px; overflow: hidden; background: {{s.bg}}; outline: {{s.ring}}; outline-offset: 5px; transform: scale({{s.scale}})">
+              <div style="position: absolute; left: 58%; top: 12%; width: 72px; height: 72px; border-radius: 50%; background: {{s.sun}}"></div>
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: {{s.band}}"></div>
+              <span style="position: absolute; right: 10px; bottom: 12px; padding: 3px 8px; border-radius: 8px; background: {{s.badgeBg}}; color: {{s.badgeFg}}; font-size: 15px; font-weight: 700">{{s.badge}}</span>
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(13,14,16,0.6)"><div style="width: {{s.prog}}%; height: 100%; background: {{accent}}"></div></div>
+            </div>
+            <div style="font-size: 19px; color: #A3A7AE">{{s.label}}</div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #8C919A">Фокус — обводка 4 px цветом акцента с отступом 5–6 px и увеличение ×1.04. Другие способы выделения не нужны.</p>
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+        <button type="button" style="height: 64px; padding: 0 30px; border: 0; border-radius: 32px; background: {{accent}}; color: #0D0E10; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800">Смотреть</button>
+        <button type="button" style="height: 64px; padding: 0 28px; border: 0; border-radius: 32px; background: #202328; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 600; outline: 4px solid {{accent}}; outline-offset: 5px">В фокусе</button>
+        <button type="button" aria-label="Ещё" style="width: 64px; height: 64px; border: 0; border-radius: 32px; background: #202328; color: #F2F2EE; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+        <span role="switch" aria-checked="true" aria-label="Пример переключателя" style="width: 72px; height: 40px; box-sizing: border-box; padding: 4px; border-radius: 20px; background: {{accent}}; display: flex; justify-content: flex-end"><span style="width: 32px; height: 32px; border-radius: 16px; background: #0D0E10"></span></span>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const colors = [
+      { name: 'Фон', hex: '#0D0E10' },
+      { name: 'Панель', hex: '#141518' },
+      { name: 'Карточка', hex: '#17191C' },
+      { name: 'Карточка в фокусе', hex: '#202328' },
+      { name: 'Граница, трек', hex: '#2A2D33' },
+      { name: 'Текст', hex: '#F2F2EE' },
+      { name: 'Вторичный текст', hex: '#A3A7AE' },
+      { name: 'Подписи', hex: '#8C919A' },
+      { name: 'Акцент', hex: accent.toUpperCase() },
+      { name: 'Сброс, удаление', hex: '#FF8A5C' }
+    ];
+    const base = { bg: '#1B3149', sun: '#7CB8FF', band: '#264766', ring: '0px solid transparent', scale: 1, badge: '24:13', badgeBg: 'rgba(13,14,16,0.82)', badgeFg: '#F2F2EE', prog: 0 };
+    const states = [
+      Object.assign({}, base, { label: 'Обычная' }),
+      Object.assign({}, base, { label: 'В фокусе', ring: '4px solid ' + accent, scale: 1.04 }),
+      Object.assign({}, base, { label: 'Начата: полоска прогресса', prog: 62, bg: '#163440', sun: '#7FD0DC', band: '#22495A' }),
+      Object.assign({}, base, { label: 'Трансляция', badge: 'В ЭФИРЕ', badgeBg: accent, badgeFg: '#0D0E10', bg: '#45213A', sun: '#FF8FC7', band: '#632D52' })
+    ];
+    return { accent, colors, states };
+  }
+}
+</script>
+</body>
+</html>

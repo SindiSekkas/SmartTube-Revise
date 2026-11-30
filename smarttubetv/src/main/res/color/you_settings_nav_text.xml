@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings section name: accent while it is the open section. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/you_accent" android:state_activated="true" />
+    <item android:color="@color/you_text_secondary" />
+</selector>

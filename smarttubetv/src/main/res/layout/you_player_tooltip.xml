@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Name of the focused player button, shown when tooltips are enabled in the player settings. -->
+<com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/message"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/you_player_tooltip_bg"
+    android:maxWidth="220dp"
+    android:paddingLeft="10dp"
+    android:paddingTop="5dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="5dp"
+    android:textColor="@color/you_text"
+    android:textSize="10sp"
+    app:youFont="bodySemibold" />

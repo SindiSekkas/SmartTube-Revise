@@ -130,7 +130,9 @@ android {
             def arch = output.getFilter(com.android.build.OutputFile.ABI)
             arch = arch != null ? arch : "universal"
 
-            def newApkName = sprintf("%s_%s_%s_%s.apk", [project, flavor, version, arch])
+            def newApkName = flavor == "you"
+                    ? sprintf("you_%s_%s.apk", [version, arch])
+                    : sprintf("%s_%s_%s_%s.apk", [project, flavor, version, arch])
 
             // gradle 4.6 migration
             output.outputFileName = new File(newApkName)
@@ -167,6 +169,15 @@ android {
             applicationId "org.smarttube.stable"
             targetSdkVersion project.properties.compileSdkVersion
         }
+        styou {
+            // "you": the redesigned build. No crash reporting to the upstream Firebase project.
+            applicationId "app.you"
+            versionCode 1
+            versionName "0.1.0"
+            // Modules without a "styou" flavor build their F-Droid variant: no Crashlytics, no upstream updates.
+            matchingFallbacks = ['stfdroid']
+            targetSdkVersion project.properties.compileSdkVersion
+        }
         stfdroid {
             applicationId "app.smarttube.fdroid"
             minSdkVersion 21
@@ -196,6 +207,8 @@ dependencies {
     annotationProcessor 'com.github.bumptech.glide:compiler:' + glideVersion
     implementation 'com.github.zjupure:webpdecoder:' + webpDecoderVersion
     implementation 'androidx.multidex:multidex:' + multiDexVersion
+    // Sign-in QR code drawn on the device. 3.3.3 is the last release that runs on Android 4.
+    implementation 'com.google.zxing:core:3.3.3'
 
     //////// BEGIN EXOPLAYER /////////
 
@@ -228,6 +241,7 @@ dependencies {
     implementation project(':leanback-1.0.0')
     implementation project(':common')
     implementation project(':sharedutils')
+    implementation project(':appupdatechecker2') // the update screen talks to AppUpdatePresenter
     implementation project(':mediaserviceinterfaces')
     implementation project(':youtubeapi')
     implementation project(':chatkit')

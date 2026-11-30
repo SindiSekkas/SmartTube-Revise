@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Design tokens of the "you" interface. Source of truth: design/project/System.dc.html.
+    The mockups are drawn at 1920x1080 px; Android TV renders that screen as 960x540 dp,
+    so every mockup value in px is divided by two here.
+-->
+<resources>
+    <!-- Surfaces -->
+    <color name="you_bg">#0D0E10</color>
+    <color name="you_panel">#141518</color>
+    <color name="you_card">#17191C</color>
+    <color name="you_card_raised">#1B1D21</color>
+    <color name="you_card_focused">#202328</color>
+    <color name="you_border">#2A2D33</color>
+
+    <!-- Text -->
+    <color name="you_text">#F2F2EE</color>
+    <color name="you_text_secondary">#A3A7AE</color>
+    <color name="you_text_caption">#8C919A</color>
+    <color name="you_text_soft">#C9CCD1</color>
+    <color name="you_text_faint">#5E636B</color>
+
+    <!-- Accent and states -->
+    <color name="you_accent">#FF5A45</color>
+    <color name="you_on_accent">#0D0E10</color>
+    <color name="you_warning">#FF8A5C</color>
+    <color name="you_scrim">#D90D0E10</color>
+    <color name="you_scrim_light">#990D0E10</color>
+    <color name="you_badge_bg">#D10D0E10</color>
+    <color name="you_overlay_button">#D9202328</color>
+    <color name="you_track">#38F2F2EE</color>
+    <color name="you_track_buffered">#6BF2F2EE</color>
+
+    <!-- SponsorBlock segment colors on the seek bar -->
+    <color name="you_segment_sponsor">#9EE6B5</color>
+    <color name="you_segment_intro">#7FD0DC</color>
+    <color name="you_segment_outro">#F4D58D</color>
+
+    <!-- Avatar and placeholder palette: background, foreground -->
+    <color name="you_tint_blue_bg">#1B3149</color>
+    <color name="you_tint_blue_fg">#7CB8FF</color>
+    <color name="you_tint_purple_bg">#2B2350</color>
+    <color name="you_tint_purple_fg">#B9A3FF</color>
+    <color name="you_tint_pink_bg">#45213A</color>
+    <color name="you_tint_pink_fg">#FF8FC7</color>
+    <color name="you_tint_yellow_bg">#3E3519</color>
+    <color name="you_tint_yellow_fg">#F4D58D</color>
+    <color name="you_tint_orange_bg">#45280F</color>
+    <color name="you_tint_orange_fg">#FFB347</color>
+    <color name="you_tint_teal_bg">#163440</color>
+    <color name="you_tint_teal_fg">#7FD0DC</color>
+    <color name="you_tint_green_bg">#1B3727</color>
+    <color name="you_tint_green_fg">#9EE6B5</color>
+    <color name="you_tint_red_bg">#45191A</color>
+    <color name="you_tint_red_fg">#FF8A7A</color>
+
+    <!-- Screen layout -->
+    <dimen name="you_screen_pad_h">56dp</dimen>
+    <dimen name="you_screen_pad_top">32dp</dimen>
+    <dimen name="you_section_gap">32dp</dimen>
+    <dimen name="you_row_title_gap">12dp</dimen>
+
+    <!-- Video card: 4 columns of 200 dp with 16 dp between them -->
+    <dimen name="you_card_width">200dp</dimen>
+    <dimen name="you_card_thumb_height">112.5dp</dimen>
+    <dimen name="you_card_gap">16dp</dimen>
+    <dimen name="you_card_text_gap">9dp</dimen>
+
+    <!-- Focus -->
+    <dimen name="you_focus_ring">2dp</dimen>
+    <dimen name="you_focus_ring_gap">3dp</dimen>
+
+    <!-- Corner radii -->
+    <dimen name="you_radius_thumb">10dp</dimen>
+    <dimen name="you_radius_card">12dp</dimen>
+    <dimen name="you_radius_panel">20dp</dimen>
+    <dimen name="you_radius_large">24dp</dimen>
+
+    <!-- Controls -->
+    <dimen name="you_chip_height">28dp</dimen>
+    <dimen name="you_button_height">32dp</dimen>
+    <dimen name="you_button_height_large">40dp</dimen>
+    <dimen name="you_icon_button">32dp</dimen>
+    <dimen name="you_play_button">48dp</dimen>
+
+    <!-- Type scale (mockup px / 2) -->
+    <dimen name="you_text_display">32sp</dimen>
+    <dimen name="you_text_title_large">48sp</dimen>
+    <dimen name="you_text_title">22sp</dimen>
+    <dimen name="you_text_title_small">14sp</dimen>
+    <dimen name="you_text_logo">20sp</dimen>
+    <dimen name="you_text_clock">18sp</dimen>
+    <dimen name="you_text_lead">15sp</dimen>
+    <dimen name="you_text_card_title">12sp</dimen>
+    <dimen name="you_text_body">11sp</dimen>
+    <dimen name="you_text_meta">9.5sp</dimen>
+    <dimen name="you_text_badge">9sp</dimen>
+    <dimen name="you_text_eyebrow">8.5sp</dimen>
+</resources>

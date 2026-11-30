@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Канал</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 64px 112px 0; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 40px">
+      <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+      <div style="height: 56px; padding: 0 24px 0 18px; border-radius: 28px; background: #17191C; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; color: #A3A7AE"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Подписки</div>
+    </div>
+    <div style="font-family: Unbounded, sans-serif; font-size: 36px; font-weight: 400; font-variant-numeric: tabular-nums">21:42</div>
+  </header>
+
+  <section style="margin-top: 56px; display: flex; align-items: center; gap: 48px">
+    <div style="width: 168px; height: 168px; flex: none; border-radius: 84px; background: #163440; color: #7FD0DC; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 500; letter-spacing: -0.03em">ТГ</div>
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 64px; line-height: 1.05; letter-spacing: -0.03em">Техно Гараж</h1>
+      <div style="font-size: 22px; color: #8C919A; display: flex; gap: 14px; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #A3A7AE">@technogarage</span><span>·</span><span>1,2 млн подписчиков</span><span>·</span><span>486 видео</span></div>
+      <p style="margin: 0; max-width: 900px; font-size: 22px; line-height: 1.45; color: #A3A7AE">Разбираем технику, которую жалко выбросить. Новое видео по средам, стрим по субботам.</p>
+    </div>
+    <div style="flex: none; display: flex; align-items: center; gap: 16px">
+      <button type="button" style="height: 80px; padding: 0 40px 0 32px; border: 0; border-radius: 40px; background: #202328; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Вы подписаны</button>
+      <button type="button" aria-label="Уведомления: все" style="width: 80px; height: 80px; border: 0; border-radius: 40px; background: #202328; color: {{accent}}; display: grid; place-items: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 21a2 2 0 0 0 4 0"></path></svg></button>
+    </div>
+  </section>
+
+  <div style="margin-top: 56px; display: flex; align-items: center; justify-content: space-between">
+    <nav aria-label="Разделы канала" style="display: flex; gap: 8px">
+      <button type="button" style="height: 56px; padding: 0 26px 0 22px; border: 0; border-radius: 28px; background: #1B1D21; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 12px"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{accent}}"></span>Видео</button>
+      <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Shorts</button>
+      <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Трансляции</button>
+      <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Плейлисты</button>
+    </nav>
+    <div role="radiogroup" aria-label="Порядок" style="height: 60px; padding: 6px; box-sizing: border-box; border-radius: 30px; background: #141518; display: flex; gap: 6px">
+      <span role="radio" aria-checked="true" style="padding: 0 24px; border-radius: 24px; background: #2A2D33; display: grid; place-items: center; font-size: 20px; font-weight: 700">Новые</span>
+      <span role="radio" aria-checked="false" style="padding: 0 24px; border-radius: 24px; display: grid; place-items: center; font-size: 20px; font-weight: 600; color: #A3A7AE">Популярные</span>
+      <span role="radio" aria-checked="false" style="padding: 0 24px; border-radius: 24px; display: grid; place-items: center; font-size: 20px; font-weight: 600; color: #A3A7AE">Старые</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; row-gap: 56px">
+    <sc-for list="{{vids}}" as="v" hint-placeholder-count="8">
+      <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px; transform: scale({{v.scale}}); transform-origin: center top">
+        <div style="position: relative; height: 225px; border-radius: 20px; overflow: hidden; background: {{v.bg}}; outline: {{v.ring}}; outline-offset: 6px">
+          <div style="position: absolute; left: {{v.sx}}%; top: {{v.sy}}%; width: {{v.ss}}px; height: {{v.ss}}px; border-radius: 50%; background: {{v.sun}}"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{v.bh}}%; background: {{v.band}}"></div>
+          <sc-if value="{{v.word}}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; left: 24px; top: 22px; width: 250px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em; color: #F2F2EE">{{v.word}}</div>
+          </sc-if>
+          <div style="position: absolute; right: 14px; bottom: 20px; padding: 4px 10px; border-radius: 10px; background: rgba(13,14,16,0.82); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{v.dur}}</div>
+          <sc-if value="{{v.hasProg}}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(13,14,16,0.6)"><div style="width: {{v.prog}}%; height: 100%; background: {{accent}}"></div></div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+          <div style="font-size: 24px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</div>
+          <div style="font-size: 19px; color: #8C919A">{{v.meta}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const P = {
+      blue: ['#1B3149', '#7CB8FF', '#264766'],
+      purple: ['#2B2350', '#B9A3FF', '#3B3170'],
+      pink: ['#45213A', '#FF8FC7', '#632D52'],
+      yellow: ['#3E3519', '#F4D58D', '#5C4E24'],
+      orange: ['#45280F', '#FFB347', '#6A3D18'],
+      teal: ['#163440', '#7FD0DC', '#22495A'],
+      green: ['#1B3727', '#9EE6B5', '#285238'],
+      red: ['#45191A', '#FF8A7A', '#682824']
+    };
+    const vids = [
+      { pal: 'teal', sx: 62, sy: 10, ss: 140, bh: 36, word: 'ТВ 2009 ГОДА', dur: '19:48',
+        title: 'Оживляем телевизор 2009 года: замена подсветки', meta: '94 тыс. · 2 дня назад' },
+      { pal: 'blue', sx: 58, sy: 14, ss: 150, bh: 34, word: 'ЧТО ВНУТРИ ЭКРАНА', dur: '24:13', prog: 62, focus: true,
+        title: 'Как устроен ЖК-экран: разбираем старый телевизор', meta: '410 тыс. · неделю назад' },
+      { pal: 'orange', sx: 14, sy: 26, ss: 120, bh: 30, dur: '31:02',
+        title: 'Паяльная станция за 2000 рублей против дорогой', meta: '288 тыс. · 2 недели назад' },
+      { pal: 'pink', sx: 40, sy: 18, ss: 160, bh: 28, dur: '2:14:55',
+        title: 'Стрим: собираем бюджетный ПК вместе со зрителями', meta: '61 тыс. · 3 недели назад' },
+      { pal: 'green', sx: 20, sy: 12, ss: 130, bh: 40, dur: '15:20',
+        title: 'Пульт из старого телефона за вечер', meta: '173 тыс. · месяц назад' },
+      { pal: 'purple', sx: 64, sy: 22, ss: 120, bh: 32, word: 'ЗВУК', dur: '22:41',
+        title: 'Чиним колонку, которая хрипит на басах', meta: '205 тыс. · месяц назад' },
+      { pal: 'yellow', sx: 30, sy: 8, ss: 150, bh: 38, dur: '11:09',
+        title: 'Пять мелочей, которые продлят жизнь ноутбуку', meta: '530 тыс. · 2 месяца назад' },
+      { pal: 'red', sx: 10, sy: 30, ss: 110, bh: 26, dur: '27:36',
+        title: 'Проектор с барахолки: стоит ли он своих денег', meta: '342 тыс. · 2 месяца назад' }
+    ].map((v) => {
+      const p = P[v.pal];
+      return Object.assign({}, v, {
+        bg: p[0], sun: p[1], band: p[2], word: v.word || '',
+        hasProg: v.prog != null, prog: v.prog || 0,
+        ring: v.focus ? '4px solid ' + accent : '0px solid transparent',
+        scale: v.focus ? 1.04 : 1
+      });
+    });
+    return { accent, vids };
+  }
+}
+</script>
+</body>
+</html>

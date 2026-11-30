@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row of Main.dc.html: label and a line of cards. The first row of Home also carries the heading. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/you_browse_row_heading"
+        layout="@layout/you_browse_heading"
+        android:visibility="gone" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_browse_row_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="56dp"
+        android:paddingRight="56dp"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/you_text_caption"
+        android:textSize="@dimen/you_text_card_title"
+        app:youFont="bodySemibold" />
+
+    <androidx.leanback.widget.HorizontalGridView
+        android:id="@+id/you_browse_row_cards"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/you_browse_label_gap"
+        android:paddingLeft="@dimen/you_browse_pad_h"
+        android:paddingRight="@dimen/you_browse_pad_h"
+        app:rowHeight="wrap_content" />
+</LinearLayout>

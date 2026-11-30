@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поиск</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 64px 112px 0; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 40px">
+      <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+      <div style="font-size: 22px; font-weight: 600; color: #8C919A">Поиск</div>
+    </div>
+    <div style="font-family: Unbounded, sans-serif; font-size: 36px; font-weight: 400; font-variant-numeric: tabular-nums">21:43</div>
+  </header>
+
+  <div style="margin-top: 48px; height: 96px; flex: none; box-sizing: border-box; padding: 0 16px 0 36px; border-radius: 48px; background: #17191C; border: 2px solid #2A2D33; display: flex; align-items: center; gap: 20px">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8C919A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Что ищем</label>
+    <div style="flex: 1; min-width: 0; display: flex; align-items: center; font-size: 30px; font-weight: 500">
+      <input id="q" type="text" value="как устроен" readonly style="width: 196px; border: 0; padding: 0; background: transparent; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 30px; font-weight: 500; outline: none">
+      <span style="width: 3px; height: 38px; margin-left: 4px; border-radius: 2px; background: {{accent}}"></span>
+    </div>
+    <button type="button" style="height: 64px; padding: 0 28px 0 22px; border: 0; border-radius: 32px; background: #202328; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Голосом</button>
+  </div>
+
+  <div style="margin-top: 48px; display: flex; gap: 64px; align-items: flex-start">
+    <div role="group" aria-label="Клавиатура" style="width: 974px; flex: none; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{rows}}" as="row" hint-placeholder-count="4">
+        <div style="display: flex; gap: 10px">
+          <sc-for list="{{row.keys}}" as="k" hint-placeholder-count="12">
+            <button type="button" aria-label="{{k.aria}}" style="width: {{k.w}}px; height: 72px; flex: none; border: 0; border-radius: 18px; background: {{k.bg}}; color: {{k.fg}}; font-family: Manrope, sans-serif; font-size: {{k.fs}}px; font-weight: {{k.fw}}; display: grid; place-items: center; outline: {{k.ring}}; outline-offset: 4px">{{k.t}}</button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{sugg}}" as="s" hint-placeholder-count="5">
+        <button type="button" style="height: 64px; padding: 0 24px; border: 0; border-radius: 20px; background: #141518; color: #8C919A; font-family: Manrope, sans-serif; font-size: 24px; font-weight: 500; display: flex; align-items: center; gap: 18px; text-align: left">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span>как устроен <b style="color: #F2F2EE; font-weight: 700">{{s}}</b></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #8C919A">Найдено</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+      <div style="min-width: 0; height: 225px; box-sizing: border-box; padding: 28px; border-radius: 20px; background: #17191C; display: flex; align-items: center; gap: 24px">
+        <div style="width: 112px; height: 112px; flex: none; border-radius: 56px; background: #163440; color: #7FD0DC; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 38px; font-weight: 500">ТГ</div>
+        <div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 17px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">КАНАЛ</div>
+          <div style="font-size: 26px; font-weight: 700">Техно Гараж</div>
+          <div style="font-size: 19px; color: #8C919A">1,2 млн подписчиков</div>
+        </div>
+      </div>
+      <sc-for list="{{res}}" as="v" hint-placeholder-count="3">
+        <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px">
+          <div style="position: relative; height: 225px; border-radius: 20px; overflow: hidden; background: {{v.bg}}">
+            <div style="position: absolute; left: {{v.sx}}%; top: {{v.sy}}%; width: {{v.ss}}px; height: {{v.ss}}px; border-radius: 50%; background: {{v.sun}}"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{v.bh}}%; background: {{v.band}}"></div>
+            <sc-if value="{{v.word}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; left: 24px; top: 22px; width: 250px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em; color: #F2F2EE">{{v.word}}</div>
+            </sc-if>
+            <div style="position: absolute; right: 14px; bottom: 14px; padding: 4px 10px; border-radius: 10px; background: rgba(13,14,16,0.82); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{v.dur}}</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+            <div style="font-size: 24px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</div>
+            <div style="font-size: 19px; color: #8C919A">{{v.meta}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const key = (t, opts) => {
+      const o = opts || {};
+      const span = o.span || 1;
+      return {
+        t: t, aria: o.aria || t,
+        w: span * 72 + (span - 1) * 10,
+        bg: o.primary ? accent : (o.focus ? '#202328' : (o.muted ? '#141518' : '#17191C')),
+        fg: o.primary ? '#0D0E10' : (o.muted ? '#A3A7AE' : '#F2F2EE'),
+        fs: o.small ? 21 : 28,
+        fw: o.small ? 700 : 600,
+        ring: o.focus ? '4px solid ' + accent : '0px solid transparent'
+      };
+    };
+    const letters = (s, focusOn) => s.split(' ').map((c) => key(c, { focus: c === focusOn }));
+    const rows = [
+      { keys: letters('й ц у к е н г ш щ з х ъ') },
+      { keys: letters('ф ы в а п р о л д ж э').concat([key('⌫', { aria: 'Стереть', muted: true })]) },
+      { keys: letters('я ч с м и т ь б ю ё , .', 'т') },
+      { keys: [
+        key('123', { span: 2, small: true, muted: true, aria: 'Цифры' }),
+        key('EN', { span: 2, small: true, muted: true, aria: 'Английская раскладка' }),
+        key('Пробел', { span: 6, small: true, muted: true }),
+        key('Найти', { span: 2, small: true, primary: true })
+      ] }
+    ];
+    const sugg = ['телевизор', 'ЖК-экран', 'двигатель внутреннего сгорания', 'процессор', 'интернет'];
+    const P = {
+      blue: ['#1B3149', '#7CB8FF', '#264766'],
+      orange: ['#45280F', '#FFB347', '#6A3D18'],
+      purple: ['#2B2350', '#B9A3FF', '#3B3170']
+    };
+    const res = [
+      { pal: 'blue', sx: 58, sy: 14, ss: 150, bh: 34, word: 'ЧТО ВНУТРИ ЭКРАНА', dur: '24:13',
+        title: 'Как устроен ЖК-экран: разбираем старый телевизор', meta: 'Техно Гараж · 410 тыс.' },
+      { pal: 'orange', sx: 22, sy: 18, ss: 140, bh: 30, dur: '38:51',
+        title: 'Как устроен двигатель: собираем по деталям', meta: 'Мотор и ключ · 2,3 млн' },
+      { pal: 'purple', sx: 60, sy: 26, ss: 130, bh: 26, word: 'КРЕМНИЙ', dur: '17:22',
+        title: 'Как устроен процессор, если объяснять на кухне', meta: 'Простая физика · 980 тыс.' }
+    ].map((v) => {
+      const p = P[v.pal];
+      return Object.assign({}, v, { bg: p[0], sun: p[1], band: p[2], word: v.word || '' });
+    });
+    return { accent, rows, sugg, res };
+  }
+}
+</script>
+</body>
+</html>

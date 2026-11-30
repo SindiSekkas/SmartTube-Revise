@@ -212,8 +212,7 @@
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.signin.SignInActivity"
                   android:launchMode="singleInstance"
                   android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
-                  android:screenOrientation="unspecified"
-                  android:theme="@style/App.Theme.Leanback.GuidedStep"/>
+                  android:screenOrientation="unspecified"/>
 
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.adddevice.AddDeviceActivity"
                   android:launchMode="singleInstance"
@@ -226,6 +225,32 @@
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
+
+        <!-- BEGIN "you": first run and system screens -->
+
+        <activity
+            android:name="com.liskovsoft.smartyoutubetv2.tv.you.onboarding.OnboardingActivity"
+            android:launchMode="singleInstance"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
+            android:screenOrientation="unspecified"/>
+
+        <activity
+            android:name="com.liskovsoft.smartyoutubetv2.tv.you.system.OfflineActivity"
+            android:launchMode="singleInstance"
+            android:excludeFromRecents="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
+            android:screenOrientation="unspecified"/>
+
+        <!-- Translucent over the screen behind it. screenOrientation must stay unspecified (crash on Android 8) -->
+        <activity
+            android:name="com.liskovsoft.smartyoutubetv2.tv.you.system.UpdateActivity"
+            android:launchMode="singleInstance"
+            android:excludeFromRecents="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
+            android:screenOrientation="unspecified"
+            android:theme="@style/you_system_overlay_theme"/>
+
+        <!-- END "you": first run and system screens -->
 
         <!-- BEGIN Launchers (used inside tvQuickActions. Don't rename them or move!) -->
 

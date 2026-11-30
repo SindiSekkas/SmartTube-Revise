@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the redesigned interface shared by several screens. English is the default language. -->
+<resources>
+    <string name="you_badge_live">LIVE</string>
+    <string name="you_search">Search</string>
+    <string name="you_account">Account</string>
+</resources>

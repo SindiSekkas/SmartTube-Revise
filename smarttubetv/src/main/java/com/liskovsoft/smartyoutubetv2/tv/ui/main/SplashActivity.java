@@ -3,8 +3,11 @@ package com.liskovsoft.smartyoutubetv2.tv.ui.main;
 import android.content.Intent;
 import android.os.Bundle;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.SplashPresenter;
+import com.liskovsoft.smartyoutubetv2.common.app.views.OfflineView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SplashView;
+import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
+import com.liskovsoft.smartyoutubetv2.tv.util.vineyard.NetworkUtil;
 
 public class SplashActivity extends MotherActivity implements SplashView {
     private static final String TAG = SplashActivity.class.getSimpleName();
@@ -21,7 +24,10 @@ public class SplashActivity extends MotherActivity implements SplashView {
         mPresenter.setView(this);
         mPresenter.onViewInitialized();
 
-        //finish();
+        // Over the start screen, so that it's there once the network is back.
+        if (!NetworkUtil.isNetworkConnected(this)) {
+            ViewManager.instance(this).startView(OfflineView.class);
+        }
     }
 
     @Override

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- System screens: no internet and the update offer (Offline and Update.dc.html). -->
+<resources>
+    <string name="you_system_offline_title">No internet</string>
+    <string name="you_system_offline_lead">The TV can\'t see the network. Check the Wi‑Fi or the cable, and we\'ll keep trying to connect.</string>
+    <string name="you_system_offline_retry">Retry now</string>
+    <string name="you_system_offline_settings">Network settings</string>
+    <string name="you_system_offline_next_attempt">Next attempt in %s</string>
+    <string name="you_system_offline_seconds">%d s</string>
+    <string name="you_system_offline_checking">Checking the connection…</string>
+    <string name="you_system_offline_what_to_check">What to check</string>
+    <string name="you_system_offline_check_router">The router is on and other devices at home are online</string>
+    <string name="you_system_offline_check_network">The TV is on the same network: %s</string>
+    <string name="you_system_offline_check_network_path">Settings → Network</string>
+    <string name="you_system_offline_check_clock">The date and time on the TV are right. If the clock is off, YouTube won\'t open even on a working network</string>
+
+    <string name="you_system_update_eyebrow">Update</string>
+    <string name="you_system_update_title">Version %s is out</string>
+    <string name="you_system_update_whats_new">What\'s new</string>
+    <string name="you_system_update_install">Update</string>
+    <string name="you_system_update_later">Later</string>
+    <string name="you_system_update_skip">Skip this version</string>
+    <string name="you_system_update_permission">Android will ask to allow installs from this app. You only need to do this once.</string>
+</resources>

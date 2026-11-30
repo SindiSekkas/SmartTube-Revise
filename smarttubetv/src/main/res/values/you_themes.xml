@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Color scheme "you": the default scheme of this fork (MainUIData.initColorSchemes).
+    The redesigned screens draw with the you_* tokens directly; these themes cover the parts
+    that still come from Leanback (windows, progress bars, dialogs).
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="App.Theme.You.Player" parent="App.Theme.DarkGrey.Player">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="playbackProgressPrimaryColor">@color/you_accent</item>
+        <item name="playbackProgressSecondaryColor">@color/you_track_buffered</item>
+        <item name="playbackControlsIconHighlightColor">@color/you_accent</item>
+        <item name="shelfBackground">@color/you_bg</item>
+        <item name="cardDefaultBackground">@color/you_card</item>
+        <item name="cardSelectedBackground">@color/you_card_focused</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/you_accent</item>
+    </style>
+    <style name="App.Theme.You.Browse" parent="App.Theme.DarkGrey.Browse">
+        <item name="android:windowBackground">@color/you_bg</item>
+        <item name="brandColor">@color/you_bg</item>
+        <item name="brandAccentColor">@color/you_accent</item>
+        <item name="shelfBackground">@color/you_bg</item>
+        <item name="cardDefaultBackground">@color/you_card</item>
+        <item name="cardSelectedBackground">@color/you_card_focused</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/you_accent</item>
+    </style>
+    <style name="App.Theme.You.Preferences" parent="App.Theme.DarkGrey.Preferences">
+        <item name="android:colorPrimary" tools:targetApi="21">@color/you_panel</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/you_accent</item>
+    </style>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_onboarding_welcome_title">Привет!\nЭто you</string>
+    <string name="you_onboarding_welcome_lead">YouTube для телевизора. Без рекламы, с пропуском спонсорских вставок и в лучшем качестве, какое есть у видео.</string>
+    <string name="you_onboarding_welcome_hint">Быстрая настройка · всё можно поменять потом в настройках</string>
+    <string name="you_onboarding_questions">Пара вопросов</string>
+    <string name="you_onboarding_language">Язык</string>
+    <string name="you_onboarding_quality">Качество видео</string>
+    <string name="you_onboarding_quality_max">Максимум</string>
+    <string name="you_onboarding_quality_auto">Авто</string>
+    <string name="you_onboarding_quality_hint">Максимум — лучшее разрешение и самый высокий битрейт в нём</string>
+    <string name="you_onboarding_skip_segments">Пропускать вставки</string>
+    <string name="you_onboarding_skip_segments_hint">Спонсоры, интро и самореклама, по данным SponsorBlock</string>
+    <string name="you_onboarding_start">Начать</string>
+    <string name="you_onboarding_skip">Пропустить</string>
+
+    <string name="you_signin_title">Войдите\nв аккаунт</string>
+    <string name="you_signin_lead">Тогда здесь будут ваши подписки, история и рекомендации. Смотреть можно и без входа.</string>
+    <string name="you_signin_step_scan">Наведите камеру на QR-код или откройте %s</string>
+    <string name="you_signin_step_code">Введите код с экрана</string>
+    <string name="you_signin_step_allow">Выберите аккаунт и нажмите «Разрешить»</string>
+    <string name="you_signin_waiting">Ждём подтверждения…</string>
+    <string name="you_signin_without_account">Без аккаунта →</string>
+    <string name="you_signin_cancel">Отмена</string>
+    <string name="you_signin_code_hint">или откройте %s и введите код</string>
+    <string name="you_signin_error">Не удалось получить код</string>
+
+    <string name="you_onboarding_tutorial_back">Назад — пропустить обучение</string>
+    <string name="you_onboarding_tutorial_step">Шаг 3 из 3 · Пульт</string>
+    <string name="you_onboarding_tutorial_title">Как смотреть\nс пульта</string>
+    <string name="you_onboarding_tutorial_lists">В списках</string>
+    <string name="you_onboarding_tutorial_pick">выбрать видео</string>
+    <string name="you_onboarding_tutorial_watch">смотреть</string>
+    <string name="you_onboarding_tutorial_hold_ok">держать OK</string>
+    <string name="you_onboarding_tutorial_hold_ok_action">в плейлист, канал, «не интересно»</string>
+    <string name="you_onboarding_tutorial_player">В плеере</string>
+    <string name="you_onboarding_tutorial_controls">пауза и кнопки плеера</string>
+    <string name="you_onboarding_tutorial_seek">10 секунд назад и вперёд</string>
+    <string name="you_onboarding_tutorial_more">далее, похожие, комментарии</string>
+    <string name="you_onboarding_tutorial_menu">Меню</string>
+    <string name="you_onboarding_tutorial_menu_action">качество, скорость, субтитры</string>
+    <string name="you_onboarding_tutorial_got_it">Всё понятно</string>
+    <string name="you_onboarding_tutorial_video">Lo-fi для работы и учёбы</string>
+    <string name="you_onboarding_tutorial_seconds">секунд</string>
+    <string name="you_onboarding_tutorial_seek_hint">%s на пульте — перемотка на 10 секунд, держите — быстрее</string>
+</resources>

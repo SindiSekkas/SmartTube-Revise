@@ -58,7 +58,7 @@ class TooltipPopup {
     TooltipPopup(Context context) {
         mContext = context;
 
-        mContentView = LayoutInflater.from(mContext).inflate(R.layout.abc_tooltip, null);
+        mContentView = LayoutInflater.from(mContext).inflate(R.layout.you_player_tooltip, null);
         mMessageView = (TextView) mContentView.findViewById(R.id.message);
 
         mLayoutParams.setTitle(getClass().getSimpleName());
@@ -175,10 +175,11 @@ class TooltipPopup {
                 outParams.y = yBelow;
             }
         } else {
-            if (yBelow + tooltipHeight <= mTmpDisplayFrame.height()) {
-                outParams.y = yBelow;
-            } else {
+            // MOD: the player controls sit at the bottom of the screen, so prefer the space above them
+            if (yAbove >= 0) {
                 outParams.y = yAbove;
+            } else {
+                outParams.y = yBelow;
             }
         }
     }

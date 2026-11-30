@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Text and button styles shared by the first run (welcome, sign-in, tutorial) and the system screens.
+    CSS centres a line inside its line-height while Android starts it at the top, so the tight
+    Unbounded headings get negative margins of half the difference to land where the mockups put them.
+-->
+<resources>
+    <!-- "you." in the corner, 20 sp with line-height 1 -->
+    <style name="you_onboarding_wordmark">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">-2.4dp</item>
+        <item name="android:layout_marginBottom">-2.4dp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">@color/you_text</item>
+        <item name="android:textSize">@dimen/you_text_logo</item>
+        <item name="youFont">displayMedium</item>
+    </style>
+
+    <!-- 48 sp screen title with line-height 1.04 (Unbounded's own is 1.24); margins come from the layout -->
+    <style name="you_onboarding_display">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:letterSpacing">-0.035</item>
+        <item name="android:lineSpacingMultiplier">0.839</item>
+        <item name="android:textColor">@color/you_text</item>
+        <item name="android:textSize">@dimen/you_text_title_large</item>
+        <item name="youFont">displayMedium</item>
+    </style>
+
+    <!-- 15 sp lead paragraph with line-height 1.45 (Manrope's own is 1.366) -->
+    <style name="you_onboarding_lead">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxWidth">390dp</item>
+        <item name="android:lineSpacingMultiplier">1.06</item>
+        <item name="android:textColor">@color/you_text_secondary</item>
+        <item name="android:textSize">@dimen/you_text_lead</item>
+    </style>
+
+    <!-- Card title, 17 sp -->
+    <style name="you_onboarding_card_title">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">@color/you_text</item>
+        <item name="android:textSize">17sp</item>
+        <item name="youFont">displayMedium</item>
+    </style>
+
+    <!-- Pill buttons, 40 dp tall plus 5 dp of ring space on every side -->
+    <style name="you_onboarding_button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="you_onboarding_button_primary" parent="you_onboarding_button">
+        <item name="android:paddingStart">25dp</item>
+        <item name="android:paddingEnd">25dp</item>
+        <item name="android:background">@drawable/you_btn_primary</item>
+        <item name="android:textColor">@color/you_on_accent</item>
+        <item name="android:textSize">12sp</item>
+        <item name="youFont">bodyExtraBold</item>
+    </style>
+
+    <style name="you_onboarding_button_secondary" parent="you_onboarding_button">
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="android:background">@drawable/you_btn_secondary</item>
+        <item name="android:textColor">@color/you_text</item>
+        <item name="android:textSize">11sp</item>
+        <item name="youFont">bodySemibold</item>
+    </style>
+
+    <!-- Step number in an outlined circle -->
+    <style name="you_onboarding_number">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:background">@drawable/you_onboarding_number</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/you_text</item>
+        <item name="android:textSize">11sp</item>
+        <item name="youFont">displayMedium</item>
+    </style>
+
+    <!-- Remote tutorial: one line of the cheat sheet, its keys and what they do -->
+    <style name="you_onboarding_key_row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="you_onboarding_keys">
+        <item name="android:layout_width">88dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="you_onboarding_key">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_marginEnd">2dp</item>
+        <item name="android:background">@drawable/you_onboarding_key</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/you_text</item>
+        <item name="android:textSize">7.5sp</item>
+        <item name="youFont">mono</item>
+    </style>
+
+    <style name="you_onboarding_key_accent" parent="you_onboarding_key">
+        <item name="android:background">@drawable/you_onboarding_key_accent</item>
+        <item name="android:textColor">@color/you_on_accent</item>
+    </style>
+
+    <style name="you_onboarding_key_wide" parent="you_onboarding_key">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:paddingStart">7dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="youFont">bodyBold</item>
+    </style>
+
+    <style name="you_onboarding_key_ok" parent="you_onboarding_key_wide">
+        <item name="android:textSize">7sp</item>
+        <item name="youFont">displaySemibold</item>
+    </style>
+
+    <style name="you_onboarding_key_action">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">9dp</item>
+        <item name="android:textColor">@color/you_text_soft</item>
+        <item name="android:textSize">10.5sp</item>
+    </style>
+</resources>

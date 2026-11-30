@@ -20,6 +20,12 @@
         android:layout_height="match_parent"
         android:layout_gravity="center">
         <!-- Modified place for VideoSurfaceView -->
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.player.VideoCornersView
+            android:id="@+id/you_player_video_corners"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
     </com.google.android.exoplayer2.ui.AspectRatioFrameLayout>
 
     <!-- MOD: fix subs width issues on vertical videos by placing subs outside of the aspect layout -->
@@ -31,27 +37,44 @@
         android:paddingLeft="150sp"
         android:paddingRight="150sp"/>
 
+    <!-- Live chat panel, Live.dc.html -->
     <LinearLayout
         android:id="@+id/live_chat_wrapper"
-        android:layout_width="300sp"
+        android:layout_width="260dp"
         android:layout_height="match_parent"
-        android:layout_gravity="right">
+        android:layout_gravity="right"
+        android:layout_margin="20dp"
+        android:background="@drawable/you_player_chat_bg"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingTop="18dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="14dp"
+        android:visibility="gone">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="-0.02"
+            android:text="@string/you_player_chat"
+            android:textColor="@color/you_text"
+            android:textSize="16sp"
+            app:youFont="displayMedium" />
+
         <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.chat.LiveChatView
             android:id="@+id/live_chat"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:showIncomingTime="false"
-            app:isMessageFocusable="false"
-            app:incomingDefaultBubbleColor="@color/live_chat_bg"
-            app:incomingTextColor="@color/white"
-            app:incomingBubblePaddingLeft="10sp"
-            app:incomingBubblePaddingRight="10sp"
-            app:incomingBubblePaddingTop="0sp"
-            app:incomingBubblePaddingBottom="0sp"
-            app:incomingAvatarHeight="20dp"
-            app:incomingAvatarWidth="20dp"
-            android:visibility="gone"
-        />
+            android:layout_height="0dp"
+            android:layout_marginTop="2dp"
+            android:layout_weight="1" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/you_player_chat_read_only"
+            android:textColor="@color/you_text_caption"
+            android:textSize="9sp" />
     </LinearLayout>
 
     <LinearLayout

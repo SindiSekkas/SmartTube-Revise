@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Frame of the TV drawing. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/you_tint_purple_bg" />
+    <stroke android:width="5dp" android:color="@color/you_card_raised" />
+    <corners android:radius="13dp" />
+</shape>

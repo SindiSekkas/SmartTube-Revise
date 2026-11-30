@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Welcome.dc.html: greeting on the left, the first questions on the card to the right. -->
+<com.liskovsoft.smartyoutubetv2.tv.you.onboarding.WelcomeView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg"
+    android:orientation="horizontal"
+    android:paddingStart="56dp"
+    android:paddingTop="36dp"
+    android:paddingEnd="56dp"
+    android:paddingBottom="36dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_onboarding_wordmark"
+            style="@style/you_onboarding_wordmark" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_onboarding_title"
+            style="@style/you_onboarding_display"
+            android:layout_marginTop="-4.8dp" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            style="@style/you_onboarding_lead"
+            android:layout_marginTop="15.2dp"
+            android:text="@string/you_onboarding_welcome_lead" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="18dp"
+                android:layout_height="4dp"
+                android:background="@drawable/you_onboarding_dot_current" />
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="4dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/you_onboarding_dot" />
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="4dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/you_onboarding_dot" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="@string/you_onboarding_welcome_hint"
+                android:textColor="@color/you_text_caption"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="380dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="60dp"
+        android:background="@drawable/you_onboarding_card"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingTop="26dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="26dp">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            style="@style/you_onboarding_card_title"
+            android:text="@string/you_onboarding_questions" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/you_onboarding_language"
+            android:textColor="@color/you_text"
+            android:textSize="11sp"
+            app:youFont="bodySemibold" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.onboarding.SegmentedControl
+            android:id="@+id/you_onboarding_language"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="6dp" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:text="@string/you_onboarding_quality"
+            android:textColor="@color/you_text"
+            android:textSize="11sp"
+            app:youFont="bodySemibold" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.onboarding.SegmentedControl
+            android:id="@+id/you_onboarding_quality"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="6dp" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.025"
+            android:text="@string/you_onboarding_quality_hint"
+            android:textColor="@color/you_text_caption"
+            android:textSize="9sp" />
+
+        <!-- 5 dp larger than the row on every side: the focus ring is drawn there -->
+        <LinearLayout
+            android:id="@+id/you_onboarding_skip_segments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-5dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="-5dp"
+            android:background="@drawable/you_onboarding_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/you_onboarding_skip_segments"
+                    android:textColor="@color/you_text"
+                    android:textSize="11sp"
+                    app:youFont="bodySemibold" />
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:lineSpacingMultiplier="1.06"
+                    android:text="@string/you_onboarding_skip_segments_hint"
+                    android:textColor="@color/you_text_caption"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/you_onboarding_switch"
+                android:layout_width="36dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/you_onboarding_switch"
+                android:padding="2dp">
+
+                <View
+                    android:id="@+id/you_onboarding_switch_knob"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:background="@drawable/you_onboarding_knob" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-5dp"
+            android:layout_marginEnd="-5dp"
+            android:layout_marginBottom="-5dp"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_onboarding_start"
+                style="@style/you_onboarding_button_primary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/you_onboarding_start" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_onboarding_skip"
+                style="@style/you_onboarding_button_secondary"
+                android:layout_marginStart="-3dp"
+                android:text="@string/you_onboarding_skip" />
+        </LinearLayout>
+    </LinearLayout>
+</com.liskovsoft.smartyoutubetv2.tv.you.onboarding.WelcomeView>

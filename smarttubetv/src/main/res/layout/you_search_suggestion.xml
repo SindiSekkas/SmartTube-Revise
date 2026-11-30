@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Suggestion row of Search.dc.html: magnifier, the typed part and the completion in bold white. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="42dp"
+    android:background="@drawable/you_search_suggestion_bg"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="17dp"
+    android:paddingRight="17dp">
+
+    <ImageView
+        android:layout_width="11dp"
+        android:layout_height="11dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/you_ic_search"
+        android:tint="@color/you_text_caption" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_search_suggestion_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="9dp"
+        android:layout_marginLeft="9dp"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/you_text_caption"
+        android:textSize="@dimen/you_text_card_title"
+        app:youFont="bodyMedium" />
+</LinearLayout>

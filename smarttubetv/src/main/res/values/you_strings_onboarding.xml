@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First run: welcome, sign-in and the remote tutorial (Welcome, SignIn and Tutorial.dc.html). -->
+<resources>
+    <!-- Welcome. The accent dot after the title is added in code, like the wordmark. -->
+    <string name="you_onboarding_welcome_title">Hi!\nThis is you</string>
+    <string name="you_onboarding_welcome_lead">YouTube for your TV. No ads, sponsor segments skipped, and the best quality each video has.</string>
+    <string name="you_onboarding_welcome_hint">Quick setup · you can change it all later in settings</string>
+    <string name="you_onboarding_questions">A couple of questions</string>
+    <string name="you_onboarding_language">Language</string>
+    <string name="you_onboarding_language_en" translatable="false">English</string>
+    <string name="you_onboarding_language_ru" translatable="false">Русский</string>
+    <string name="you_onboarding_quality">Video quality</string>
+    <string name="you_onboarding_quality_max">Maximum</string>
+    <string name="you_onboarding_quality_1080" translatable="false">1080p</string>
+    <string name="you_onboarding_quality_auto">Auto</string>
+    <string name="you_onboarding_quality_hint">Maximum is the highest resolution and the highest bitrate in it</string>
+    <string name="you_onboarding_skip_segments">Skip segments</string>
+    <string name="you_onboarding_skip_segments_hint">Sponsors, intros and self-promotion, from SponsorBlock</string>
+    <string name="you_onboarding_start">Start</string>
+    <string name="you_onboarding_skip">Skip</string>
+
+    <!-- Sign-in -->
+    <string name="you_signin_title">Sign in\nto YouTube</string>
+    <string name="you_signin_lead">Then your subscriptions, history and recommendations will be here. You can watch without signing in too.</string>
+    <string name="you_signin_step_scan">Point your camera at the QR code or open %s</string>
+    <string name="you_signin_step_code">Enter the code from the screen</string>
+    <string name="you_signin_step_allow">Choose an account and press Allow</string>
+    <string name="you_signin_waiting">Waiting for confirmation…</string>
+    <string name="you_signin_without_account">Without account →</string>
+    <string name="you_signin_cancel">Cancel</string>
+    <string name="you_signin_code_hint">or open %s and enter the code</string>
+    <string name="you_signin_error">Couldn\'t get a code</string>
+
+    <!-- Remote tutorial -->
+    <string name="you_onboarding_tutorial_back">Back — skip the tutorial</string>
+    <string name="you_onboarding_tutorial_step">Step 3 of 3 · Remote</string>
+    <string name="you_onboarding_tutorial_title">How to watch\nwith the remote</string>
+    <string name="you_onboarding_tutorial_lists">In lists</string>
+    <string name="you_onboarding_tutorial_pick">pick a video</string>
+    <string name="you_onboarding_tutorial_watch">watch</string>
+    <string name="you_onboarding_tutorial_hold_ok">hold OK</string>
+    <string name="you_onboarding_tutorial_hold_ok_action">playlist, channel, “not interested”</string>
+    <string name="you_onboarding_tutorial_player">In the player</string>
+    <string name="you_onboarding_tutorial_controls">pause and player buttons</string>
+    <string name="you_onboarding_tutorial_seek">10 seconds back and forward</string>
+    <string name="you_onboarding_tutorial_more">up next, related, comments</string>
+    <string name="you_onboarding_tutorial_menu">Menu</string>
+    <string name="you_onboarding_tutorial_menu_action">quality, speed, subtitles</string>
+    <string name="you_onboarding_tutorial_got_it">Got it</string>
+    <string name="you_onboarding_tutorial_video">Lo-fi for work and study</string>
+    <string name="you_onboarding_tutorial_seconds">seconds</string>
+    <string name="you_onboarding_tutorial_seek_hint">%s on the remote: 10 seconds back or forward, hold to go faster</string>
+</resources>

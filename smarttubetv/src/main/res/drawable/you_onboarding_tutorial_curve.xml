@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dotted line from the remote's arrows to the TV in Tutorial.dc.html. Vector drawables have no
+    dash effect, so the dashes (2 on, 10 off along the curve) are spelled out as short segments.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="492dp"
+    android:height="428dp"
+    android:viewportWidth="984"
+    android:viewportHeight="856">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFF5A45"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M779.9,486.0L778.0,485.6M768.4,483.0L766.4,482.4M757.1,479.0L755.2,478.2M746.1,474.1L744.3,473.2M735.5,468.5L733.8,467.5M725.2,462.3L723.5,461.3M715.1,455.8L713.5,454.6M705.3,448.8L703.7,447.7M695.7,441.7L694.1,440.5M686.2,434.3L684.6,433.0M676.9,426.8L675.4,425.5M667.6,419.2L666.1,417.9M658.4,411.4L656.9,410.1M649.3,403.7L647.8,402.4M640.1,395.9L638.6,394.6M630.9,388.2L629.4,386.9M621.8,380.5L620.2,379.2M612.5,372.9L611.0,371.6M603.2,365.3L601.6,364.0M593.7,357.9L592.1,356.7M584.1,350.7L582.5,349.5M574.4,343.7L572.7,342.5M564.4,336.9L562.8,335.8M554.4,330.5L552.6,329.4M544.0,324.4L542.3,323.4M533.4,318.7L531.7,317.8" />
+</vector>

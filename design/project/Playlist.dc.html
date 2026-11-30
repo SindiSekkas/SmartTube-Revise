@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Страница плейлиста</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 64px 112px 0; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 40px">
+      <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+      <div style="height: 56px; padding: 0 24px 0 18px; border-radius: 28px; background: #17191C; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; color: #A3A7AE"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Плейлисты</div>
+    </div>
+    <div style="font-family: Unbounded, sans-serif; font-size: 36px; font-weight: 400; font-variant-numeric: tabular-nums">21:56</div>
+  </header>
+
+  <div style="margin-top: 56px; flex: 1; min-height: 0; display: flex; gap: 80px">
+    <section style="width: 560px; flex: none; display: flex; flex-direction: column; gap: 28px">
+      <div style="position: relative; padding-top: 20px">
+        <span aria-hidden="true" style="position: absolute; left: 8%; right: 8%; top: 0; height: 30px; border-radius: 14px 14px 0 0; background: #163440"></span>
+        <span aria-hidden="true" style="position: absolute; left: 4%; right: 4%; top: 10px; height: 30px; border-radius: 16px 16px 0 0; background: #22495A"></span>
+        <div aria-hidden="true" style="position: relative; height: 315px; border-radius: 24px; overflow: hidden; background: #163440">
+          <div style="position: absolute; left: 22%; top: 10%; width: 190px; height: 190px; border-radius: 50%; background: #7FD0DC"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: #22495A"></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em">Ремонт техники</h1>
+        <div style="font-size: 22px; color: #A3A7AE">Ваш плейлист · виден только вам</div>
+        <div style="font-size: 22px; color: #8C919A">12 видео · 4 ч 18 мин · обновлён вчера</div>
+      </div>
+      <div style="display: flex; gap: 16px">
+        <button type="button" style="height: 80px; padding: 0 40px 0 32px; border: 0; border-radius: 40px; background: {{accent}}; color: #0D0E10; font-family: Manrope, sans-serif; font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>Смотреть всё</button>
+        <button type="button" style="height: 80px; padding: 0 32px 0 28px; border: 0; border-radius: 40px; background: #202328; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h5M3 17h3c1.7 0 3-1.8 4.2-4M14 9.5C15 8 15.6 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg>Вперемешку</button>
+      </div>
+    </section>
+
+    <section aria-label="Видео в плейлисте" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{vids}}" as="v" hint-placeholder-count="6">
+        <div style="padding: 14px 24px 14px 14px; border-radius: 26px; background: {{v.rowBg}}; display: flex; align-items: center; gap: 24px; outline: {{v.ring}}; outline-offset: 4px">
+          <span style="width: 44px; flex: none; text-align: center; font-family: Unbounded, sans-serif; font-size: 22px; color: #8C919A">{{v.n}}</span>
+          <div aria-hidden="true" style="position: relative; width: 224px; height: 126px; flex: none; border-radius: 14px; overflow: hidden; background: {{v.bg}}">
+            <div style="position: absolute; left: {{v.sx}}%; top: {{v.sy}}%; width: {{v.ss}}px; height: {{v.ss}}px; border-radius: 50%; background: {{v.sun}}"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{v.bh}}%; background: {{v.band}}"></div>
+            <span style="position: absolute; right: 8px; bottom: 10px; padding: 2px 8px; border-radius: 8px; background: rgba(13,14,16,0.82); font-size: 16px; font-weight: 700">{{v.dur}}</span>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(13,14,16,0.6)"><div style="width: {{v.prog}}%; height: 100%; background: {{accent}}"></div></div>
+          </div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 24px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{v.title}}</div>
+            <div style="font-size: 19px; color: #8C919A">{{v.meta}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const P = {
+      blue: ['#1B3149', '#7CB8FF', '#264766'],
+      purple: ['#2B2350', '#B9A3FF', '#3B3170'],
+      orange: ['#45280F', '#FFB347', '#6A3D18'],
+      teal: ['#163440', '#7FD0DC', '#22495A'],
+      green: ['#1B3727', '#9EE6B5', '#285238'],
+      red: ['#45191A', '#FF8A7A', '#682824']
+    };
+    const vids = [
+      { pal: 'blue', sx: 58, sy: 14, ss: 80, bh: 34, dur: '24:13', prog: 62, title: 'Как устроен ЖК-экран: разбираем старый телевизор', meta: 'Техно Гараж · просмотрено наполовину' },
+      { pal: 'teal', sx: 60, sy: 10, ss: 76, bh: 36, dur: '19:48', title: 'Оживляем телевизор 2009 года: замена подсветки', meta: 'Техно Гараж · 94 тыс.', focus: true },
+      { pal: 'purple', sx: 64, sy: 22, ss: 66, bh: 32, dur: '22:41', title: 'Чиним колонку, которая хрипит на басах', meta: 'Техно Гараж · 205 тыс.' },
+      { pal: 'green', sx: 66, sy: 26, ss: 60, bh: 28, dur: '33:10', title: 'Чиним блок питания: где искать вздутые конденсаторы', meta: 'Паяльник и кофе · 615 тыс.' },
+      { pal: 'orange', sx: 14, sy: 26, ss: 66, bh: 30, dur: '31:02', title: 'Паяльная станция за 2000 рублей против дорогой', meta: 'Техно Гараж · 288 тыс.' },
+      { pal: 'red', sx: 10, sy: 30, ss: 60, bh: 26, dur: '27:36', title: 'Проектор с барахолки: стоит ли он своих денег', meta: 'Техно Гараж · 342 тыс.' }
+    ].map((v, i) => {
+      const c = P[v.pal];
+      return Object.assign({}, v, {
+        n: i + 1, bg: c[0], sun: c[1], band: c[2], prog: v.prog || 0,
+        rowBg: v.focus ? '#1B1D21' : 'transparent',
+        ring: v.focus ? '4px solid ' + accent : '0px solid transparent'
+      });
+    });
+    return { accent, vids };
+  }
+}
+</script>
+</body>
+</html>

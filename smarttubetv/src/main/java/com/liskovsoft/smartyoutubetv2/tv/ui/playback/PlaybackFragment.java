@@ -7,12 +7,14 @@ import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.text.TextUtils;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewStub;
+import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -62,15 +64,11 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.SubtitleManager;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.versions.renderer.CustomOverridesRenderersFactory;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.versions.selector.RestoreTrackSelector;
-import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.adapter.VideoGroupObjectAdapter;
-import com.liskovsoft.smartyoutubetv2.tv.presenter.CustomListRowPresenter;
-import com.liskovsoft.smartyoutubetv2.tv.presenter.ShortsCardPresenter;
-import com.liskovsoft.smartyoutubetv2.tv.presenter.VideoCardPresenter;
 import com.liskovsoft.smartyoutubetv2.tv.presenter.base.OnItemLongPressedListener;
 import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.GridFragmentHelper;
 import com.liskovsoft.smartyoutubetv2.tv.ui.common.LeanbackActivity;
@@ -86,6 +84,10 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.playback.previewtimebar.StoryboardSe
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.chat.LiveChatView;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.DateTimeView;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.EndingTimeView;
+import com.liskovsoft.smartyoutubetv2.tv.you.player.PlayerCardPresenter;
+import com.liskovsoft.smartyoutubetv2.tv.you.player.PlayerRowPresenter;
+import com.liskovsoft.smartyoutubetv2.tv.you.player.UpNextRow;
+import com.liskovsoft.smartyoutubetv2.tv.you.player.UpNextRowPresenter;
 import com.liskovsoft.googlecommon.common.helpers.YouTubeHelper;
 
 import java.io.InputStream;
@@ -101,14 +103,16 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     private static final String TAG = PlaybackFragment.class.getSimpleName();
     private static final String SELECTED_VIDEO_ID = "SelectedVideoId";
     private static final int UPDATE_DELAY_MS = 100;
-    private static final int SUGGESTIONS_START_INDEX = 1;
+    /** Row 0 is the controls, row 1 is "Up next" with comments and description, then suggestions. */
+    private static final int SUGGESTIONS_START_INDEX = 2;
     private VideoPlayerGlue mPlayerGlue;
     private SimpleExoPlayer mPlayer;
     private PlaybackPresenter mPlaybackPresenter;
     private ArrayObjectAdapter mRowsAdapter;
-    private ListRowPresenter mRowPresenter;
-    private VideoCardPresenter mCardPresenter;
-    private ShortsCardPresenter mShortsPresenter;
+    private PlayerRowPresenter mRowPresenter;
+    private PlayerCardPresenter mCardPresenter;
+    private UpNextRowPresenter mUpNextPresenter;
+    private UpNextRow mUpNextRow;
     private Map<Integer, VideoGroupObjectAdapter> mVideoGroupAdapters;
     private ExoPlayerController mExoPlayerController;
     private ExoPlayerInitializer mPlayerInitializer;
@@ -116,7 +120,6 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     private DebugInfoManager mDebugInfoManager;
     private UriBackgroundManager mBackgroundManager;
     private RowsSupportFragment mRowsSupportFragment;
-    private boolean mIsUIAnimationsEnabled = false;
     private boolean mIsEngineBlocked;
     private MediaSessionCompat mMediaSession;
     private MediaSessionConnector mMediaSessionConnector;
@@ -501,8 +504,6 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         StoryboardSeekDataProvider.setSeekProvider(mPlayerGlue);
         hideControlsOverlay(true); // fix player ui not synced correctly
 
-        mIsUIAnimationsEnabled = getPlayerTweaksData().isUIAnimationsEnabled();
-
         mExoPlayerController.setPlayerView(mPlayerGlue);
     }
 
@@ -695,17 +696,22 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         presenterSelector.addClassPresenter(
                 mPlayerGlue.getControlsRow().getClass(), mPlayerGlue.getPlaybackRowPresenter());
         presenterSelector.addClassPresenter(ListRow.class, mRowPresenter);
+        presenterSelector.addClassPresenter(UpNextRow.class, mUpNextPresenter);
 
         mRowsAdapter = new ArrayObjectAdapter(presenterSelector);
 
         // player controls row
         mRowsAdapter.add(mPlayerGlue.getControlsRow());
 
+        mUpNextRow = new UpNextRow(mPlayerGlue.getControlsRow());
+        mUpNextRow.setVideo(getVideo());
+        mRowsAdapter.add(mUpNextRow);
+
         setAdapter(mRowsAdapter);
     }
 
     private void initPresenters() {
-        mRowPresenter = new CustomListRowPresenter() {
+        mRowPresenter = new PlayerRowPresenter() {
             @Override
             protected void onBindRowViewHolder(RowPresenter.ViewHolder holder, Object item) {
                 super.onBindRowViewHolder(holder, item);
@@ -725,17 +731,35 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
                 //}
             }
         };
-        mRowPresenter.enableChildRoundedCorners(getMainUIData().isUiTweakEnabled(MainUIData.UI_TWEAK_ROUNDED_CORNERS));
 
-        mCardPresenter = new VideoCardPresenter();
-        mShortsPresenter = new ShortsCardPresenter();
+        mCardPresenter = new PlayerCardPresenter();
+        mUpNextPresenter = new UpNextRowPresenter(new UpNextRowPresenter.Listener() {
+            @Override
+            public void onWatchNext() {
+                mPlaybackPresenter.onNextClicked();
+            }
+
+            @Override
+            public void onComments() {
+                mPlaybackPresenter.onButtonClicked(R.id.action_chat, getButtonState(R.id.action_chat));
+            }
+
+            @Override
+            public void onDescription() {
+                mPlaybackPresenter.onButtonClicked(R.id.action_info, getButtonState(R.id.action_info));
+            }
+
+            @Override
+            public void onSelectedChanged() {
+                updatePlayerBackground();
+            }
+        });
     }
 
     private void setupEventListeners() {
         setOnItemViewClickedListener(new ItemViewClickedListener());
         setOnItemViewSelectedListener(new ItemViewSelectedListener());
         mCardPresenter.setOnItemViewLongPressedListener(new ItemViewLongPressedListener());
-        mShortsPresenter.setOnItemViewLongPressedListener(new ItemViewLongPressedListener());
     }
 
     private final class ItemViewLongPressedListener implements OnItemLongPressedListener {
@@ -844,6 +868,21 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
             mPlayerGlue.setSubtitle(video.getSecondTitleFull() != null ? createSubtitle(video) : "...");
             mPlayerGlue.setVideo(video);
         }
+
+        if (mUpNextRow != null) {
+            mUpNextRow.setVideo(video);
+            notifyUpNextChanged();
+        }
+
+        mCardPresenter.setPlayingVideo(video);
+        setShortsFrame(video != null && video.isShorts);
+    }
+
+    private void notifyUpNextChanged() {
+        int index = mRowsAdapter != null ? mRowsAdapter.indexOf(mUpNextRow) : -1;
+        if (index != -1) {
+            mRowsAdapter.notifyArrayItemRangeChanged(index, 1);
+        }
     }
 
     @Override
@@ -876,6 +915,20 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         }
 
         return result;
+    }
+
+    /**
+     * PlayerQueue.dc.html: the row of the playing playlist shows "2 of 12" next to its title.
+     */
+    private CharSequence createQueuePosition(VideoGroup group) {
+        Video video = getVideo();
+        if (getContext() == null || video == null || video.playlistInfo == null || !group.getVideos().contains(video)) {
+            return null;
+        }
+
+        int size = video.playlistInfo.getSize();
+        int index = video.playlistInfo.getCurrentIndex();
+        return size > 0 && index >= 0 ? getContext().getString(R.string.you_player_queue_position, index + 1, size) : null;
     }
 
     private CharSequence createNextTitle(Video video) {
@@ -935,9 +988,22 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
     @Override
     public void setChatReceiver(ChatReceiver chatReceiver) {
-        if (getView() != null) {
-            LiveChatView liveChat = getView().findViewById(R.id.live_chat);
-            liveChat.setChatReceiver(chatReceiver);
+        if (getView() == null) {
+            return;
+        }
+
+        LiveChatView liveChat = getView().findViewById(R.id.live_chat);
+        liveChat.setChatReceiver(chatReceiver);
+
+        View panel = getView().findViewById(R.id.live_chat_wrapper);
+        boolean left = getPlayerTweaksData().isChatPlacedLeft();
+        ((FrameLayout.LayoutParams) panel.getLayoutParams()).gravity = left ? Gravity.LEFT : Gravity.RIGHT;
+        panel.setVisibility(liveChat.isActive() ? View.VISIBLE : View.GONE);
+
+        // Live.dc.html: the title and the controls end 54 dp before the chat panel
+        int inset = liveChat.isActive() ? getResources().getDimensionPixelSize(R.dimen.you_player_chat_inset) : 0;
+        if (mPlayerGlue != null) {
+            mPlayerGlue.setSideInsets(left ? inset : 0, left ? 0 : inset);
         }
     }
 
@@ -1098,6 +1164,9 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         mExoPlayerController.setSpeed(speed);
         // NOTE: Real speed isn't changed immediately, so use supplied speed data
         setButtonState(R.id.action_video_speed, speed != 1.0f ? PlayerUI.BUTTON_ON : PlayerUI.BUTTON_OFF);
+        if (mPlayerGlue != null) {
+            mPlayerGlue.setSpeed(speed);
+        }
     }
 
     @Override
@@ -1224,7 +1293,8 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
     @Override
     public void showControlsOverlay(boolean runAnimation) {
-        super.showControlsOverlay(mIsUIAnimationsEnabled);
+        // Player.dc.html: the overlay always fades in, 220 ms (see you_player_leanback.xml)
+        super.showControlsOverlay(true);
 
         // Do throttle. Called so many times. Rely on boxing because initial state is unknown.
         if (mIsControlsShownPreviously != null && mIsControlsShownPreviously) {
@@ -1246,7 +1316,7 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
     @Override
     public void hideControlsOverlay(boolean runAnimation) {
-        super.hideControlsOverlay(mIsUIAnimationsEnabled);
+        super.hideControlsOverlay(true);
 
         // Do throttle. Called so many times. Rely on boxing because initial state is unknown.
         if (mIsControlsShownPreviously != null && !mIsControlsShownPreviously) {
@@ -1344,6 +1414,11 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         if (mPlayerGlue != null) {
             mPlayerGlue.setNextTitle(createNextTitle(nextVideo));
         }
+
+        if (mUpNextRow != null) {
+            mUpNextRow.setNextVideo(nextVideo);
+            notifyUpNextChanged();
+        }
     }
 
     @Override
@@ -1398,9 +1473,10 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
         if (existingAdapter == null) {
             HeaderItem rowHeader = new HeaderItem(group.getTitle());
+            rowHeader.setDescription(createQueuePosition(group));
             int videoGroupId = group.getId(); // Create unique int from category.
 
-            VideoGroupObjectAdapter videoGroupAdapter = new VideoGroupObjectAdapter(group, group.isShorts() ? mShortsPresenter : mCardPresenter);
+            VideoGroupObjectAdapter videoGroupAdapter = new VideoGroupObjectAdapter(group, mCardPresenter);
 
             mVideoGroupAdapters.put(videoGroupId, videoGroupAdapter);
 
@@ -1555,8 +1631,8 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
     @Override
     public void clearSuggestions() {
-        if (mRowsAdapter != null && mRowsAdapter.size() > 1) {
-            mRowsAdapter.removeItems(SUGGESTIONS_START_INDEX, mRowsAdapter.size() - 1);
+        if (mRowsAdapter != null && mRowsAdapter.size() > SUGGESTIONS_START_INDEX) {
+            mRowsAdapter.removeItems(SUGGESTIONS_START_INDEX, mRowsAdapter.size() - SUGGESTIONS_START_INDEX);
         }
 
         mVideoGroupAdapters.clear();
@@ -1623,11 +1699,8 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
                 overlay.setVisibility(show ? View.VISIBLE : View.GONE);
             }
 
-            View liveChat = root.findViewById(R.id.live_chat_wrapper);
-
-            if (liveChat != null) {
-                liveChat.setVisibility(show ? View.VISIBLE : View.GONE);
-            }
+            LiveChatView liveChat = root.findViewById(R.id.live_chat);
+            root.findViewById(R.id.live_chat_wrapper).setVisibility(show && liveChat.isActive() ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -1639,10 +1712,6 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         boolean showUiInPip = show && isInPIPMode();
         boolean hideUiSeeking = !show && mPlayerGlue != null && mPlayerGlue.isSeeking();
         return showUiInPip || hideUiSeeking;
-    }
-
-    private MainUIData getMainUIData() {
-        return MainUIData.instance(getContext());
     }
 
     private PlayerData getPlayerData() {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch track: accent when on (activated). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="@integer/you_anim_focus"
+    android:exitFadeDuration="@integer/you_anim_focus">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/you_accent" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/you_border" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</selector>

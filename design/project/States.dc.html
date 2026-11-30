@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пустые экраны и ошибки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 72px 112px; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.05; letter-spacing: -0.03em">Пустые экраны и ошибки</h1>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 32px">
+
+    <section style="min-width: 0; box-sizing: border-box; padding: 36px 40px; border-radius: 32px; background: #141518; display: flex; flex-direction: column; gap: 24px">
+      <span style="font-size: 17px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">ЗАГРУЗКА</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <span style="height: 203px; border-radius: 20px; background: #1B1D21"></span>
+          <span style="height: 22px; width: 86%; border-radius: 8px; background: #1B1D21"></span>
+          <span style="height: 18px; width: 52%; border-radius: 8px; background: #17191C"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <span style="height: 203px; border-radius: 20px; background: #1B1D21"></span>
+          <span style="height: 22px; width: 74%; border-radius: 8px; background: #1B1D21"></span>
+          <span style="height: 18px; width: 44%; border-radius: 8px; background: #17191C"></span>
+        </div>
+      </div>
+      <span style="font-size: 18px; color: #8C919A">Серые заглушки размером с карточку, без индикатора загрузки</span>
+    </section>
+
+    <section style="min-width: 0; box-sizing: border-box; padding: 36px 40px; border-radius: 32px; background: #141518; display: flex; flex-direction: column; gap: 24px">
+      <span style="font-size: 17px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">НИЧЕГО НЕ НАЙДЕНО</span>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+        <span style="width: 80px; height: 80px; border-radius: 40px; background: #1B1D21; color: #A3A7AE; display: grid; place-items: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5M8.5 8.5l5 5M13.5 8.5l-5 5"></path></svg></span>
+        <b style="font-size: 30px; font-weight: 700; line-height: 1.25">По запросу «квазар ремнт» ничего нет</b>
+        <span style="font-size: 21px; color: #A3A7AE">Может, вы имели в виду:</span>
+        <div style="display: flex; gap: 10px">
+          <span style="height: 56px; padding: 0 24px; border-radius: 28px; background: #202328; display: flex; align-items: center; font-size: 21px; font-weight: 600; outline: 4px solid {{accent}}; outline-offset: 5px">квазар ремонт</span>
+          <span style="height: 56px; padding: 0 24px; border-radius: 28px; background: #202328; display: flex; align-items: center; font-size: 21px; font-weight: 600">ремонт телевизора</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="min-width: 0; box-sizing: border-box; padding: 36px 40px; border-radius: 32px; background: #141518; display: flex; flex-direction: column; gap: 24px">
+      <span style="font-size: 17px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">ВИДЕО НЕДОСТУПНО</span>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+        <span style="width: 80px; height: 80px; border-radius: 40px; background: #1B1D21; color: #FF8A5C; display: grid; place-items: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></span>
+        <b style="font-size: 30px; font-weight: 700; line-height: 1.25">Это видео нельзя посмотреть в вашей стране</b>
+        <span style="font-size: 21px; color: #A3A7AE">Так решил автор. Можно перейти к следующему видео.</span>
+        <div style="display: flex; gap: 12px">
+          <span style="height: 64px; padding: 0 30px; border-radius: 32px; background: {{accent}}; color: #0D0E10; display: flex; align-items: center; font-size: 21px; font-weight: 800">Следующее видео</span>
+          <span style="height: 64px; padding: 0 28px; border-radius: 32px; background: #202328; display: flex; align-items: center; font-size: 21px; font-weight: 600">Назад</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="min-width: 0; box-sizing: border-box; padding: 36px 40px; border-radius: 32px; background: #141518; display: flex; flex-direction: column; gap: 24px">
+      <span style="font-size: 17px; font-weight: 700; letter-spacing: 0.06em; color: #8C919A">ПУСТАЯ ИСТОРИЯ</span>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+        <span style="width: 80px; height: 80px; border-radius: 40px; background: #1B1D21; color: #A3A7AE; display: grid; place-items: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg></span>
+        <b style="font-size: 30px; font-weight: 700; line-height: 1.25">Здесь появятся видео, которые вы смотрели</b>
+        <div style="padding: 18px 22px 18px 26px; border-radius: 24px; background: #1B1D21; display: flex; align-items: center; gap: 20px">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <b style="font-size: 21px; font-weight: 600">Сохранять историю</b>
+            <small style="font-size: 17px; color: #8C919A">Нужна, чтобы продолжать с места остановки</small>
+          </div>
+          <span role="switch" aria-checked="false" aria-label="Сохранять историю" style="width: 72px; height: 40px; flex: none; box-sizing: border-box; padding: 4px; border-radius: 20px; background: #2A2D33; display: flex"><span style="width: 32px; height: 32px; border-radius: 16px; background: #8C919A"></span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#FF5A45' };
+  }
+}
+</script>
+</body>
+</html>

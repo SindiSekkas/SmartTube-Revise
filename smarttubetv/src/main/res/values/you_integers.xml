@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Focus ring fade and card scale, ms -->
+    <integer name="you_anim_focus">150</integer>
+    <!-- Panels sliding in, rows scrolling into place, ms -->
+    <integer name="you_anim_panel">220</integer>
+</resources>

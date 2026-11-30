@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog panels: video menu, comments, description. English is the default language. -->
+<resources>
+    <string name="you_dialog_back_hint">Back — close</string>
+    <string name="you_dialog_comments">Comments</string>
+    <string name="you_dialog_description">Description</string>
+    <string name="you_dialog_chapters">Chapters</string>
+    <string name="you_dialog_now">Now</string>
+    <string name="you_dialog_author">Author</string>
+    <string name="you_dialog_likes">%s likes</string>
+</resources>

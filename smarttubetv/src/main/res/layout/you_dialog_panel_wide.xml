@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wide side panel for comments and the description, Comments.dc.html and Description.dc.html. Up from the first row reaches the tabs. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/you_dialog_panel"
+    android:layout_width="440dp"
+    android:layout_height="match_parent"
+    android:layout_gravity="end"
+    android:layout_margin="20dp"
+    android:clipToPadding="false"
+    android:background="@drawable/you_dialog_panel_bg"
+    android:elevation="24dp"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingTop="20dp"
+    android:paddingRight="22dp"
+    tools:targetApi="21">
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.dialogs.SegmentedControl
+        android:id="@+id/you_dialog_tabs"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/you_dialog_segments_bg"
+        android:visibility="gone" />
+
+    <androidx.leanback.widget.VerticalGridView
+        android:id="@+id/you_dialog_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginLeft="-5dp"
+        android:layout_marginTop="-5dp"
+        android:layout_marginRight="-5dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="15dp"
+        app:focusOutFront="true" />
+</LinearLayout>

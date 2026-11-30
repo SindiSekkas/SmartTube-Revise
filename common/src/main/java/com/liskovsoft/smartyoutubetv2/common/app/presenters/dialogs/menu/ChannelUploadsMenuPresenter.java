@@ -80,6 +80,7 @@ public class ChannelUploadsMenuPresenter extends BaseMenuPresenter {
         appendMarkAsWatched();
         appendTogglePinVideoToSidebarButton();
 
+        mDialogPresenter.setId(MENU_DIALOG_ID);
         mDialogPresenter.showDialog(mVideo.getTitle());
     }
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Loading" or "nothing here" line. It holds focus while the list is empty. -->
+<com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_dialog_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:padding="5dp"
+    android:textColor="@color/you_text_secondary"
+    android:textSize="10.5sp" />

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_dialog_back_hint">Назад — закрыть</string>
+    <string name="you_dialog_comments">Комментарии</string>
+    <string name="you_dialog_description">Описание</string>
+    <string name="you_dialog_chapters">Главы</string>
+    <string name="you_dialog_now">Сейчас</string>
+    <string name="you_dialog_author">Автор</string>
+    <string name="you_dialog_likes">Лайков: %s</string>
+</resources>

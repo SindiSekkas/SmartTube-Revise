@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    First row under the player controls, PlayerUpNext.dc.html: the playing video's title, time and
+    progress, then the next video card and the card with the comments and description buttons.
+-->
+<com.liskovsoft.smartyoutubetv2.tv.you.player.UpNextRowView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingLeft="56dp"
+    android:paddingTop="28dp"
+    android:paddingRight="56dp"
+    tools:ignore="RtlHardcoded">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="true"
+        android:orientation="horizontal">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_player_now_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:letterSpacing="-0.02"
+            android:maxLines="1"
+            android:textColor="@color/you_text"
+            android:textSize="14sp"
+            app:youFont="displayMedium" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_player_now_position"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="24dp"
+            android:textColor="@color/you_text"
+            android:textSize="11sp"
+            app:youFont="monoMedium" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_player_now_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="11sp"
+            app:youFont="mono" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/you_player_now_track"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginTop="9dp"
+        android:background="@color/you_track">
+
+        <View
+            android:id="@+id/you_player_now_progress"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/you_accent" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:baselineAligned="false"
+        android:clipChildren="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/you_player_next_card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="16dp"
+            android:layout_weight="1040"
+            android:background="@drawable/you_player_card_bg"
+            android:clipChildren="false"
+            android:orientation="horizontal"
+            android:clipToPadding="false"
+            android:padding="16dp">
+
+            <FrameLayout
+                android:id="@+id/you_player_next_thumb_frame"
+                android:layout_width="200dp"
+                android:layout_height="112.5dp"
+                android:background="@drawable/you_thumb_placeholder">
+
+                <ImageView
+                    android:id="@+id/you_player_next_thumb"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_player_next_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|right"
+                    android:layout_margin="7dp"
+                    android:background="@drawable/you_badge"
+                    android:paddingLeft="5dp"
+                    android:paddingTop="2dp"
+                    android:paddingRight="5dp"
+                    android:paddingBottom="2dp"
+                    android:textColor="@color/you_text"
+                    android:textSize="@dimen/you_text_badge"
+                    app:youFont="bodyBold" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="18dp"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:orientation="vertical">
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/you_player_up_next"
+                    android:textColor="@color/you_text_secondary"
+                    android:textSize="10.5sp"
+                    app:youFont="bodySemibold" />
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_player_next_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:lineSpacingMultiplier="1.1"
+                    android:maxLines="2"
+                    android:textColor="@color/you_text"
+                    android:textSize="15sp"
+                    app:youFont="bodyBold" />
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_player_next_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/you_text_caption"
+                    android:textSize="10sp" />
+
+                <LinearLayout
+                    android:id="@+id/you_player_next_watch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:layout_marginLeft="-5dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginBottom="-5dp"
+                    android:background="@drawable/you_btn_primary"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="23dp">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/you_ic_play"
+                        android:tint="@color/you_on_accent" />
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="6dp"
+                        android:text="@string/you_player_watch_now"
+                        android:textColor="@color/you_on_accent"
+                        android:textSize="11sp"
+                        app:youFont="bodyExtraBold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="624"
+            android:background="@drawable/you_player_card_bg"
+            android:clipChildren="false"
+            android:orientation="vertical"
+            android:clipToPadding="false"
+            android:padding="16dp">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/you_player_about"
+                android:textColor="@color/you_text"
+                android:textSize="12sp"
+                app:youFont="bodyBold" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_player_about_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:ellipsize="end"
+                android:lineSpacingMultiplier="1.2"
+                android:maxLines="3"
+                android:textColor="@color/you_text_secondary"
+                android:textSize="10sp" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="-5dp"
+                android:layout_marginBottom="-5dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/you_player_comments"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:background="@drawable/you_btn_secondary"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="17dp"
+                    android:paddingRight="15dp">
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/you_player_all_comments"
+                        android:textColor="@color/you_text"
+                        android:textSize="10sp"
+                        app:youFont="bodySemibold" />
+
+                    <ImageView
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_marginLeft="4dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/you_ic_chevron_right"
+                        android:tint="@color/you_text" />
+                </LinearLayout>
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_player_description"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_marginLeft="-4dp"
+                    android:background="@drawable/you_btn_secondary"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingLeft="17dp"
+                    android:paddingRight="17dp"
+                    android:text="@string/you_player_description"
+                    android:textColor="@color/you_text"
+                    android:textSize="10sp"
+                    app:youFont="bodySemibold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.liskovsoft.smartyoutubetv2.tv.you.player.UpNextRowView>

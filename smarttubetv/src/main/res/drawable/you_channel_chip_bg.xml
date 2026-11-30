@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Back chip in the top bar (Channel.dc.html): a #17191C pill with the focus ring 3 dp outside it. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/you_focus_ring_pill" />
+    <item android:left="5dp" android:top="5dp" android:right="5dp" android:bottom="5dp">
+        <selector
+            android:enterFadeDuration="@integer/you_anim_focus"
+            android:exitFadeDuration="@integer/you_anim_focus">
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/you_card_focused" />
+                    <corners android:radius="100dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/you_card" />
+                    <corners android:radius="100dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

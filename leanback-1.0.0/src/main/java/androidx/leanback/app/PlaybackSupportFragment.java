@@ -210,8 +210,6 @@ public class PlaybackSupportFragment extends Fragment {
     private static final int IDLE = 0;
     private static final int ANIMATING = 1;
 
-    int mPaddingBottom;
-    int mOtherRowsCenterToBottom;
     View mRootView;
     View mBackgroundView;
     int mBackgroundType = BG_DARK;
@@ -765,31 +763,20 @@ public class PlaybackSupportFragment extends Fragment {
             return;
         }
 
-        // we set the base line of alignment to -paddingBottom
-        listview.setWindowAlignmentOffset(-mPaddingBottom);
-        listview.setWindowAlignmentOffsetPercent(
-                VerticalGridView.WINDOW_ALIGN_OFFSET_PERCENT_DISABLED);
-
-        // align other rows that arent the last to center of screen, since our baseline is
-        // -mPaddingBottom, we need subtract that from mOtherRowsCenterToBottom.
-        listview.setItemAlignmentOffset(mOtherRowsCenterToBottom - mPaddingBottom);
-        listview.setItemAlignmentOffsetPercent(50);
-
-        // Push last row to the bottom padding
-        // Padding affects alignment when last row is focused
-        listview.setPadding(listview.getPaddingLeft(), listview.getPaddingTop(),
-                listview.getPaddingRight(), mPaddingBottom);
-        listview.setWindowAlignment(VerticalGridView.WINDOW_ALIGN_HIGH_EDGE);
+        // MOD: the selected row scrolls to the top of the screen. The controls row fills the
+        // whole screen and the rows under it carry their own top margin.
+        listview.setWindowAlignmentOffset(0);
+        listview.setWindowAlignmentOffsetPercent(0);
+        listview.setItemAlignmentOffset(0);
+        listview.setItemAlignmentOffsetPercent(0);
+        listview.setItemAlignmentViewId(View.NO_ID); // the row with its title, not just its content
+        listview.setWindowAlignment(VerticalGridView.WINDOW_ALIGN_NO_EDGE);
     }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        mOtherRowsCenterToBottom = getResources()
-                .getDimensionPixelSize(R.dimen.lb_playback_other_rows_center_to_bottom);
-        mPaddingBottom =
-                getResources().getDimensionPixelSize(R.dimen.lb_playback_controls_padding_bottom);
         mBgDarkColor =
                 getResources().getColor(R.color.lb_playback_controls_background_dark);
         mBgLightColor =
@@ -1035,7 +1022,8 @@ public class PlaybackSupportFragment extends Fragment {
                         ItemAlignmentFacet.ItemAlignmentDef def =
                                 new ItemAlignmentFacet.ItemAlignmentDef();
                         def.setItemAlignmentOffset(0);
-                        def.setItemAlignmentOffsetPercent(100);
+                        // MOD: align the controls row by its top, it fills the screen
+                        def.setItemAlignmentOffsetPercent(0);
                         itemAlignment.setAlignmentDefs(new ItemAlignmentFacet.ItemAlignmentDef[]
                                 {def});
                         presenters[i].setFacet(ItemAlignmentFacet.class, itemAlignment);

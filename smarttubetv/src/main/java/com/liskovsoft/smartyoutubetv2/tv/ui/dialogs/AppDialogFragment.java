@@ -1,53 +1,59 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.dialogs;
 
 import android.app.Fragment;
-import android.app.FragmentTransaction;
-import android.content.Context;
 import android.os.Bundle;
+import android.view.FocusFinder;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import androidx.annotation.NonNull;
+import android.view.ViewPropertyAnimator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.Interpolator;
+import android.widget.FrameLayout;
+
 import androidx.annotation.Nullable;
-import androidx.leanback.preference.LeanbackPreferenceFragment;
-import androidx.leanback.preference.LeanbackSettingsFragment;
-import androidx.preference.ListPreference;
-import androidx.preference.MultiSelectListPreference;
-import androidx.preference.Preference;
-import androidx.preference.PreferenceFragment;
-import androidx.preference.PreferenceScreen;
-import com.liskovsoft.sharedutils.helpers.Helpers;
+
 import com.liskovsoft.sharedutils.mylogger.Log;
+import com.liskovsoft.smartyoutubetv2.common.app.models.data.SettingsItem;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionCategory;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AppDialogView;
-import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
+import com.liskovsoft.smartyoutubetv2.common.misc.AppDataSourceManager;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.ChatPreference;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.ChatPreferenceDialogFragment;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.CommentsPreference;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.CommentsPreferenceDialogFragment;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.RadioListPreferenceDialogFragment;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.StringListPreference;
-import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.StringListPreferenceDialogFragment;
-import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.preference.LeanbackListPreferenceDialogFragment;
-import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
+import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.DialogPanel;
+import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.OptionRows;
+import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.PanelFactory;
+import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.SegmentedControl;
+import com.liskovsoft.smartyoutubetv2.tv.you.settings.SettingsLauncher;
+import com.liskovsoft.smartyoutubetv2.tv.you.settings.SettingsScreen;
 
+import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The dialog view: a stack of panels over whatever is behind the translucent dialog activity.
+ * {@link #show} pushes a panel and back pops it; a row that opens a category pushes one too.
+ * The settings dialog ({@link SettingsLauncher}) puts the full settings screen under the stack.
+ */
 @SuppressWarnings("deprecation")
-public class AppDialogFragment extends LeanbackSettingsFragment implements AppDialogView {
+public class AppDialogFragment extends Fragment implements AppDialogView, OptionRows.Host {
     private static final String TAG = AppDialogFragment.class.getSimpleName();
+    private static final Interpolator EASE = new DecelerateInterpolator();
+    private final List<DialogPanel> mStack = new ArrayList<>();
     private AppDialogPresenter mPresenter;
-    private AppPreferenceManager mManager;
+    private OptionRows mRows;
+    private PanelFactory mPanels;
+    private FrameLayout mRoot;
+    private View mScrim;
+    private SettingsScreen mSettings;
+    private View mSettingsFocus;
+    private boolean mIsAwaitingSettingsSection;
     private boolean mIsTransparent;
     private boolean mIsOverlay;
     private boolean mIsPaused;
     private int mId;
-
-    private static final String PREFERENCE_FRAGMENT_TAG =
-            "androidx.leanback.preference.LeanbackSettingsFragment.PREFERENCE_FRAGMENT";
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -55,187 +61,129 @@ public class AppDialogFragment extends LeanbackSettingsFragment implements AppDi
 
         mPresenter = AppDialogPresenter.instance(getActivity());
         mPresenter.setView(this);
-        mManager = new AppPreferenceManager(getActivity());
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        mRoot = (FrameLayout) inflater.inflate(R.layout.you_dialog_root, container, false);
+        mScrim = mRoot.findViewById(R.id.you_dialog_scrim);
+        mRows = new OptionRows(getActivity(), this);
+        mPanels = new PanelFactory(getActivity(), mRoot, mRows, this::finish);
+
+        return mRoot;
+    }
+
+    @Override
+    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        // Can not perform this action after onSaveInstanceState
+        if (!Utils.checkActivity(getActivity())) {
+            return;
+        }
+
+        try {
+            // Another dialog may have taken the presenter in between.
+            mPresenter.setView(this);
+            mPresenter.onViewInitialized();
+        } catch (IllegalStateException e) {
+            Log.e(TAG, e.getMessage());
+        }
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        Log.d(TAG, "onPause");
-        // Workaround for dialog that are destroyed with the delay (e.g. transparent dialogs)
+        // Transparent dialogs are destroyed with a delay
         mIsPaused = true;
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        Log.d(TAG, "onResume");
-        // Workaround for dialog that are destroyed with the delay (e.g. transparent dialogs)
         mIsPaused = false;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+
+        for (DialogPanel panel : mStack) {
+            panel.removed();
+        }
+
+        mStack.clear();
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
-        Log.d(TAG, "onDestroy");
+
         if (mPresenter.getView() == this) {
             mPresenter.onViewDestroyed();
         }
     }
 
     @Override
-    public void onPreferenceStartInitialScreen() {
-        // FIX: Can not perform this action after onSaveInstanceState
-        // Possible fix: Unable to add window -- token android.os.BinderProxy is not valid; is your activity running?
-        if (!Utils.checkActivity(getActivity())) {
-            return;
-        }
-
-        try {
-            // Fix mPresenter in null after init stage.
-            // Seems concurrency between dialogs.
-            mPresenter.setView(this);
-
-            mPresenter.onViewInitialized();
-        } catch (IllegalStateException e) {
-            // NOP
-        }
-    }
-
-    @Override
-    public boolean onPreferenceStartFragment(PreferenceFragment preferenceFragment, Preference preference) {
-        // Contains only child fragments.
-        return false;
-    }
-
-    @Override
-    public boolean onPreferenceStartScreen(PreferenceFragment preferenceFragment, PreferenceScreen preferenceScreen) {
-        // Contains only child fragments.
-        return false;
-    }
-
-    private AppPreferenceFragment buildPreferenceFragment(List<OptionCategory> categories, CharSequence title) {
-        AppPreferenceFragment fragment = new AppPreferenceFragment();
-        fragment.setCategories(categories);
-        fragment.setTitle(title);
-        fragment.enableTransparent(mIsTransparent);
-        return fragment;
-    }
-
-    @Override
     public void show(List<OptionCategory> categories, CharSequence title, boolean isExpandable, boolean isTransparent, boolean isOverlay, int id) {
-        if (!Utils.checkActivity(getActivity())) {
+        if (mRoot == null || !Utils.checkActivity(getActivity())) {
             return;
         }
 
-        // Only root fragment could make other fragments in the stack transparent
-        boolean stackIsEmpty = getChildFragmentManager() != null && getChildFragmentManager().getBackStackEntryCount() == 0;
-        mIsTransparent = stackIsEmpty ? isTransparent : mIsTransparent;
-        mIsOverlay = isOverlay;
         mId = id;
 
-        if (isExpandable && categories != null && categories.size() == 1) {
-            OptionCategory category = categories.get(0);
-            if (category.options != null) {
-                onPreferenceDisplayDialog(null, mManager.createPreference(category));
-            }
-        } else {
-            AppPreferenceFragment fragment = buildPreferenceFragment(categories, title);
-            startPreferenceFragment(fragment);
+        if (id == SettingsLauncher.DIALOG_ID) {
+            showSettings();
+            return;
         }
+
+        List<OptionCategory> shown = new ArrayList<>();
+
+        if (categories != null) {
+            for (OptionCategory category : categories) {
+                if (category.options != null && !category.options.isEmpty()) {
+                    shown.add(category);
+                }
+            }
+        }
+
+        if (mSettings != null && mIsAwaitingSettingsSection && mStack.isEmpty()) {
+            mIsAwaitingSettingsSection = false;
+            mSettings.showContent(mRows.build(shown, title, isExpandable, true));
+            return;
+        }
+
+        // Only the first panel decides whether the stack lets the video show through.
+        if (mStack.isEmpty()) {
+            mIsTransparent = isTransparent;
+        }
+
+        mIsOverlay = isOverlay;
+
+        if (isExpandable && shown.size() == 1 && shown.get(0).type == OptionCategory.TYPE_SINGLE_BUTTON &&
+                shown.get(0).options.size() == 1) {
+            // A lone button is pressed rather than shown, as the old dialogs did.
+            shown.get(0).options.get(0).onSelect(true);
+            return;
+        }
+
+        push(mPanels.create(shown, title, isExpandable, mIsTransparent, isOverlay, id));
     }
 
     @Override
-    public boolean onPreferenceDisplayDialog(@Nullable PreferenceFragment caller, @NonNull Preference pref) {
-        // Fix: IllegalStateException: Activity has been destroyed
-        // Possible fix: Unable to add window -- token android.os.BinderProxy is not valid; is your activity running?
-        if (!Utils.checkActivity(getActivity())) {
-            return false;
-        }
-
-        if (pref instanceof StringListPreference) {
-            StringListPreference listPreference = (StringListPreference) pref;
-            StringListPreferenceDialogFragment f = StringListPreferenceDialogFragment.newInstanceStringList(listPreference.getKey());
-            f.enableTransparent(mIsTransparent);
-            f.setTargetFragment(caller, 0);
-            f.setPreference(pref);
-            startPreferenceFragment(f);
-
-            return true;
-        } else if (pref instanceof ListPreference) {
-            ListPreference listPreference = (ListPreference) pref;
-            RadioListPreferenceDialogFragment f = RadioListPreferenceDialogFragment.newInstanceSingle(listPreference.getKey());
-            f.enableTransparent(mIsTransparent);
-            f.setTargetFragment(caller, 0);
-            f.setPreference(pref);
-            startPreferenceFragment(f);
-
-            return true;
-        } else if (pref instanceof ChatPreference) {
-            ChatPreference chatPreference = (ChatPreference) pref;
-            ChatPreferenceDialogFragment f = ChatPreferenceDialogFragment.newInstance(chatPreference.getChatReceiver(), chatPreference.getKey());
-            f.enableTransparent(mIsTransparent);
-            f.setTargetFragment(caller, 0);
-            f.setPreference(pref);
-            startPreferenceFragment(f);
-
-            return true;
-        } else if (pref instanceof CommentsPreference) {
-            ((MotherActivity) getActivity()).enableThrottleKeyDown(true);
-            CommentsPreference commentsPreference = (CommentsPreference) pref;
-            CommentsPreferenceDialogFragment f = CommentsPreferenceDialogFragment.newInstance(commentsPreference.getCommentsReceiver(), commentsPreference.getKey());
-            f.enableTransparent(mIsTransparent);
-            f.setTargetFragment(caller, 0);
-            f.setPreference(pref);
-            startPreferenceFragment(f);
-
-            return true;
-        } else if (pref instanceof MultiSelectListPreference) {
-            MultiSelectListPreference listPreference = (MultiSelectListPreference) pref;
-            LeanbackListPreferenceDialogFragment f = LeanbackListPreferenceDialogFragment.newInstanceMulti(listPreference.getKey());
-            f.setTargetFragment(caller, 0);
-            f.setPreference(pref);
-            startPreferenceFragment(f);
-        }
-        // TODO
-        // else if (pref instanceof EditTextPreference) {
-        //
-        //        }
-        else {
-            // Single button item. Imitate click on it (expandable = true).
-            if (pref.getOnPreferenceClickListener() != null) {
-                pref.getOnPreferenceClickListener().onPreferenceClick(pref);
-            }
-
-            return false;
-        }
-
-        // NOTE: Transparent CheckedList should be placed here (just in case you'll need it).
-
-        //return super.onPreferenceDisplayDialog(caller, pref);
-        return true;
+    public void open(OptionCategory category) {
+        push(mPanels.create(category, mIsTransparent, mId));
     }
 
-    /**
-     * Fix possible state loss!!!
-     */
     @Override
-    public void startPreferenceFragment(@NonNull Fragment fragment) {
-        final FragmentTransaction transaction = getChildFragmentManager().beginTransaction();
-        final Fragment prevFragment =
-                getChildFragmentManager().findFragmentByTag(PREFERENCE_FRAGMENT_TAG);
-        if (prevFragment != null) {
-            transaction
-                    .addToBackStack(null)
-                    .replace(R.id.settings_preference_fragment_container, fragment,
-                            PREFERENCE_FRAGMENT_TAG);
-        } else {
-            transaction
-                    .add(R.id.settings_preference_fragment_container, fragment,
-                            PREFERENCE_FRAGMENT_TAG);
+    public void refresh() {
+        DialogPanel top = top();
+
+        if (top != null) {
+            top.refresh();
+        } else if (mSettings != null) {
+            mSettings.refresh();
         }
-        // Fix possible state loss!!!
-        transaction.commitAllowingStateLoss();
     }
 
     @Override
@@ -248,7 +196,7 @@ public class AppDialogFragment extends LeanbackSettingsFragment implements AppDi
     @Override
     public void goBack() {
         if (canGoBack()) {
-            getChildFragmentManager().popBackStack();
+            pop();
         } else {
             finish();
         }
@@ -256,13 +204,17 @@ public class AppDialogFragment extends LeanbackSettingsFragment implements AppDi
 
     @Override
     public void clearBackstack() {
-        // this manager holds entire back stack
-        Helpers.setField(this, "mChildFragmentManager", null);
+        while (mStack.size() > 1) {
+            DialogPanel panel = mStack.remove(0);
+            panel.removed();
+            mRoot.removeView(panel.view);
+        }
     }
 
     @Override
     public boolean canGoBack() {
-        return getChildFragmentManager() != null && getChildFragmentManager().getBackStackEntryCount() > 0;
+        // The settings screen is under the stack, so even its first panel can be closed.
+        return mStack.size() > (mSettings != null ? 0 : 1);
     }
 
     @Override
@@ -293,82 +245,148 @@ public class AppDialogFragment extends LeanbackSettingsFragment implements AppDi
     public void onFinish() {
         mPresenter.onFinish();
     }
-    
-    public static class AppPreferenceFragment extends LeanbackPreferenceFragment {
-        private static final String TAG = AppPreferenceFragment.class.getSimpleName();
-        private List<OptionCategory> mCategories;
-        private Context mExtractedContext;
-        private AppPreferenceManager mManager;
-        private CharSequence mTitle;
-        private boolean mIsTransparent;
 
-        @Override
-        public void onCreatePreferences(Bundle bundle, String s) {
-            // Note, place in field with different name to avoid field overlapping
-            mExtractedContext = (Context) Helpers.getField(this, "mStyledContext");
-            // Note, don't use external manager (probable focus lost and visual bugs)
-            mManager = new AppPreferenceManager(mExtractedContext);
-
-            initPrefs();
-
-            Log.d(TAG, "onCreatePreferences");
+    /**
+     * Back key: closes the top panel, or on the settings screen moves from the options to the
+     * sections. Returns false when the dialog should close.
+     */
+    public boolean handleBack() {
+        if (canGoBack()) {
+            pop();
+            return true;
         }
 
-        @Override
-        public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-            View view = super.onCreateView(inflater, container, savedInstanceState);
+        if (mSettings != null && mSettings.isContentFocused()) {
+            mSettings.focusSections();
+            return true;
+        }
 
-            if (mIsTransparent && view != null) {
-                // Enable transparent shadow outline on parent (R.id.settings_preference_fragment_container)
-                ViewUtil.enableTransparentDialog(getActivity(), getParentFragment().getView());
-                // Enable transparency on child fragment itself (isn't attached to parent yet)
-                ViewUtil.enableTransparentDialog(getActivity(), view);
+        return false;
+    }
+
+    /**
+     * Left and right close a panel, as they always did, unless they move the focus inside it.
+     * The settings screen uses them to move between its two columns.
+     */
+    public boolean closesOnSideKey(int keyCode) {
+        DialogPanel top = top();
+
+        if (mSettings != null || top == null) {
+            return mSettings == null;
+        }
+
+        View focused = top.view.findFocus();
+
+        if (focused == null) {
+            return true;
+        }
+
+        if (focused.getParent() instanceof SegmentedControl) {
+            return false;
+        }
+
+        int direction = keyCode == KeyEvent.KEYCODE_DPAD_LEFT ? View.FOCUS_LEFT : View.FOCUS_RIGHT;
+
+        return FocusFinder.getInstance().findNextFocus((ViewGroup) top.view, focused, direction) == null;
+    }
+
+    private void showSettings() {
+        while (!mStack.isEmpty()) {
+            DialogPanel panel = mStack.remove(mStack.size() - 1);
+            panel.removed();
+            mRoot.removeView(panel.view);
+        }
+
+        mIsTransparent = false;
+        mIsOverlay = false;
+
+        if (mSettings == null) {
+            List<SettingsItem> items = AppDataSourceManager.instance().getSettingItems(getActivity());
+            mSettings = new SettingsScreen(getActivity(), mRoot, items, this::openSettingsSection);
+            mRoot.addView(mSettings.getView(), 0);
+        }
+
+        updateScrim();
+    }
+
+    /** The section's presenter answers with a dialog, which goes into the screen instead of a panel. */
+    private void openSettingsSection(SettingsItem item) {
+        mIsAwaitingSettingsSection = true;
+        item.onClick.run();
+    }
+
+    private DialogPanel top() {
+        return mStack.isEmpty() ? null : mStack.get(mStack.size() - 1);
+    }
+
+    private void push(DialogPanel panel) {
+        DialogPanel below = top();
+
+        if (below != null) {
+            below.saveFocus();
+            cover(below.view);
+        } else if (mSettings != null) {
+            mSettingsFocus = mSettings.getView().findFocus();
+            mSettings.getView().setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        }
+
+        mStack.add(panel);
+        mRoot.addView(panel.view);
+        updateScrim();
+
+        panel.view.setAlpha(0);
+        panel.view.setTranslationX(panel.enterX);
+        panel.view.setTranslationY(panel.enterY);
+        animate(panel.view).alpha(1).translationX(0).translationY(0);
+        panel.requestFocus();
+    }
+
+    private void pop() {
+        DialogPanel panel = mStack.remove(mStack.size() - 1);
+        panel.removed();
+        panel.view.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        animate(panel.view).alpha(0).translationX(panel.enterX).translationY(panel.enterY)
+                .withEndAction(() -> mRoot.removeView(panel.view));
+
+        DialogPanel below = top();
+
+        if (below != null) {
+            uncover(below.view);
+            below.refresh();
+            below.requestFocus();
+        } else if (mSettings != null) {
+            mSettings.getView().setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+            mSettings.refresh();
+
+            if (mSettingsFocus == null || !mSettingsFocus.requestFocus()) {
+                mSettings.focusSections();
             }
-
-            return view;
         }
 
-        private void initPrefs() {
-            PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(mExtractedContext);
-            setPreferenceScreen(screen);
+        updateScrim();
+    }
 
-            screen.setTitle(mTitle);
+    /** Hides a panel under the one that opens over it. */
+    private void cover(ViewGroup view) {
+        view.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        animate(view).alpha(0).withEndAction(() -> view.setVisibility(View.INVISIBLE));
+    }
 
-            addPreferences(screen);
-        }
+    private void uncover(ViewGroup view) {
+        view.setVisibility(View.VISIBLE);
+        view.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        animate(view).alpha(1);
+    }
 
-        private void addPreferences(PreferenceScreen screen) {
-            if (mCategories != null) {
-                for (OptionCategory category : mCategories) {
-                    if (category.options != null) {
-                        screen.addPreference(mManager.createPreference(category));
-                    }
-                }
-            }
-        }
+    private void updateScrim() {
+        DialogPanel top = top();
+        animate(mScrim).alpha(top != null ? top.scrim : 0);
+    }
 
-        @Override
-        public void onDisplayPreferenceDialog(Preference preference) {
-            super.onDisplayPreferenceDialog(preference);
-        }
-
-        @Override
-        public boolean onPreferenceTreeClick(Preference preference) {
-            return super.onPreferenceTreeClick(preference);
-        }
-
-        public void setCategories(List<OptionCategory> categories) {
-            mCategories = categories;
-        }
-
-        public void setTitle(CharSequence title) {
-            super.setTitle(title);
-
-            mTitle = title;
-        }
-
-        public void enableTransparent(boolean enable) {
-            mIsTransparent = enable;
-        }
+    private ViewPropertyAnimator animate(View view) {
+        view.animate().cancel();
+        return view.animate()
+                .setDuration(getResources().getInteger(R.integer.you_anim_panel))
+                .setInterpolator(EASE);
     }
 }

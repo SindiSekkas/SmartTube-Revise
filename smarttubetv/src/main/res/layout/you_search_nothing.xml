@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Nothing found" of States.dc.html. The search has no spelling suggestions, so the mockup's chips are left out. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/you_search_icon_circle"
+        android:importantForAccessibility="no"
+        android:padding="11dp"
+        android:src="@drawable/you_search_ic_not_found"
+        android:tint="@color/you_text_secondary" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_search_nothing_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:lineSpacingMultiplier="1.1"
+        android:maxWidth="560dp"
+        android:textColor="@color/you_text"
+        android:textSize="15sp"
+        app:youFont="bodyBold" />
+</LinearLayout>

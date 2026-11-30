@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Плейлисты</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 64px 112px 0; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 56px">
+      <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+      <nav aria-label="Разделы" style="display: flex; align-items: center; gap: 8px">
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Главная</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Подписки</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Shorts</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">История</button>
+        <button type="button" style="height: 56px; padding: 0 26px 0 22px; border: 0; border-radius: 28px; background: #1B1D21; color: #F2F2EE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 12px"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{accent}}"></span>Плейлисты</button>
+        <button type="button" style="height: 56px; padding: 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600">Музыка</button>
+        <button type="button" style="height: 56px; padding: 0 18px 0 22px; border: 0; border-radius: 28px; background: transparent; color: #A3A7AE; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 8px">Ещё<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <button type="button" aria-label="Поиск" style="width: 56px; height: 56px; border: 0; border-radius: 28px; background: #17191C; color: #F2F2EE; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+      <button type="button" aria-label="Аккаунт" style="width: 56px; height: 56px; border: 0; border-radius: 28px; background: #2B2350; color: #B9A3FF; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500; display: grid; place-items: center">А</button>
+      <div style="margin-left: 20px; font-family: Unbounded, sans-serif; font-size: 36px; font-weight: 400; font-variant-numeric: tabular-nums">21:55</div>
+    </div>
+  </header>
+
+  <sc-for list="{{rows}}" as="row" hint-placeholder-count="2">
+    <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #8C919A">{{row.label}}</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+        <sc-for list="{{row.items}}" as="p" hint-placeholder-count="4">
+          <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px; transform: scale({{p.scale}}); transform-origin: center top">
+            <div style="position: relative; padding-top: 16px">
+              <span aria-hidden="true" style="position: absolute; left: 8%; right: 8%; top: 0; height: 24px; border-radius: 12px 12px 0 0; background: {{p.layer2}}"></span>
+              <span aria-hidden="true" style="position: absolute; left: 4%; right: 4%; top: 8px; height: 24px; border-radius: 14px 14px 0 0; background: {{p.layer1}}"></span>
+              <div style="position: relative; height: 225px; border-radius: 20px; overflow: hidden; background: {{p.bg}}; outline: {{p.ring}}; outline-offset: 6px">
+                <div style="position: absolute; left: {{p.sx}}%; top: {{p.sy}}%; width: {{p.ss}}px; height: {{p.ss}}px; border-radius: 50%; background: {{p.sun}}"></div>
+                <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{p.bh}}%; background: {{p.band}}"></div>
+                <div style="position: absolute; top: 0; right: 0; bottom: 0; width: 128px; background: rgba(13,14,16,0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+                  <span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">{{p.count}}</span>
+                  <span style="font-size: 17px; font-weight: 600; color: #A3A7AE">видео</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+              <div style="font-size: 24px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.title}}</div>
+              <div style="font-size: 19px; color: #8C919A">{{p.meta}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const P = {
+      blue: ['#1B3149', '#7CB8FF', '#264766'],
+      purple: ['#2B2350', '#B9A3FF', '#3B3170'],
+      pink: ['#45213A', '#FF8FC7', '#632D52'],
+      yellow: ['#3E3519', '#F4D58D', '#5C4E24'],
+      orange: ['#45280F', '#FFB347', '#6A3D18'],
+      teal: ['#163440', '#7FD0DC', '#22495A'],
+      green: ['#1B3727', '#9EE6B5', '#285238'],
+      red: ['#45191A', '#FF8A7A', '#682824']
+    };
+    const card = (p) => {
+      const c = P[p.pal];
+      return Object.assign({}, p, {
+        bg: c[0], sun: c[1], band: c[2], layer1: c[2], layer2: c[0],
+        ring: p.focus ? '4px solid ' + accent : '0px solid transparent',
+        scale: p.focus ? 1.04 : 1
+      });
+    };
+    const rows = [
+      { label: 'Ваши', items: [
+        { pal: 'orange', sx: 18, sy: 16, ss: 120, bh: 32, count: 14, title: 'Смотреть позже', meta: 'Обновлён сегодня' },
+        { pal: 'red', sx: 30, sy: 20, ss: 130, bh: 30, count: 236, title: 'Понравившиеся', meta: 'Только для вас' },
+        { pal: 'teal', sx: 22, sy: 10, ss: 140, bh: 36, count: 12, title: 'Ремонт техники', meta: 'Обновлён вчера', focus: true },
+        { pal: 'purple', sx: 14, sy: 26, ss: 150, bh: 24, count: 31, title: 'Музыка для работы', meta: 'Обновлён неделю назад' }
+      ].map(card) },
+      { label: 'Сохранённые', items: [
+        { pal: 'yellow', sx: 26, sy: 14, ss: 140, bh: 28, count: 18, title: 'Дебюты за 10 минут', meta: 'Шахматный клуб' },
+        { pal: 'green', sx: 10, sy: 22, ss: 120, bh: 40, count: 9, title: 'Байкал: весь маршрут', meta: 'Северный маршрут' },
+        { pal: 'orange', sx: 34, sy: 12, ss: 130, bh: 30, count: 24, title: 'Ферментация с нуля', meta: 'Кухня без спешки' },
+        { pal: 'blue', sx: 20, sy: 18, ss: 150, bh: 34, count: 40, title: 'Физика на пальцах', meta: 'Простая физика' }
+      ].map(card) }
+    ];
+    return { accent, rows };
+  }
+}
+</script>
+</body>
+</html>

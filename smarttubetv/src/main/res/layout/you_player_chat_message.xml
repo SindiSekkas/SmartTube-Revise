@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Live chat message, Live.dc.html: the author's initial in a tinted circle, then name and text. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="8dp">
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_player_chat_initial"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:gravity="center"
+        android:textSize="7.5sp"
+        app:youFont="bodyBold" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_player_chat_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="6dp"
+        android:layout_weight="1"
+        android:lineSpacingMultiplier="1.15"
+        android:textColor="@color/you_text_soft"
+        android:textSize="10sp" />
+</LinearLayout>

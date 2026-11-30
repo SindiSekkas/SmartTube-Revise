@@ -237,13 +237,15 @@ public class VideoTrack extends MediaTrack {
             return 0;
         }
 
+        // "you" quality order: resolution first, then frame rate, then HDR,
+        // and the highest bitrate among tracks that are equal in all three.
         int leftScore = 0;
         int rightScore = 0;
 
-        if (TrackSelectorUtil.isHdrFormat(id1, codecs1) && !TrackSelectorUtil.isHdrFormat(id2, codecs2)) {
-            leftScore += 3;
-        } else if (TrackSelectorUtil.isHdrFormat(id2, codecs2) && !TrackSelectorUtil.isHdrFormat(id1, codecs1)) {
-            rightScore += 3;
+        if (sizeLess(size1, size2)) {
+            rightScore += 4;
+        } else if (sizeLess(size2, size1)) {
+            leftScore += 4;
         }
 
         if (fpsLess(frameRate1, frameRate2)) {
@@ -252,14 +254,14 @@ public class VideoTrack extends MediaTrack {
             leftScore += 2;
         }
 
-        if (sizeLess(size1, size2)) {
-            rightScore += 1;
-        } else if (sizeLess(size2, size1)) {
+        if (TrackSelectorUtil.isHdrFormat(id1, codecs1) && !TrackSelectorUtil.isHdrFormat(id2, codecs2)) {
             leftScore += 1;
+        } else if (TrackSelectorUtil.isHdrFormat(id2, codecs2) && !TrackSelectorUtil.isHdrFormat(id1, codecs1)) {
+            rightScore += 1;
         }
 
         int result = leftScore - rightScore;
-        return result == 0 && TrackSelectorUtil.codecNameShort(codecs1).equals(TrackSelectorUtil.codecNameShort(codecs2)) ? bitrate1 - bitrate2 : result;
+        return result == 0 ? bitrate1 - bitrate2 : result;
     }
 
     //private int compare(String id1, String id2, int size1, int size2, float frameRate1, float frameRate2, String codecs1, String codecs2) {

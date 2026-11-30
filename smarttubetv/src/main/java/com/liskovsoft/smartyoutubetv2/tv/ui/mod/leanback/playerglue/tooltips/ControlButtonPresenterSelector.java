@@ -17,44 +17,51 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.ImageView;
-import android.widget.TextView;
-import androidx.leanback.R;
 import androidx.leanback.widget.Action;
 import androidx.leanback.widget.PlaybackControlsRow;
 import androidx.leanback.widget.Presenter;
 import androidx.leanback.widget.PresenterSelector;
-import com.liskovsoft.smartyoutubetv2.tv.ui.playback.actions.PaddingAction;
+import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.liskovsoft.smartyoutubetv2.tv.you.player.PlayerButtonView;
 
 /**
- * Displays primary and secondary controls for a {@link PlaybackControlsRow}.
+ * Displays the controls of a {@link PlaybackControlsRow} as the round and pill buttons of
+ * Player.dc.html ({@link #getPrimaryPresenter()}, {@link #getSecondaryPresenter()}) or as the
+ * labelled action column of Shorts.dc.html ({@link #getColumnPresenter()}).
  *
  * Binds to items of type {@link Action}.
  */
 public class ControlButtonPresenterSelector extends PresenterSelector {
-    private final ControlButtonPresenter mPrimaryPresenter =
-            new ControlButtonPresenter(R.layout.lb_control_button_primary);
-    private final ControlButtonPresenter mSecondaryPresenter =
-            new ControlButtonPresenter(R.layout.lb_control_button_secondary);
-    private final Presenter[] mPresenters = new Presenter[]{mPrimaryPresenter};
+    private final ControlButtonPresenter mRowPresenter =
+            new ControlButtonPresenter(R.layout.you_player_button);
+    private final ControlButtonPresenter mColumnPresenter =
+            new ControlButtonPresenter(R.layout.you_player_button_column);
+    private final Presenter[] mPresenters = new Presenter[]{mRowPresenter};
 
     public ControlButtonPresenterSelector(boolean tooltipsEnabled) {
-        mPrimaryPresenter.tooltipsEnabled = mSecondaryPresenter.tooltipsEnabled = tooltipsEnabled;
+        // The Shorts column has its captions under the buttons already
+        mRowPresenter.tooltipsEnabled = tooltipsEnabled;
     }
 
     /**
      * Returns the presenter for primary controls.
      */
     public Presenter getPrimaryPresenter() {
-        return mPrimaryPresenter;
+        return mRowPresenter;
     }
 
     /**
      * Returns the presenter for secondary controls.
      */
     public Presenter getSecondaryPresenter() {
-        return mSecondaryPresenter;
+        return mRowPresenter;
+    }
+
+    /**
+     * Returns the presenter for the action column of Shorts.
+     */
+    public Presenter getColumnPresenter() {
+        return mColumnPresenter;
     }
 
     /**
@@ -62,7 +69,7 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
      */
     @Override
     public Presenter getPresenter(Object item) {
-        return mPrimaryPresenter;
+        return mRowPresenter;
     }
 
     @Override
@@ -70,21 +77,8 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
         return mPresenters;
     }
 
-    static class ActionViewHolder extends Presenter.ViewHolder {
-        ImageView mIcon;
-        TextView mLabel;
-        View mFocusableView;
-
-        public ActionViewHolder(View view) {
-            super(view);
-            mIcon = (ImageView) view.findViewById(R.id.icon);
-            mLabel = (TextView) view.findViewById(R.id.label);
-            mFocusableView = view.findViewById(R.id.button);
-        }
-    }
-
     public static class ControlButtonPresenter extends Presenter {
-        private int mLayoutResourceId;
+        private final int mLayoutResourceId;
         private boolean tooltipsEnabled;
 
         ControlButtonPresenter(int layoutResourceId) {
@@ -95,7 +89,7 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
         public ViewHolder onCreateViewHolder(ViewGroup parent) {
             View v = LayoutInflater.from(parent.getContext())
                     .inflate(mLayoutResourceId, parent, false);
-            return new ActionViewHolder(v);
+            return new ViewHolder(v);
         }
 
         // Used inside: com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.ControlBarPresenter.ViewHolder.bindControlToAction()
@@ -103,55 +97,29 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
         @Override
         public void onBindViewHolder(ViewHolder viewHolder, Object item) {
             Action action = (Action) item;
-            ActionViewHolder vh = (ActionViewHolder) viewHolder;
+            PlayerButtonView button = (PlayerButtonView) viewHolder.view;
+            button.bind(action);
 
-            vh.mIcon.setImageDrawable(action.getIcon());
-            if (action instanceof PaddingAction) {
-                int padding = ((PaddingAction) action).getPadding();
-                if (padding > 0) {
-                    vh.mIcon.setPadding(padding, padding, padding, padding);
-                }
-            }
-            if (vh.mLabel != null) {
-                if (action.getIcon() == null) {
-                    vh.mLabel.setText(action.getLabel1());
-                } else {
-                    vh.mLabel.setText(null);
-                }
-            }
-            CharSequence contentDescription = TextUtils.isEmpty(action.getLabel2())
-                    ? action.getLabel1() : action.getLabel2();
-            if (!TextUtils.equals(vh.mFocusableView.getContentDescription(), contentDescription)) {
-                vh.mFocusableView.setContentDescription(contentDescription);
-                vh.mFocusableView.sendAccessibilityEvent(
-                        AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED);
-
-                // MOD: enable control tooltips
-                if (tooltipsEnabled) {
-                    TooltipCompatHandler.setTooltipText(vh.mFocusableView, action.getLabel1());
-                }
+            // MOD: enable control tooltips
+            if (tooltipsEnabled && !TextUtils.isEmpty(action.getLabel1())) {
+                TooltipCompatHandler.setTooltipText(button.getFocusableView(), action.getLabel1());
             }
         }
 
         @Override
         public void onUnbindViewHolder(ViewHolder viewHolder) {
-            ActionViewHolder vh = (ActionViewHolder) viewHolder;
-            vh.mIcon.setImageDrawable(null);
-            if (vh.mLabel != null) {
-                vh.mLabel.setText(null);
-            }
-            vh.mFocusableView.setContentDescription(null);
+            ((PlayerButtonView) viewHolder.view).unbind();
         }
 
         @Override
         public void setOnClickListener(ViewHolder viewHolder,
                                        View.OnClickListener listener) {
-            ((ActionViewHolder) viewHolder).mFocusableView.setOnClickListener(listener);
+            ((PlayerButtonView) viewHolder.view).getFocusableView().setOnClickListener(listener);
         }
 
         public void setOnLongClickListener(ViewHolder viewHolder,
                                        View.OnLongClickListener listener) {
-            ((ActionViewHolder) viewHolder).mFocusableView.setOnLongClickListener(listener);
+            ((PlayerButtonView) viewHolder.view).getFocusableView().setOnLongClickListener(listener);
         }
     }
 }

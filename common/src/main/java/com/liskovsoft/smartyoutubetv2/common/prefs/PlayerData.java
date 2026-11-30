@@ -717,6 +717,10 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         return DeviceHelpers.isVP9ResolutionSupported(2160) ? FormatItem.AUDIO_51_AC3 : FormatItem.AUDIO_HQ_MP4A;
     }
 
+    /**
+     * The highest quality the device decodes: the largest resolution and frame rate, and within
+     * them the highest bitrate (see VideoTrack.compare). Weak devices keep the per-model limits.
+     */
     public FormatItem getDefaultVideoFormat() {
         FormatItem formatItem = mDefaultVideoFormats.get(Build.MODEL);
 

@@ -70,8 +70,10 @@ public class AppDialogActivity extends MotherActivity {
             return false;
         }
 
+        int keyCode = event.getKeyCode();
+
         // Toggle dialog
-        if (!mFragment.isOverlay() && (KeyHelpers.isLeftRightKey(event.getKeyCode()) || KeyHelpers.isMenuKey(event.getKeyCode()))) {
+        if (!mFragment.isOverlay() && (KeyHelpers.isMenuKey(keyCode) || (KeyHelpers.isLeftRightKey(keyCode) && mFragment.closesOnSideKey(keyCode)))) {
             if (event.getAction() == KeyEvent.ACTION_DOWN) {
                 finish();
             }
@@ -79,7 +81,7 @@ public class AppDialogActivity extends MotherActivity {
         }
 
         // Notification dialog type. Imitate notification behavior.
-        if (mFragment.isOverlay() && (KeyHelpers.isNavigationKey(event.getKeyCode()) || KeyHelpers.isMenuKey(event.getKeyCode()))) {
+        if (mFragment.isOverlay() && (KeyHelpers.isNavigationKey(keyCode) || KeyHelpers.isMenuKey(keyCode))) {
             if (event.getAction() == KeyEvent.ACTION_DOWN) {
                 finish();
             }
@@ -106,8 +108,7 @@ public class AppDialogActivity extends MotherActivity {
             // In this case the back gesture closes dialog instead of return to the previous category.
             // Cause: touchscreen/mouse input flips the view hierarchy into touch mode, which back-handling
             // treats differently than real D-pad input.
-            if (isBackPressed() && mFragment.canGoBack()) {
-                mFragment.goBack();
+            if (isBackPressed() && mFragment.handleBack()) {
                 // No additional event like onResume is fired, so we should reset the state explicitly
                 resetBackState();
                 return;
@@ -118,6 +119,7 @@ public class AppDialogActivity extends MotherActivity {
 
         // Destroy dialog when BACK is pressed. NoHistory isn't reliable if combined with singleInstance
         finishReally();
+        overridePendingTransition(0, R.anim.you_dialog_exit);
     }
 
     @Override

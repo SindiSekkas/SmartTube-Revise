@@ -24,9 +24,9 @@ import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.ColorInt;
+import androidx.core.content.ContextCompat;
 import androidx.leanback.R;
 import androidx.leanback.widget.AbstractDetailsDescriptionPresenter;
 import androidx.leanback.widget.Action;
@@ -42,7 +42,6 @@ import androidx.leanback.widget.RowPresenter;
 import com.liskovsoft.sharedutils.helpers.DateHelper;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarSegment;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
-import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.misc.SeekBar;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tooltips.ControlButtonPresenterSelector;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.ControlBarPresenter.OnControlClickedListener;
@@ -50,6 +49,11 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.Contr
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.ControlBarPresenter.OnControlSelectedListener;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.seekpreview.ThumbsBar;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.widget.OnActionLongClickedListener;
+import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.DateTimeView;
+import com.liskovsoft.smartyoutubetv2.tv.you.player.ShortsOverlay;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
@@ -67,7 +71,11 @@ import java.util.List;
  * </p>
  */
 public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
-    static class BoundData extends PlaybackControlsPresenter.BoundData {
+    /** A live stream played closer to its edge than this is shown as live, not as behind. */
+    public static final long LIVE_EDGE_MS = 20_000;
+    private static final String MINUS = "\u2212";
+
+    static class BoundData extends ControlBarPresenter.BoundData {
         ViewHolder mRowViewHolder;
     }
 
@@ -84,24 +92,29 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         private static final int CONTROLS_MODE_FULL = 0;
         private static final int CONTROLS_MODE_COMPACT = 1;
         final Presenter.ViewHolder mDescriptionViewHolder;
-        final ImageView mImageView;
         final ViewGroup mDescriptionDock;
         final ViewGroup mControlsDock;
         final ViewGroup mSecondaryControlsDock;
         final TextView mTotalTime;
+        final TextView mSeparateTime;
         final TextView mCurrentTime;
         final TextView mEndingTime;
-        final TextView mQualityInfo;
-        final TextView mDateTime;
-        final ViewGroup mAdditionalInfo;
-        final ViewGroup mTimeInfo;
+        final DateTimeView mDateTime;
         final ViewGroup mTopEdge;
         final SeekBar mProgressBar;
         final ThumbsBar mThumbsBar;
         final TextView mThumbsBarTitle;
         final ViewGroup mThumbsBarWrapper;
-        final String mRemainingTimeFormat;
+        final View mPreview;
+        final TextView mPreviewTime;
+        final View mTopBlock;
+        final View mBottomBlock;
+        final ShortsOverlay mShorts;
         final String mEndingTimeFormat;
+        final String mBehindLiveFormat;
+        boolean mIsLive;
+        boolean mIsShorts;
+        boolean mHasSidePanel;
         long mTotalTimeInMs = Long.MIN_VALUE;
         long mCurrentTimeInMs = Long.MIN_VALUE;
         long mRemainingTimeInMs = Long.MIN_VALUE;
@@ -109,8 +122,12 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         final StringBuilder mTempBuilder = new StringBuilder();
         ControlBarPresenter.ViewHolder mControlsVh;
         ControlBarPresenter.ViewHolder mSecondaryControlsVh;
+        ControlBarPresenter.ViewHolder mShortsSubscribeVh;
+        ControlBarPresenter.ViewHolder mShortsColumnVh;
         BoundData mControlsBoundData = new BoundData();
         BoundData mSecondaryBoundData = new BoundData();
+        BoundData mShortsSubscribeData = new BoundData();
+        BoundData mShortsColumnData = new BoundData();
         Presenter.ViewHolder mSelectedViewHolder;
         Object mSelectedItem;
         PlaybackControlsRow.PlayPauseAction mPlayPauseAction;
@@ -219,6 +236,7 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             }
             double ratio = (double) newPos / mTotalTimeInMs;     // Range: [0, 1]
             mProgressBar.setProgress((int) (ratio * Integer.MAX_VALUE)); // Could safely cast to int
+            updatePreview(newPos);
             mSeekClient.onSeekPositionChanged(newPos);
         }
 
@@ -278,6 +296,7 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
 
             double ratio = (double) newPos / mTotalTimeInMs;     // Range: [0, 1]
             mProgressBar.setProgress((int) (ratio * Integer.MAX_VALUE)); // Could safely cast to int
+            updatePreview(newPos);
             mSeekClient.onSeekPositionChanged(newPos);
         }
 
@@ -396,21 +415,12 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
                 return false;
             }
 
-            switch (mPlayerData.getSeekPreviewMode()) {
-                case PlayerData.SEEK_PREVIEW_CAROUSEL_SLOW:
-                    // Calculate thumbs size based on width
-                    mThumbsBar.setNumberOfThumbs(-1);
-                    updateProgressInSeek(forward);
-                    break;
-                case PlayerData.SEEK_PREVIEW_CAROUSEL_FAST:
-                    // Calculate thumbs size based on width
-                    mThumbsBar.setNumberOfThumbs(-1);
-                    updateProgressInSeekMod(forward);
-                    break;
-                default:
-                    mThumbsBar.setNumberOfThumbs(1);
-                    updateProgressInSeekMod(forward);
-                    break;
+            // The design has a single preview card; the carousel modes only keep their seek steps
+            mThumbsBar.setNumberOfThumbs(1);
+            if (mPlayerData.getSeekPreviewMode() == PlayerData.SEEK_PREVIEW_CAROUSEL_SLOW) {
+                updateProgressInSeek(forward);
+            } else {
+                updateProgressInSeekMod(forward);
             }
 
             mThumbsBar.setThumbsRotation(mPlayerData.getRotationAngle());
@@ -427,21 +437,21 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         public ViewHolder(View rootView, Presenter descriptionPresenter) {
             super(rootView);
             mPlayerData = PlayerData.instance(rootView.getContext());
-            // MOD: switch between navigation modes
-            PlayerTweaksData tweaksData = PlayerTweaksData.instance(rootView.getContext());
-            PlaybackTransportRowPresenter.this.mPlaybackControlsPresenter.setSharedFocusEnabled(tweaksData.isSyncRowButtonIndexEnabled());
-            PlaybackTransportRowPresenter.this.mSecondaryControlsPresenter.setSharedFocusEnabled(tweaksData.isSyncRowButtonIndexEnabled());
-            mImageView = (ImageView) rootView.findViewById(R.id.image);
+            Context context = rootView.getContext();
             mDescriptionDock = (ViewGroup) rootView.findViewById(R.id.description_dock);
             mCurrentTime = (TextView) rootView.findViewById(R.id.current_time);
+            mSeparateTime = (TextView) rootView.findViewById(R.id.separate_time);
             mTotalTime = (TextView) rootView.findViewById(R.id.total_time);
-            mQualityInfo = (TextView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.quality_info);
-            mDateTime = (TextView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.date_time);
+            mDateTime = (DateTimeView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.date_time);
+            mDateTime.showDate(false);
+            mDateTime.onTickle(); // replaces the date and time it has shown since it was created
+            mDateTime.setTypeface(YouFonts.get(context, YouFonts.DISPLAY));
             mEndingTime = (TextView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.ending_time);
-            mEndingTimeFormat = rootView.getContext().getString(com.liskovsoft.smartyoutubetv2.tv.R.string.player_ending_time);
-            mRemainingTimeFormat = rootView.getContext().getString(com.liskovsoft.smartyoutubetv2.tv.R.string.player_remaining_time);
-            mAdditionalInfo = (ViewGroup) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.additional_info);
-            mTimeInfo = (ViewGroup) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.time_info);
+            mEndingTimeFormat = context.getString(com.liskovsoft.smartyoutubetv2.tv.R.string.player_ending_time);
+            mBehindLiveFormat = context.getString(com.liskovsoft.smartyoutubetv2.tv.R.string.you_player_behind_live);
+            mTopBlock = rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.you_player_top);
+            mBottomBlock = rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.you_player_bottom);
+            mShorts = new ShortsOverlay(rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.you_player_shorts));
             mTopEdge = (ViewGroup) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.top_edge);
             mTopEdge.setOnFocusChangeListener((v, hasFocus) -> {
                 if (hasFocus) {
@@ -560,8 +570,12 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
                 mDescriptionDock.addView(mDescriptionViewHolder.view);
             }
             mThumbsBar = (ThumbsBar) rootView.findViewById(R.id.thumbs_row);
+            mThumbsBar.setHeroThumbSize(YouViews.dp(context, 176), YouViews.dp(context, 99));
+            YouViews.clipRound(mThumbsBar, YouViews.dp(context, 7));
             mThumbsBarTitle = (TextView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.thumbs_row_title);
             mThumbsBarWrapper = (ViewGroup) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.thumbs_row_wrapper);
+            mPreview = rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.you_player_preview);
+            mPreviewTime = (TextView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.you_player_preview_time);
         }
 
         /**
@@ -601,6 +615,8 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
                 // MOD: Clear thumb bar if there's no seek previews
                 mThumbsBar.clearThumbBitmaps();
             }
+            // Without a storyboard the preview card shows only the chapter and the time
+            mThumbsBar.setVisibility(mPositions != null ? View.VISIBLE : View.GONE);
 
             return true;
         }
@@ -623,30 +639,29 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             resetSeekIncrement();
         }
 
-        // MOD: seek ui tweaks
+        // MOD: seek ui tweaks. The controls stay on screen while seeking, only the preview card appears.
         void setControlsMode(int mode) {
             switch (mode) {
                 case CONTROLS_MODE_FULL:
-                    mControlsVh.view.setVisibility(View.VISIBLE);
-                    mSecondaryControlsVh.view.setVisibility(View.VISIBLE);
-                    mDescriptionViewHolder.view.setVisibility(View.VISIBLE);
-                    mAdditionalInfo.setVisibility(View.VISIBLE);
-                    //mTimeInfo.setVisibility(View.VISIBLE);
                     // Don't set to GONE or carousel will crash (can't properly calculate length)
                     mThumbsBarWrapper.setVisibility(View.INVISIBLE);
                     // MOD: fix old preview image on seek start
                     mThumbsBar.clearThumbBitmaps();
                     break;
                 case CONTROLS_MODE_COMPACT:
-                    mControlsVh.view.setVisibility(View.GONE);
-                    // MOD: use GONE to move previews closer to seek bar
-                    mSecondaryControlsVh.view.setVisibility(View.GONE);
-                    mDescriptionViewHolder.view.setVisibility(View.GONE);
-                    mAdditionalInfo.setVisibility(View.GONE);
-                    //mTimeInfo.setVisibility(View.GONE);
                     mThumbsBarWrapper.setVisibility(View.VISIBLE);
                     break;
             }
+        }
+
+        /** Moves the preview card over the thumb and shows the time the thumb points at. */
+        void updatePreview(long positionMs) {
+            formatTime(positionMs, mTempBuilder);
+            mPreviewTime.setText(mTempBuilder.toString());
+
+            int maxX = mThumbsBarWrapper.getWidth() - mPreview.getWidth();
+            float x = mProgressBar.getThumbX() - mPreview.getWidth() / 2f;
+            mPreview.setTranslationX(Math.max(0, Math.min(x, maxX)));
         }
 
         void dispatchItemSelection() {
@@ -665,6 +680,11 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
                 }
             }
         };
+
+        Presenter getColumnPresenter() {
+            ObjectAdapter adapter = ((PlaybackControlsRow) getRow()).getSecondaryActionsAdapter();
+            return ((ControlButtonPresenterSelector) adapter.getPresenterSelector()).getColumnPresenter();
+        }
 
         Presenter getPresenter(boolean primary) {
             ObjectAdapter adapter = primary
@@ -696,8 +716,11 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
          * @param totalTimeMs Total duration of the media in milliseconds.
          */
         protected void onSetDurationLabel(long totalTimeMs) {
-            if (mTotalTime != null) {
-                formatTime(totalTimeMs, mTempBuilder);
+            formatTime(totalTimeMs, mTempBuilder);
+            if (mIsLive) {
+                // Live.dc.html: the stream length is on the right
+                mEndingTime.setText(mTempBuilder.toString());
+            } else {
                 mTotalTime.setText(mTempBuilder.toString());
             }
         }
@@ -724,9 +747,18 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
          * @param currentTimeMs Current playback position in milliseconds.
          */
         protected void onSetCurrentPositionLabel(long currentTimeMs) {
-            if (mCurrentTime != null) {
+            if (mIsLive) {
+                // Live.dc.html: "behind by 2:14" while not at the live edge
+                long behindMs = mTotalTimeInMs - currentTimeMs;
+                formatTime(behindMs, mTempBuilder);
+                mCurrentTime.setText(behindMs > LIVE_EDGE_MS ? String.format(mBehindLiveFormat, mTempBuilder) : "");
+            } else {
                 formatTime(currentTimeMs, mTempBuilder);
                 mCurrentTime.setText(mTempBuilder.toString());
+            }
+
+            if (mIsShorts && mTotalTimeInMs > 0) {
+                mShorts.setProgress((float) currentTimeMs / mTotalTimeInMs);
             }
         }
 
@@ -764,49 +796,82 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         }
 
         protected void onSetEndingTimeLabel(long remainingTimeMs) {
+            if (mIsLive) {
+                return;
+            }
+
             remainingTimeMs = applySpeedCorrection(remainingTimeMs);
 
-            if (mEndingTime != null) {
-                if (mPlayerData.isRemainingTimeEnabled()) {
-                    formatTime(remainingTimeMs, mTempBuilder);
-                    mEndingTime.setText(String.format(mRemainingTimeFormat, mTempBuilder.toString()));
-                    mEndingTime.setVisibility(View.VISIBLE);
-                } else if (mPlayerData.isEndingTimeEnabled()) {
-                    mEndingTime.setText(String.format(mEndingTimeFormat,
-                            DateHelper.toShortTime(System.currentTimeMillis() + remainingTimeMs)));
-                    mEndingTime.setVisibility(View.VISIBLE);
-                } else {
-                    mEndingTime.setVisibility(View.GONE);
-                }
+            if (mPlayerData.isRemainingTimeEnabled()) {
+                formatTime(remainingTimeMs, mTempBuilder);
+                mEndingTime.setText(MINUS + mTempBuilder);
+                mEndingTime.setVisibility(View.VISIBLE);
+            } else if (mPlayerData.isEndingTimeEnabled()) {
+                mEndingTime.setText(String.format(mEndingTimeFormat,
+                        DateHelper.toShortTime(System.currentTimeMillis() + remainingTimeMs)));
+                mEndingTime.setVisibility(View.VISIBLE);
+            } else {
+                mEndingTime.setVisibility(View.GONE);
             }
         }
 
-        void setQualityInfo(String content) {
-            if (content != null) {
-                if (mPlayerData.isQualityInfoEnabled()) {
-                    mQualityInfo.setText(content);
-                    mQualityInfo.setVisibility(View.VISIBLE);
-                } else {
-                    mQualityInfo.setVisibility(View.GONE);
-                }
+        /** Live.dc.html: no "current / total", the lag behind the live edge on the left instead. */
+        void setLive(boolean live) {
+            if (mIsLive == live) {
+                return;
             }
+            mIsLive = live;
+            Context context = view.getContext();
+            mCurrentTime.setTextColor(ContextCompat.getColor(context,
+                    live ? com.liskovsoft.smartyoutubetv2.tv.R.color.you_text_secondary : com.liskovsoft.smartyoutubetv2.tv.R.color.you_text));
+            ((YouText) mCurrentTime).setFace(live ? YouFonts.MONO : YouFonts.MONO_MEDIUM);
+            mSeparateTime.setVisibility(live ? View.GONE : View.VISIBLE);
+            mTotalTime.setVisibility(live ? View.GONE : View.VISIBLE);
+            mEndingTime.setVisibility(View.VISIBLE);
+            // Live.dc.html has no "Up next" hint and sits 24 dp above the bottom edge instead of 20
+            view.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.you_player_down_hint).setVisibility(live ? View.GONE : View.VISIBLE);
+            mBottomBlock.setPadding(mBottomBlock.getPaddingLeft(), 0, mBottomBlock.getPaddingRight(), YouViews.dp(context, live ? 24 : 20));
+            onSetDurationLabel(mTotalTimeInMs);
+            onSetCurrentPositionLabel(mCurrentTimeInMs);
+            setEndingTime(mCurrentTimeInMs);
+        }
+
+        /** Switches between the regular overlay and the Shorts layout. */
+        void setShorts(boolean shorts) {
+            mIsShorts = shorts;
+            mDescriptionDock.setVisibility(shorts ? View.INVISIBLE : View.VISIBLE);
+            mBottomBlock.setVisibility(shorts ? View.GONE : View.VISIBLE);
+            mShorts.setVisible(shorts);
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) mTopBlock.getLayoutParams();
+            lp.topMargin = YouViews.dp(view.getContext(), shorts ? 32 : 28);
+            mTopBlock.setLayoutParams(lp);
+        }
+
+        ShortsOverlay getShorts() {
+            return mShorts;
+        }
+
+        /** Keeps the overlay clear of the live chat panel: insets in px on the left and right. */
+        void setSideInsets(int left, int right) {
+            mHasSidePanel = left > 0 || right > 0;
+            setDateVisibility(true);
+            int padding = YouViews.dp(view.getContext(), 56);
+            mTopBlock.setPadding(padding + left, 0, padding + right, 0);
+            mBottomBlock.setPadding(padding + left, 0, padding + right, mBottomBlock.getPaddingBottom());
         }
 
         void setDateVisibility(boolean isVisible) {
-            if (mPlayerData.isClockEnabled()) {
+            // Live.dc.html: no clock while the chat panel takes the right side
+            if (mPlayerData.isClockEnabled() && !mHasSidePanel) {
                 mDateTime.setVisibility(View.VISIBLE);
             } else {
                 mDateTime.setVisibility(View.GONE);
             }
         }
 
+        /** The chapter under the thumb, shown on the preview card next to the time. */
         void setSeekPreviewTitle(String title) {
-            if (title != null) {
-                mThumbsBarTitle.setText(title);
-                mThumbsBarTitle.setVisibility(View.VISIBLE);
-            } else {
-                mThumbsBarTitle.setVisibility(View.GONE);
-            }
+            mThumbsBarTitle.setText(title);
         }
 
         void setSeekBarSegments(List<SeekBarSegment> segments) {
@@ -868,6 +933,8 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
     Presenter mDescriptionPresenter;
     final ControlBarPresenter mPlaybackControlsPresenter;
     final ControlBarPresenter mSecondaryControlsPresenter;
+    final ControlBarPresenter mShortsSubscribePresenter;
+    final ControlBarPresenter mShortsColumnPresenter;
     OnActionClickedListener mOnActionClickedListener;
     OnActionLongClickedListener mOnActionLongClickedListener;
 
@@ -918,19 +985,22 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         setHeaderPresenter(null);
         setSelectEffectEnabled(false);
 
-        mPlaybackControlsPresenter = new ControlBarPresenter(com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_control_bar);
-        mPlaybackControlsPresenter.setDefaultFocusToMiddle(false);
-        mPlaybackControlsPresenter.setFocusRecovery(true);
-        mSecondaryControlsPresenter = new ControlBarPresenter(com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_control_bar);
-        mSecondaryControlsPresenter.setDefaultFocusToMiddle(false);
-        mSecondaryControlsPresenter.setFocusRecovery(true);
+        mPlaybackControlsPresenter = createControlBarPresenter(com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_control_bar);
+        mSecondaryControlsPresenter = createControlBarPresenter(com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_control_bar);
+        mShortsSubscribePresenter = createControlBarPresenter(com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_control_bar);
+        mShortsColumnPresenter = createControlBarPresenter(com.liskovsoft.smartyoutubetv2.tv.R.layout.you_player_control_column);
+    }
 
-        mPlaybackControlsPresenter.setOnControlSelectedListener(mOnControlSelectedListener);
-        mSecondaryControlsPresenter.setOnControlSelectedListener(mOnControlSelectedListener);
-        mPlaybackControlsPresenter.setOnControlClickedListener(mOnControlClickedListener);
-        mSecondaryControlsPresenter.setOnControlClickedListener(mOnControlClickedListener);
-        mPlaybackControlsPresenter.setOnControlLongClickedListener(mOnControlLongClickedListener);
-        mSecondaryControlsPresenter.setOnControlLongClickedListener(mOnControlLongClickedListener);
+    private ControlBarPresenter createControlBarPresenter(int layoutResId) {
+        ControlBarPresenter presenter = new ControlBarPresenter(layoutResId);
+        presenter.setDefaultFocusToMiddle(false);
+        presenter.setFocusRecovery(true);
+        // Both groups share one line: left and right move between them, so no index syncing
+        presenter.setSharedFocusEnabled(false);
+        presenter.setOnControlSelectedListener(mOnControlSelectedListener);
+        presenter.setOnControlClickedListener(mOnControlClickedListener);
+        presenter.setOnControlLongClickedListener(mOnControlLongClickedListener);
+        return presenter;
     }
 
     /**
@@ -1039,12 +1109,17 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
     protected RowPresenter.ViewHolder createRowViewHolder(ViewGroup parent) {
         View v = LayoutInflater.from(parent.getContext()).inflate(
                 com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_playback_transport_controls_row, parent, false);
+        // The overlay covers the whole screen: title on top, controls at the bottom
+        v.getLayoutParams().height = parent.getResources().getDisplayMetrics().heightPixels;
         ViewHolder vh = new ViewHolder(v, mDescriptionPresenter);
         initRow(vh);
         return vh;
     }
 
     private void initRow(final ViewHolder vh) {
+        // Player.dc.html: the right group has its buttons 6 dp apart; buttons carry 5 dp of ring space each
+        mSecondaryControlsPresenter.setChildSpacing(YouViews.dp(vh.view.getContext(), -4));
+
         vh.mControlsVh = (ControlBarPresenter.ViewHolder) mPlaybackControlsPresenter
                 .onCreateViewHolder(vh.mControlsDock);
         vh.mProgressBar.setProgressColor(mProgressColorSet ? mProgressColor
@@ -1057,6 +1132,13 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         vh.mSecondaryControlsVh = (ControlBarPresenter.ViewHolder) mSecondaryControlsPresenter
                 .onCreateViewHolder(vh.mSecondaryControlsDock);
         vh.mSecondaryControlsDock.addView(vh.mSecondaryControlsVh.view);
+
+        ViewGroup subscribeDock = vh.mShorts.getSubscribeDock();
+        vh.mShortsSubscribeVh = (ControlBarPresenter.ViewHolder) mShortsSubscribePresenter.onCreateViewHolder(subscribeDock);
+        subscribeDock.addView(vh.mShortsSubscribeVh.view);
+        ViewGroup actionsDock = vh.mShorts.getActionsDock();
+        vh.mShortsColumnVh = (ControlBarPresenter.ViewHolder) mShortsColumnPresenter.onCreateViewHolder(actionsDock);
+        actionsDock.addView(vh.mShortsColumnVh.view);
         ((PlaybackTransportRowView) vh.view.findViewById(R.id.transport_row))
                 .setOnUnhandledKeyListener(new PlaybackTransportRowView.OnUnhandledKeyListener() {
                 @Override
@@ -1087,13 +1169,6 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             }
         }
 
-        if (row.getImageDrawable() == null) {
-            vh.mImageView.setVisibility(View.GONE);
-        } else {
-            vh.mImageView.setVisibility(View.VISIBLE);
-        }
-        vh.mImageView.setImageDrawable(row.getImageDrawable());
-
         vh.mControlsBoundData.adapter = row.getPrimaryActionsAdapter();
         vh.mControlsBoundData.presenter = vh.getPresenter(true);
         vh.mControlsBoundData.mRowViewHolder = vh;
@@ -1104,6 +1179,16 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         vh.mSecondaryBoundData.mRowViewHolder = vh;
         mSecondaryControlsPresenter.onBindViewHolder(vh.mSecondaryControlsVh,
                 vh.mSecondaryBoundData);
+
+        vh.mShortsSubscribeData.adapter = row.getPrimaryActionsAdapter();
+        vh.mShortsSubscribeData.presenter = vh.getPresenter(true);
+        vh.mShortsSubscribeData.mRowViewHolder = vh;
+        mShortsSubscribePresenter.onBindViewHolder(vh.mShortsSubscribeVh, vh.mShortsSubscribeData);
+
+        vh.mShortsColumnData.adapter = row.getSecondaryActionsAdapter();
+        vh.mShortsColumnData.presenter = vh.getColumnPresenter();
+        vh.mShortsColumnData.mRowViewHolder = vh;
+        mShortsColumnPresenter.onBindViewHolder(vh.mShortsColumnVh, vh.mShortsColumnData);
 
         vh.setTotalTime(row.getDuration());
         vh.setCurrentPosition(row.getCurrentPosition());
@@ -1121,6 +1206,8 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         }
         mPlaybackControlsPresenter.onUnbindViewHolder(vh.mControlsVh);
         mSecondaryControlsPresenter.onUnbindViewHolder(vh.mSecondaryControlsVh);
+        mShortsSubscribePresenter.onUnbindViewHolder(vh.mShortsSubscribeVh);
+        mShortsColumnPresenter.onUnbindViewHolder(vh.mShortsColumnVh);
         if (row != null) {
             row.setOnPlaybackProgressChangedListener(null);
         }

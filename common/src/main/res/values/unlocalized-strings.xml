@@ -10,4 +10,5 @@
     <string name="dearrow_provider_url" translatable="false">https://dearrow.ajay.app</string>
     <string name="dearrow_status_url" translatable="false">https://status.sponsor.ajay.app</string>
     <string name="proxy_test_urls" translatable="false">https://www.youtube.com\nhttps://www.google.com</string>
+    <string name="color_scheme_you" translatable="false">you</string>
 </resources>

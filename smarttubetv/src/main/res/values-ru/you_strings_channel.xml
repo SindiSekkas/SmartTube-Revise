@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_channel_back">Назад</string>
+    <string name="you_channel_subscribe">Подписаться</string>
+    <string name="you_channel_subscribed">Вы подписаны</string>
+    <string name="you_channel_notifications">Уведомления</string>
+    <string name="you_channel_card_eyebrow">КАНАЛ</string>
+    <string name="you_playlist_play_all">Смотреть всё</string>
+    <string name="you_playlist_shuffle">Вперемешку</string>
+    <plurals name="you_playlist_videos">
+        <item quantity="one">%d видео</item>
+        <item quantity="few">%d видео</item>
+        <item quantity="many">%d видео</item>
+        <item quantity="other">%d видео</item>
+    </plurals>
+    <string name="you_playlist_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="you_playlist_minutes">%d мин</string>
+</resources>

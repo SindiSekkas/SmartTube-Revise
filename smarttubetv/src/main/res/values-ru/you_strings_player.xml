@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_player_replay">Назад на 10 секунд</string>
+    <string name="you_player_forward">Вперёд на 10 секунд</string>
+    <string name="you_player_more">Ещё</string>
+    <string name="you_player_go_live">К эфиру</string>
+    <string name="you_player_chat">Чат</string>
+    <string name="you_player_down_hint">Далее, похожие и комментарии</string>
+    <string name="you_player_behind_live">отстаёт на %s</string>
+    <string name="you_player_up_next">Далее</string>
+    <string name="you_player_watch_now">Смотреть сейчас</string>
+    <string name="you_player_about">О видео</string>
+    <string name="you_player_all_comments">Все комментарии</string>
+    <string name="you_player_comments">Комментарии</string>
+    <string name="you_player_description">Описание</string>
+    <string name="you_player_queue_position">%1$d из %2$d</string>
+    <string name="you_player_tag_watched">Просмотрено</string>
+    <string name="you_player_tag_now">Сейчас</string>
+    <string name="you_player_tag_next">Далее</string>
+    <string name="you_player_chat_read_only">Чат только для чтения</string>
+    <string name="you_player_shorts">Shorts</string>
+    <string name="you_player_subscribe">Подписаться</string>
+    <string name="you_player_subscribed">Вы подписаны</string>
+    <string name="you_player_previous">предыдущее</string>
+    <string name="you_player_next">следующее</string>
+</resources>

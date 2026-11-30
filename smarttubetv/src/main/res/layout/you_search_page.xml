@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Search.dc.html. The field, keyboard and suggestions are laid out at their places in the mockup with
+    the results below them. While the results have focus both slide up by 272 dp, which brings the
+    results under the top bar; the results list is tall enough to fill the screen in that state.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:id="@+id/you_search_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/you_screen_pad_h"
+        android:paddingRight="@dimen/you_screen_pad_h">
+
+        <LinearLayout
+            android:id="@+id/you_search_field"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginLeft="-5dp"
+            android:layout_marginTop="19dp"
+            android:layout_marginRight="-5dp"
+            android:addStatesFromChildren="true"
+            android:background="@drawable/you_search_field_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="23dp"
+            android:paddingRight="8dp">
+
+            <ImageView
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/you_ic_search"
+                android:tint="@color/you_text_caption" />
+
+            <EditText
+                android:id="@+id/you_search_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginLeft="10dp"
+                android:background="@null"
+                android:contentDescription="@string/you_search_hint"
+                android:cursorVisible="false"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:maxWidth="640dp"
+                android:padding="0dp"
+                android:singleLine="true"
+                android:textColor="@color/you_text"
+                android:textCursorDrawable="@drawable/you_search_caret"
+                android:textSize="15sp" />
+
+            <View
+                android:id="@+id/you_search_caret"
+                android:layout_width="1.5dp"
+                android:layout_height="19dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginLeft="2dp"
+                android:background="@drawable/you_search_caret" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/you_search_voice"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:background="@drawable/you_btn_secondary"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingLeft="16dp"
+                android:paddingRight="19dp">
+
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/you_ic_mic"
+                    android:tint="@color/you_text" />
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_search_voice_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginLeft="6dp"
+                    android:text="@string/you_search_voice"
+                    android:textColor="@color/you_text"
+                    android:textSize="@dimen/you_text_body"
+                    app:youFont="bodySemibold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Keys carry 4 dp of ring space and suggestions 5 dp, so both start a little above the 24 dp gap. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:clipChildren="false"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.search.SearchKeyboardView
+                android:id="@+id/you_search_keyboard"
+                android:layout_width="495dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-4dp"
+                android:layout_marginLeft="-4dp"
+                android:layout_marginTop="1dp" />
+
+            <LinearLayout
+                android:id="@+id/you_search_suggestions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="23dp"
+                android:layout_marginLeft="23dp"
+                android:layout_marginEnd="-5dp"
+                android:layout_marginRight="-5dp"
+                android:layout_weight="1"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/you_search_body"
+        android:layout_width="match_parent"
+        android:layout_height="452dp"
+        android:layout_marginTop="360dp"
+        android:clipChildren="false">
+
+        <androidx.leanback.widget.VerticalGridView
+            android:id="@+id/you_search_results"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:focusOutFront="true" />
+
+        <include
+            android:id="@+id/you_search_skeleton"
+            layout="@layout/you_channel_skeleton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/you_screen_pad_h"
+            android:layout_marginTop="28dp"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/you_search_nothing"
+            layout="@layout/you_search_nothing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/you_screen_pad_h"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <include layout="@layout/you_channel_top_bar" />
+</FrameLayout>

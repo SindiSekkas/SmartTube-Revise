@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picture on the TV of the remote tutorial: a video seeking 10 seconds ahead. 440 x 243 dp. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_onboarding_tv_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/you_onboarding_tv_sun_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.55" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/you_onboarding_tv_sun_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.08" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/you_onboarding_tv_bubble_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.44" />
+
+    <!-- 42 % of the seek bar, which spans the screen less 18 dp on each side -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/you_onboarding_tv_position"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.4266" />
+
+    <View
+        android:layout_width="130dp"
+        android:layout_height="130dp"
+        android:background="@drawable/you_onboarding_tv_sun"
+        app:layout_constraintStart_toStartOf="@id/you_onboarding_tv_sun_left"
+        app:layout_constraintTop_toTopOf="@id/you_onboarding_tv_sun_top" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#3B3170"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.34"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="100dp"
+        android:background="@drawable/you_onboarding_tv_shade_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:background="@drawable/you_onboarding_tv_shade_top"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="15dp"
+        android:letterSpacing="-0.02"
+        android:text="@string/you_onboarding_tutorial_video"
+        android:textColor="@color/you_text"
+        android:textSize="11sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:youFont="displayMedium" />
+
+    <LinearLayout
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:background="@drawable/you_onboarding_tv_bubble"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="@id/you_onboarding_tv_bubble_center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/you_onboarding_tv_bubble_center">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+10"
+            android:textColor="@color/you_accent"
+            android:textSize="18sp"
+            app:youFont="displayMedium" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:text="@string/you_onboarding_tutorial_seconds"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="8sp"
+            app:youFont="bodySemibold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/you_onboarding_tv_times"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="19dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="1:16:32"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="7sp"
+            app:youFont="mono" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="−1:45:39"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="7sp"
+            app:youFont="mono" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/you_onboarding_tv_track"
+        android:layout_width="0dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="5dp"
+        android:background="@drawable/you_onboarding_tv_track"
+        app:layout_constraintBottom_toTopOf="@id/you_onboarding_tv_times"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="18dp"
+        android:background="@drawable/you_onboarding_tv_progress"
+        app:layout_constraintBottom_toBottomOf="@id/you_onboarding_tv_track"
+        app:layout_constraintEnd_toEndOf="@id/you_onboarding_tv_position"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <View
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:background="@drawable/you_onboarding_tv_thumb"
+        app:layout_constraintBottom_toBottomOf="@id/you_onboarding_tv_track"
+        app:layout_constraintEnd_toEndOf="@id/you_onboarding_tv_position"
+        app:layout_constraintStart_toStartOf="@id/you_onboarding_tv_position"
+        app:layout_constraintTop_toTopOf="@id/you_onboarding_tv_track" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Playlist.dc.html: cover, title, details and the two buttons on the left, numbered rows on the right. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="88dp"
+        android:clipChildren="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="336dp"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/you_screen_pad_h">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="167.5dp">
+
+                <View
+                    android:id="@+id/you_playlist_cover_back"
+                    android:layout_width="match_parent"
+                    android:layout_height="15dp"
+                    android:layout_marginLeft="22dp"
+                    android:layout_marginRight="22dp"
+                    android:background="@drawable/you_playlist_cover_back" />
+
+                <View
+                    android:id="@+id/you_playlist_cover_middle"
+                    android:layout_width="match_parent"
+                    android:layout_height="15dp"
+                    android:layout_marginLeft="11dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginRight="11dp"
+                    android:background="@drawable/you_playlist_cover_back" />
+
+                <ImageView
+                    android:id="@+id/you_playlist_cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="157.5dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/you_card_raised"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+            </FrameLayout>
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_playlist_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:ellipsize="end"
+                android:letterSpacing="-0.03"
+                android:maxLines="2"
+                android:textColor="@color/you_text"
+                android:textSize="28sp"
+                app:youFont="displayMedium" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_playlist_owner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="@color/you_text_secondary"
+                android:textSize="@dimen/you_text_body" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_playlist_count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="@color/you_text_caption"
+                android:textSize="@dimen/you_text_body" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-5dp"
+                android:layout_marginLeft="-5dp"
+                android:layout_marginTop="9dp"
+                android:clipChildren="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/you_playlist_play_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:background="@drawable/you_btn_primary"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingLeft="21dp"
+                    android:paddingRight="25dp">
+
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/you_ic_play"
+                        android:tint="@color/you_on_accent" />
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
+                        android:layout_marginLeft="7dp"
+                        android:text="@string/you_playlist_play_all"
+                        android:textColor="@color/you_on_accent"
+                        android:textSize="@dimen/you_text_card_title"
+                        app:youFont="bodyExtraBold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/you_playlist_shuffle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="-2dp"
+                    android:layout_marginLeft="-2dp"
+                    android:background="@drawable/you_btn_secondary"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingLeft="19dp"
+                    android:paddingRight="21dp">
+
+                    <ImageView
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/you_ic_shuffle"
+                        android:tint="@color/you_text" />
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginLeft="6dp"
+                        android:text="@string/you_playlist_shuffle"
+                        android:textColor="@color/you_text"
+                        android:textSize="@dimen/you_text_body"
+                        app:youFont="bodySemibold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.leanback.widget.VerticalGridView
+            android:id="@+id/you_playlist_list"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="36dp"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="-4dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingRight="52dp"
+            app:focusOutFront="true" />
+    </LinearLayout>
+
+    <include layout="@layout/you_channel_top_bar" />
+</FrameLayout>

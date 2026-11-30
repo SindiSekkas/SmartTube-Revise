@@ -48,6 +48,7 @@ android {
         stbeta {}
         ststable {}
         stfdroid {}
+        styou { matchingFallbacks = ['stfdroid'] }
     }
 }
 

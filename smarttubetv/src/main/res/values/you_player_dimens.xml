@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Live.dc.html: with the chat open, the overlay is 570 dp wide instead of the full width
+        between the 56 dp screen margins.
+    -->
+    <dimen name="you_player_chat_inset">278dp</dimen>
+</resources>
