@@ -1,1 +1,2 @@
 Automatic updates: the app checks GitHub releases and offers the new version
+Home without signing in: a clear "sign in or search" screen with a Search button instead of endless retries
