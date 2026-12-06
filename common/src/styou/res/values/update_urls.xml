@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="update_urls">
+        <!-- you.json is attached to every release; smarttubetv/build.gradle writes it next to the APKs -->
+        <item>https://github.com/SindiSekkas/SmartTube-Revise/releases/latest/download/you.json</item>
+    </string-array>
+</resources>

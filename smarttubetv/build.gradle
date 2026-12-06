@@ -139,6 +139,27 @@ android {
         }
     }
 
+    // you.json: the update manifest the app reads at releases/latest/download/you.json (common/src/styou/res/values/update_urls.xml).
+    // Written next to the APKs; attach it to the GitHub release tagged v<versionName>.
+    // ponytail: only this version's changelog, so a user skipping versions sees the latest notes only.
+    applicationVariants.all { variant ->
+        if (variant.flavorName != "styou" || variant.buildType.name != "release") return
+        variant.assembleProvider.get().doLast {
+            def name = variant.versionName
+            def apk = { arch -> "https://github.com/SindiSekkas/SmartTube-Revise/releases/download/v${name}/you_${name}_${arch}.apk" }
+            def pkg = [downloadUrl: apk("universal")]
+            ["armeabi-v7a", "arm64-v8a", "x86"].each { pkg["downloadUrlList_" + it] = [apk(it)] }
+            def version = [versionCode: variant.versionCode]
+            // changelog.txt, changelog_ru.txt...: one change per line
+            fileTree("src/styou").matching { include "changelog*.txt" }.each { f ->
+                version[f.name - ".txt"] = f.readLines().findAll { it.trim() }
+            }
+            def json = new File(variant.outputs.first().outputFile.parentFile, "you.json")
+            json.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([package: pkg, (name): version]))
+            println "Update manifest: ${json}"
+        }
+    }
+
     packagingOptions {
         // openvpn module fix: More than one file was found with OS independent path 'META-INF/com.android.tools/proguard/coroutines.pro'
         //exclude 'META-INF/com.android.tools/proguard/coroutines.pro'
@@ -172,8 +193,8 @@ android {
         styou {
             // "you": the redesigned build. No crash reporting to the upstream Firebase project.
             applicationId "app.you"
-            versionCode 1
-            versionName "0.1.0"
+            versionCode 2
+            versionName "0.2.0"
             // Modules without a "styou" flavor build their F-Droid variant: no Crashlytics, no upstream updates.
             matchingFallbacks = ['stfdroid']
             targetSdkVersion project.properties.compileSdkVersion
