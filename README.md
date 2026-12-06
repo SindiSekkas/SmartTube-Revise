@@ -11,6 +11,7 @@ A YouTube client for Android TV with a new interface, built on [SmartTube](https
 - Highest quality by default
 - Sign-in with a QR code
 - English and Russian
+- Updates itself from GitHub releases
 
 <table>
   <tr>
@@ -27,6 +28,10 @@ A YouTube client for Android TV with a new interface, built on [SmartTube](https
   </tr>
 </table>
 
+## Install
+
+Download an APK from the [latest release](https://github.com/SindiSekkas/SmartTube-Revise/releases/latest) and install it on the TV, for example with the Downloader app: `armeabi-v7a` fits most TVs and boxes, `universal` fits any device. It installs as `app.you`, next to SmartTube, and offers new versions by itself.
+
 ## Building
 
 JDK 17, the Android SDK and, on Apple Silicon, Rosetta.
@@ -35,7 +40,7 @@ JDK 17, the Android SDK and, on Apple Silicon, Rosetta.
 git clone --recursive https://github.com/SindiSekkas/SmartTube-Revise.git
 cd SmartTube-Revise
 ./gradlew :smarttubetv:assembleStyouDebug
-adb install -r smarttubetv/build/outputs/apk/styou/debug/you_0.1.0_armeabi-v7a.apk
+adb install -r smarttubetv/build/outputs/apk/styou/debug/you_*_armeabi-v7a.apk
 ```
 
 ## License
