@@ -30,7 +30,7 @@ A YouTube client for Android TV with a new interface, built on [SmartTube](https
 
 ## Install
 
-Download an APK from the [latest release](https://github.com/SindiSekkas/SmartTube-Revise/releases/latest) and install it on the TV, for example with the Downloader app: `armeabi-v7a` fits most TVs and boxes, `universal` fits any device. It installs as `app.you`, next to SmartTube, and offers new versions by itself.
+Download an APK from the [latest release](https://github.com/SindiSekkas/SmartTube-Revise/releases/latest) and install it on the TV, for example with the Downloader app: `armeabi-v7a` fits most TVs and boxes, `universal` fits any device. It doesn't replace SmartTube: both apps can stay on the TV side by side. When a new version comes out, the app offers to install it.
 
 ## Building
 
