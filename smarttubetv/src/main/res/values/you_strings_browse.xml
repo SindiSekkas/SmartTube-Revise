@@ -3,6 +3,8 @@
 <resources>
     <string name="you_browse_heading">What shall we watch?</string>
     <string name="you_browse_more">More</string>
+    <!-- Home signed out: YouTube sends no feed, only this nudge. Title, then the text after the line break. -->
+    <string name="you_browse_home_signed_out">Make YouTube your own\nSign in to see the latest videos picked for you, or search to find videos without signing in.</string>
     <plurals name="you_browse_playlist_videos">
         <item quantity="one">video</item>
         <item quantity="other">videos</item>

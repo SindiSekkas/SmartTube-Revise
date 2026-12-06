@@ -2,6 +2,7 @@
 <resources>
     <string name="you_browse_heading">Что посмотрим?</string>
     <string name="you_browse_more">Ещё</string>
+    <string name="you_browse_home_signed_out">Настройте YouTube под себя\nВойдите, чтобы видеть свежие видео, подобранные для вас, или найдите видео через поиск без входа.</string>
     <plurals name="you_browse_playlist_videos">
         <item quantity="one">видео</item>
         <item quantity="few">видео</item>

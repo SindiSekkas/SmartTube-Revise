@@ -64,6 +64,7 @@ public class BrowseFragment extends Fragment implements BrowseView {
     private SkeletonView mSkeleton;
     private View mError;
     private View mErrorAction;
+    private View mErrorSearch;
     private View mLoading;
     private MoreMenu mMoreMenu;
     private BrowseSection mSection;
@@ -92,6 +93,8 @@ public class BrowseFragment extends Fragment implements BrowseView {
         mSkeleton = root.findViewById(R.id.you_browse_skeleton);
         mError = root.findViewById(R.id.you_browse_error);
         mErrorAction = root.findViewById(R.id.you_browse_error_action);
+        mErrorSearch = root.findViewById(R.id.you_browse_error_search);
+        mErrorSearch.setOnClickListener(v -> SearchPresenter.instance(getContext()).startSearch(null));
         mLoading = root.findViewById(R.id.you_browse_loading);
         mMoreMenu = new MoreMenu(root.findViewById(R.id.you_browse_more), this::openAndEnter);
         mTopBar.setListener(new TopBarListener());
@@ -474,7 +477,10 @@ public class BrowseFragment extends Fragment implements BrowseView {
 
     private void bindError(ErrorFragmentData data) {
         boolean account = data instanceof SignInError || data instanceof PasswordError;
-        String message = data.getMessage() != null ? data.getMessage().trim() : "";
+        // Signed out, YouTube sends Home without a feed, only "sign in or search": say that and offer both.
+        boolean homeSignedOut = data instanceof SignInError && mSection != null && isHome(mSection);
+        String message = homeSignedOut ? mError.getContext().getString(R.string.you_browse_home_signed_out)
+                : data.getMessage() != null ? data.getMessage().trim() : "";
         int lineEnd = message.indexOf('\n');
         String title = lineEnd == -1 ? message : message.substring(0, lineEnd);
         String text = lineEnd == -1 ? "" : message.substring(lineEnd + 1).trim();
@@ -487,6 +493,7 @@ public class BrowseFragment extends Fragment implements BrowseView {
         setText(R.id.you_browse_error_text, text);
         setText(R.id.you_browse_error_action, action != null ? sentenceCase(action) : null);
         mErrorAction.setOnClickListener(v -> data.onAction());
+        mErrorSearch.setVisibility(homeSignedOut ? View.VISIBLE : View.GONE);
     }
 
     private void setText(int id, CharSequence text) {

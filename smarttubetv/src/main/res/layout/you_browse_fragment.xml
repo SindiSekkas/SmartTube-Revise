@@ -64,19 +64,42 @@
                 android:textColor="@color/you_text_secondary"
                 android:textSize="10.5sp" />
 
-            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
-                android:id="@+id/you_browse_error_action"
+            <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/you_btn_primary"
-                android:focusable="true"
-                android:gravity="center"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:textColor="@color/you_on_accent"
-                android:textSize="10.5sp"
-                app:youFont="bodyExtraBold" />
+                android:orientation="horizontal">
+
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_browse_error_action"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:background="@drawable/you_btn_primary"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:textColor="@color/you_on_accent"
+                    android:textSize="10.5sp"
+                    app:youFont="bodyExtraBold" />
+
+                <!-- Shown only on Home signed out, where YouTube itself sends just "sign in or search". -->
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_browse_error_search"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginLeft="-4dp"
+                    android:background="@drawable/you_btn_secondary"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:text="@string/you_search"
+                    android:textColor="@color/you_text"
+                    android:textSize="10.5sp"
+                    android:visibility="gone"
+                    app:youFont="bodyExtraBold" />
+            </LinearLayout>
         </LinearLayout>
     </FrameLayout>
 

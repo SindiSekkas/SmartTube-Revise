@@ -77,6 +77,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private BrowseSection mCurrentSection;
     private Video mCurrentVideo;
     private long mLastUpdateTimeMs = -1;
+    private boolean mIsHomeSignedOut;
     private int mBootSectionIndex;
     private int mBootstrapSectionId = -1;
 
@@ -145,7 +146,13 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     }
 
     private void refreshIfNeeded() {
-        if (getView() == null || !isHomeSection() || mLastUpdateTimeMs == -1 || System.currentTimeMillis() - mLastUpdateTimeMs < 3 * 60 * 60 * 1_000) {
+        if (getView() == null || !isHomeSection()) {
+            return;
+        }
+
+        // Signed out, YouTube may send a Home feed after something was watched: ask again on each return here.
+        boolean isStale = mLastUpdateTimeMs != -1 && System.currentTimeMillis() - mLastUpdateTimeMs >= 3 * 60 * 60 * 1_000;
+        if (!mIsHomeSignedOut && !isStale) {
             return;
         }
 
@@ -925,6 +932,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         RxHelper.disposeActions(mActions);
         Utils.removeCallbacks(mRefreshSection);
         mLastUpdateTimeMs = -1;
+        mIsHomeSignedOut = false;
         mBrowseProcessor.dispose();
     }
 
@@ -1201,6 +1209,12 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             }
 
             getView().showError(errorFragmentData);
+
+            // Signed out, YouTube sends Home with only a "sign in or search" nudge: retrying every 30 s won't change that.
+            if (errorFragmentData instanceof SignInError && isHomeSection()) {
+                mIsHomeSignedOut = true;
+                return;
+            }
 
             if (isNetworkDown(error) && inForeground() && Utils.isAppInForegroundFixed()) {
                 getViewManager().startView(OfflineView.class);
