@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileFromPhone.dc.html: the page that takes the file, as a QR code and an address. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    android:background="@drawable/you_dialog_qr_bg"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="16dp"
+    android:paddingTop="20dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="20dp">
+
+    <FrameLayout
+        android:id="@+id/you_dialog_qr_frame"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:background="@drawable/you_dialog_qr_code_bg"
+        android:padding="12dp">
+
+        <com.liskovsoft.smartyoutubetv2.tv.ui.signin.QrCodeView
+            android:id="@+id/you_dialog_qr"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:textColor="@color/you_text"
+        android:textSize="12sp"
+        app:youFont="bodySemibold" />
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_desc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textColor="@color/you_text_secondary"
+        android:textSize="10.5sp" />
+</LinearLayout>

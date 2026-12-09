@@ -26,7 +26,15 @@
     "Description.dc.html": {"x": 2000, "y": 8880, "w": 1920, "h": 1080, "title": "Описание"},
     "Offline.dc.html": {"x": 0, "y": 10360, "w": 1920, "h": 1080, "title": "Нет интернета"},
     "States.dc.html": {"x": 2000, "y": 10360, "w": 1920, "h": 1080, "title": "Пустые экраны и ошибки"},
-    "Update.dc.html": {"x": 4000, "y": 10360, "w": 1920, "h": 1080, "title": "Обновление"}
+    "Update.dc.html": {"x": 4000, "y": 10360, "w": 1920, "h": 1080, "title": "Обновление"},
+    "TextInput.dc.html": {"x": 0, "y": 11840, "w": 1920, "h": 1080, "title": "Ввод текста"},
+    "Password.dc.html": {"x": 2000, "y": 11840, "w": 1920, "h": 1080, "title": "Ввод пароля"},
+    "Pairing.dc.html": {"x": 4000, "y": 11840, "w": 1920, "h": 1080, "title": "Привязка телефона"},
+    "ShareQr.dc.html": {"x": 0, "y": 13320, "w": 1920, "h": 1080, "title": "Поделиться по QR-коду"},
+    "Proxy.dc.html": {"x": 2000, "y": 13320, "w": 1920, "h": 1080, "title": "Прокси"},
+    "FilePicker.dc.html": {"x": 4000, "y": 13320, "w": 1920, "h": 1080, "title": "Выбор файла"},
+    "FileFromPhone.dc.html": {"x": 6000, "y": 13320, "w": 1920, "h": 1080, "title": "Файл с телефона: телевизор"},
+    "PhoneUpload.dc.html": {"x": 8000, "y": 13320, "w": 390, "h": 844, "title": "Файл с телефона: телефон"}
   },
   "order": [
     "Main.dc.html",
@@ -50,7 +58,15 @@
     "Description.dc.html",
     "Offline.dc.html",
     "States.dc.html",
-    "Update.dc.html"
+    "Update.dc.html",
+    "TextInput.dc.html",
+    "Password.dc.html",
+    "Pairing.dc.html",
+    "ShareQr.dc.html",
+    "Proxy.dc.html",
+    "FilePicker.dc.html",
+    "FileFromPhone.dc.html",
+    "PhoneUpload.dc.html"
   ],
   "notes": {
     "browse": {"x": 0, "y": -300, "text": "Обзор: главная, канал, поиск", "kind": "title1", "maxW": 5920},
@@ -60,7 +76,9 @@
     "special": {"x": 0, "y": 5620, "text": "Shorts, эфир, меню видео", "kind": "title1", "maxW": 5920},
     "playlists": {"x": 0, "y": 7100, "text": "Плейлисты", "kind": "title1", "maxW": 5920},
     "comments": {"x": 0, "y": 8580, "text": "Комментарии и описание", "kind": "title1", "maxW": 3920},
-    "states": {"x": 0, "y": 10060, "text": "Ошибки, пустые экраны, обновление", "kind": "title1", "maxW": 5920}
+    "states": {"x": 0, "y": 10060, "text": "Ошибки, пустые экраны, обновление", "kind": "title1", "maxW": 5920},
+    "input": {"x": 0, "y": 11540, "text": "Новое: ввод текста, пароль, привязка телефона", "kind": "title1", "maxW": 5920},
+    "tools": {"x": 0, "y": 13020, "text": "Новое: QR-код, прокси, выбор файла", "kind": "title1", "maxW": 8390}
   },
   "designSystems": []
 }

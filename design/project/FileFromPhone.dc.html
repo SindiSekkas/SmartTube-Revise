@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файл с телефона</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif">
+  <div aria-hidden="true" style="position: absolute; inset: 0">
+    <dc-import name="Settings" accent="{{accent}}" hint-size="1920px,1080px"></dc-import>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(13,14,16,0.72)"></div>
+
+  <aside aria-label="Импорт подписок" style="position: absolute; top: 40px; right: 40px; bottom: 40px; width: 780px; box-sizing: border-box; padding: 48px 52px; border-radius: 40px; background: #141518; border: 1px solid #2A2D33; box-shadow: 0 40px 120px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 26px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em">Импорт подписок</h2>
+      <p style="margin: 0; font-size: 21px; color: #A3A7AE">Выберите файл из GrayJay, PocketTube или NewPipe.</p>
+    </div>
+
+    <div role="radiogroup" aria-label="Откуда файл" style="height: 68px; flex: none; padding: 6px; box-sizing: border-box; border-radius: 34px; background: #0D0E10; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <span role="radio" aria-checked="true" style="border-radius: 28px; display: grid; place-items: center; font-size: 21px; font-weight: 700; background: #2A2D33; color: #F2F2EE; outline: 4px solid {{accent}}; outline-offset: 2px">С телефона</span>
+      <span role="radio" aria-checked="false" style="border-radius: 28px; display: grid; place-items: center; font-size: 21px; font-weight: 600; color: #A3A7AE">С телевизора</span>
+    </div>
+
+    <div style="padding: 40px 32px; border-radius: 32px; background: #1B1D21; display: flex; flex-direction: column; align-items: center; gap: 28px">
+      <div role="img" aria-label="QR-код со ссылкой на страницу загрузки" style="width: 300px; height: 300px; box-sizing: border-box; padding: 25px; border-radius: 24px; background: #F2F2EE; display: grid; grid-template-columns: repeat(25, minmax(0, 1fr))">
+        <sc-for list="{{qr}}" as="q" hint-placeholder-count="625">
+          <span style="height: 10px; background: {{q.c}}"></span>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+        <b style="font-size: 24px; font-weight: 600">Наведите камеру телефона</b>
+        <span style="font-size: 21px; color: #A3A7AE">или откройте <span style="font-family: 'JetBrains Mono', monospace; color: #F2F2EE">192.168.1.24:8090</span></span>
+      </div>
+    </div>
+
+    <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #8C919A">Телефон должен быть в той же сети Wi-Fi, что и телевизор.</p>
+
+    <div role="status" style="margin-top: auto; display: flex; align-items: center; gap: 18px; font-size: 22px; color: #A3A7AE">
+      <span style="width: 14px; height: 14px; border-radius: 7px; background: {{accent}}; box-shadow: 0 0 0 8px {{halo}}"></span>
+      <span style="margin-left: 6px">Ждём файл…</span>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const hex = accent.replace('#', '');
+    const halo = 'rgba(' + [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',') + ',0.22)';
+    // Placeholder pattern shaped like a QR code; the app draws the real one.
+    const N = 25;
+    let seed = 20261209;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const finder = (r, c) => {
+      const corners = [[0, 0], [0, N - 7], [N - 7, 0]];
+      for (let i = 0; i < corners.length; i++) {
+        const y = r - corners[i][0];
+        const x = c - corners[i][1];
+        if (y >= -1 && y <= 7 && x >= -1 && x <= 7) {
+          if (y < 0 || y > 6 || x < 0 || x > 6) return false;
+          return y === 0 || y === 6 || x === 0 || x === 6 || (y >= 2 && y <= 4 && x >= 2 && x <= 4);
+        }
+      }
+      return null;
+    };
+    const qr = [];
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const f = finder(r, c);
+        let on;
+        if (f !== null) on = f;
+        else if (r === 6) on = c % 2 === 0;
+        else if (c === 6) on = r % 2 === 0;
+        else on = rnd() > 0.5;
+        qr.push({ c: on ? '#0D0E10' : 'transparent' });
+      }
+    }
+    return { accent, halo, qr };
+  }
+}
+</script>
+</body>
+</html>

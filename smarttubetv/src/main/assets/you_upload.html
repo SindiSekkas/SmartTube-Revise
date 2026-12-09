@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<!-- PhoneUpload.dc.html: the page the TV serves for sending it a file. The TV fills in the {{…}} words. -->
+<style>
+@font-face{font-family:Unbounded;src:url(display.ttf);font-weight:500}
+@font-face{font-family:Manrope;src:url(body.ttf)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:#0D0E10;color:#F2F2EE;font-family:Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{min-height:100vh;max-width:480px;margin:0 auto;padding:36px 24px 32px;display:flex;flex-direction:column;gap:32px}
+.mark{font-family:Unbounded,system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-.02em;line-height:1}
+.mark span{color:#FF5A45}
+h1{margin:0;font-family:Unbounded,system-ui,sans-serif;font-weight:500;font-size:30px;line-height:1.1;letter-spacing:-.03em}
+p{margin:0}
+.lead{margin-top:12px;font-size:17px;line-height:1.45;color:#A3A7AE}
+.file{padding:16px 16px 16px 18px;border-radius:22px;background:#17191C;display:flex;align-items:center;gap:14px}
+.file svg{flex:none}
+.name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.name b{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name small{font-size:14px;color:#8C919A}
+.pick{height:40px;padding:0 16px;border-radius:20px;background:#202328;display:grid;place-items:center;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.hint{margin-top:12px;padding:0 4px;font-size:14px;line-height:1.45;color:#8C919A}
+input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button{margin-top:auto;height:56px;border:0;border-radius:28px;background:#FF5A45;color:#0D0E10;font:800 17px Manrope,system-ui,sans-serif}
+button:disabled{opacity:.4}
+.status{text-align:center;font-size:15px;color:#A3A7AE}
+.status:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">you<span>.</span></div>
+  <div>
+    <h1>{{title}}</h1>
+    <p class="lead">{{lead}}</p>
+  </div>
+  <div>
+    <label class="file" for="file">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2F2EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"></path></svg>
+      <span class="name"><b id="name">{{choose}}</b><small id="size"></small></span>
+      <span class="pick" id="pick" hidden>{{other}}</span>
+    </label>
+    <input id="file" type="file">
+    <p class="hint">{{hint}}</p>
+  </div>
+  <p class="status" id="status" data-sent="{{sent}}" data-failed="{{failed}}" data-kb="{{kb}}" data-mb="{{mb}}" role="status"></p>
+  <button id="send" type="button" disabled>{{send}}</button>
+</main>
+<script>
+var input = document.getElementById('file'), send = document.getElementById('send'), note = document.getElementById('status');
+input.onchange = function () {
+  var file = input.files[0];
+  if (!file) return;
+  document.getElementById('name').textContent = file.name;
+  document.getElementById('size').textContent = file.size < 1048576 ? Math.max(1, Math.round(file.size / 1024)) + ' ' + note.dataset.kb : (file.size / 1048576).toFixed(1) + ' ' + note.dataset.mb;
+  document.getElementById('pick').hidden = false;
+  note.textContent = '';
+  send.disabled = false;
+};
+send.onclick = function () {
+  send.disabled = true;
+  fetch(location.pathname, { method: 'POST', body: input.files[0] }).then(function (r) {
+    if (!r.ok) throw r;
+    note.textContent = note.dataset.sent;
+    send.hidden = true;
+  }).catch(function () {
+    note.textContent = note.dataset.failed;
+    send.disabled = false;
+  });
+};
+</script>
+</body>
+</html>

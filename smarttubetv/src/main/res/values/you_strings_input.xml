@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text and password input, phone pairing, QR codes, proxy and file import (TextInput, Password, Pairing, ShareQr, Proxy, FilePicker, FileFromPhone, PhoneUpload.dc.html). -->
+<resources>
+    <string name="you_input_key_shift">Capital letters</string>
+    <string name="you_input_done">Done</string>
+    <string name="you_input_cancel_hint">Back to cancel</string>
+    <string name="you_input_empty">Type something first</string>
+
+    <string name="you_password_title">Password</string>
+    <string name="you_password_show">Show</string>
+    <string name="you_password_hide">Hide</string>
+    <string name="you_password_wrong">Wrong password, try again</string>
+
+    <string name="you_pairing_title">Link\nyour phone</string>
+    <string name="you_pairing_lead">Pick videos on your phone and watch them on the TV.</string>
+    <string name="you_pairing_step_open">Open the YouTube app on your phone</string>
+    <string name="you_pairing_step_settings">Go to Settings → Watch on TV</string>
+    <string name="you_pairing_step_code">Enter the code from the screen</string>
+    <string name="you_pairing_code">Code for the phone</string>
+    <string name="you_pairing_gboard">Type the code with the Gboard keyboard: it doesn\'t work with others.</string>
+    <string name="you_pairing_error">Couldn\'t get a code</string>
+
+    <string name="you_qr_title">Point your camera</string>
+    <string name="you_qr_video_at">The video opens on your phone at %s</string>
+    <string name="you_qr_video">The video opens on your phone</string>
+    <string name="you_qr_link">It opens on your phone: %s</string>
+
+    <string name="you_proxy_title">Proxy</string>
+    <string name="you_proxy_lead">Works only inside this app.</string>
+    <string name="you_proxy_use">Use a proxy</string>
+    <string name="you_proxy_need_address">Set the address and port first</string>
+    <string name="you_proxy_address">Address</string>
+    <string name="you_proxy_port">Port</string>
+    <string name="you_proxy_login">Login</string>
+    <string name="you_proxy_password">Password</string>
+    <string name="you_proxy_not_set">Not set</string>
+    <string name="you_proxy_check">Check the connection</string>
+    <string name="you_proxy_checking">Checking…</string>
+    <string name="you_proxy_works">Works</string>
+    <string name="you_proxy_fails">Doesn\'t work</string>
+
+    <string name="you_files_title">Import subscriptions</string>
+    <string name="you_files_lead">Pick a file from GrayJay, PocketTube or NewPipe.</string>
+    <string name="you_files_from_phone">From phone</string>
+    <string name="you_files_from_tv">From TV</string>
+    <string name="you_files_storage">Storage</string>
+    <string name="you_files_empty">No files here</string>
+    <string name="you_files_back_hint">Back goes up a folder</string>
+    <string name="you_files_scan">Point your phone\'s camera</string>
+    <string name="you_files_or_open">or open %s</string>
+    <string name="you_files_same_wifi">The phone must be on the same Wi‑Fi as the TV.</string>
+    <string name="you_files_no_network">The TV isn\'t on a network</string>
+    <string name="you_files_waiting">Waiting for the file…</string>
+    <string name="you_files_importing">Importing…</string>
+
+    <string name="you_upload_lead">Pick a file, and it goes to the TV.</string>
+    <string name="you_upload_choose">Choose a file</string>
+    <string name="you_upload_other">Other</string>
+    <string name="you_upload_send">Send to the TV</string>
+    <string name="you_upload_sent">Sent. Look at the TV.</string>
+    <string name="you_upload_failed">Couldn\'t send it. Try again.</string>
+    <string name="you_upload_kb">KB</string>
+    <string name="you_upload_mb">MB</string>
+</resources>

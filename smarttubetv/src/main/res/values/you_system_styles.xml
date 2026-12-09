@@ -8,4 +8,13 @@
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowFullscreen">true</item>
     </style>
+    <!-- Windows of the input screens, the proxy panel and the file picker: drawn over the screen they open from. -->
+    <style name="you_overlay_dialog_theme" parent="Theme.Leanback">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

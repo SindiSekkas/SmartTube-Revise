@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Letter key of the keyboard on a panel (TextInput.dc.html): one step lighter than the panel. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/you_search_key_ring" />
+    <item android:left="4dp" android:top="4dp" android:right="4dp" android:bottom="4dp">
+        <selector
+            android:enterFadeDuration="@integer/you_anim_focus"
+            android:exitFadeDuration="@integer/you_anim_focus">
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/you_border" />
+                    <corners android:radius="9dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/you_card_raised" />
+                    <corners android:radius="9dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Waiting for the file…" with the pulsing accent dot, as on the sign-in screen. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="5dp">
+
+    <FrameLayout
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginStart="-4dp"
+        android:layout_marginLeft="-4dp">
+
+        <View
+            android:id="@+id/you_dialog_halo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/you_signin_halo" />
+
+        <View
+            android:layout_width="7dp"
+            android:layout_height="7dp"
+            android:layout_gravity="center"
+            android:background="@drawable/you_dot_accent" />
+    </FrameLayout>
+
+    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+        android:id="@+id/you_dialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
+        android:textColor="@color/you_text_secondary"
+        android:textSize="11sp" />
+</LinearLayout>

@@ -19,6 +19,9 @@ import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
  * On-screen keyboard of Search.dc.html: twelve 36 dp keys a row, three rows of characters and a row
  * with digits, layout, space and the accent "Search" key. English QWERTY and Russian ЙЦУКЕН share
  * the grid, so switching layouts only relabels the keys and focus stays where it was.
+ *
+ * <p>The input screens (TextInput.dc.html, Password.dc.html) put it on a panel: its keys are a step
+ * lighter there, and a Shift key takes one key of the space bar.
  */
 public class SearchKeyboardView extends LinearLayout {
     public interface Listener {
@@ -52,9 +55,13 @@ public class SearchKeyboardView extends LinearLayout {
     private final YouText[][] mCharKeys = new YouText[3][];
     private YouText mModeKey;
     private YouText mLanguageKey;
+    private YouText mActionKey;
+    private ImageView mShiftKey;
     private Listener mListener;
+    private boolean mOnPanel;
     private boolean mRussian;
     private boolean mDigits;
+    private boolean mShift;
 
     public SearchKeyboardView(Context context) {
         this(context, null);
@@ -62,44 +69,63 @@ public class SearchKeyboardView extends LinearLayout {
 
     public SearchKeyboardView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        build();
+    }
+
+    /** @param onPanel the keyboard of the input screens, with Shift */
+    public SearchKeyboardView(Context context, boolean onPanel) {
+        super(context);
+        mOnPanel = onPanel;
+        build();
+    }
+
+    private void build() {
         setOrientation(VERTICAL);
         setClipChildren(false);
 
         mRussian = "ru".equals(getResources().getConfiguration().locale.getLanguage());
+        int letterKey = mOnPanel ? R.drawable.you_search_key_raised : R.drawable.you_search_key_normal;
+        int functionKey = mOnPanel ? R.drawable.you_search_key_raised_muted : R.drawable.you_search_key_muted;
 
         for (int row = 0; row < 3; row++) {
             LinearLayout keys = addRow();
             mCharKeys[row] = new YouText[ENGLISH[row].length];
 
             for (int col = 0; col < mCharKeys[row].length; col++) {
-                YouText key = createKey(keys, 1, R.drawable.you_search_key_normal);
+                YouText key = createKey(keys, 1, letterKey);
                 key.setOnClickListener(v -> onText(((YouText) v).getText().toString()));
                 mCharKeys[row][col] = key;
             }
 
             if (row == 1) {
-                addBackspace(keys);
+                addBackspace(keys, functionKey);
             }
         }
 
         LinearLayout bottom = addRow();
-        mModeKey = createFunctionKey(bottom, 2, R.drawable.you_search_key_muted, R.color.you_text_secondary);
+
+        if (mOnPanel) {
+            mShiftKey = addIconKey(bottom, functionKey, R.drawable.you_ic_shift, R.string.you_input_key_shift);
+            mShiftKey.setOnClickListener(v -> setShift(!mShift));
+        }
+
+        mModeKey = createFunctionKey(bottom, 2, functionKey, R.color.you_text_secondary);
         mModeKey.setOnClickListener(v -> {
             mDigits = !mDigits;
             relabel();
         });
-        mLanguageKey = createFunctionKey(bottom, 2, R.drawable.you_search_key_muted, R.color.you_text_secondary);
+        mLanguageKey = createFunctionKey(bottom, 2, functionKey, R.color.you_text_secondary);
         mLanguageKey.setOnClickListener(v -> {
             mRussian = !mRussian;
             mDigits = false;
             relabel();
         });
-        YouText space = createFunctionKey(bottom, 6, R.drawable.you_search_key_muted, R.color.you_text_secondary);
+        YouText space = createFunctionKey(bottom, mOnPanel ? 5 : 6, functionKey, R.color.you_text_secondary);
         space.setText(R.string.you_search_key_space);
         space.setOnClickListener(v -> onText(" "));
-        YouText search = createFunctionKey(bottom, 2, R.drawable.you_search_key_primary, R.color.you_on_accent);
-        search.setText(R.string.you_search_key_search);
-        search.setOnClickListener(v -> {
+        mActionKey = createFunctionKey(bottom, 2, R.drawable.you_search_key_primary, R.color.you_on_accent);
+        mActionKey.setText(R.string.you_search_key_search);
+        mActionKey.setOnClickListener(v -> {
             if (mListener != null) {
                 mListener.onSearch();
             }
@@ -117,13 +143,44 @@ public class SearchKeyboardView extends LinearLayout {
         return mCharKeys[0][0];
     }
 
+    /** The accent key: "Search" until something else is set. */
+    public View getActionKey() {
+        return mActionKey;
+    }
+
+    public void setActionLabel(CharSequence label) {
+        mActionKey.setText(label);
+    }
+
+    public void setRussian(boolean russian) {
+        mRussian = russian;
+        relabel();
+    }
+
+    public void showDigits() {
+        mDigits = true;
+        relabel();
+    }
+
+    /** Capital letters until the next letter is typed. */
+    public void setShift(boolean shift) {
+        mShift = shift && mShiftKey != null;
+        relabel();
+    }
+
     private void relabel() {
         String[][] layout = mDigits ? DIGITS : mRussian ? RUSSIAN : ENGLISH;
+        boolean capitals = mShift && !mDigits;
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < mCharKeys[row].length; col++) {
-                mCharKeys[row][col].setText(layout[row][col]);
+                String text = layout[row][col];
+                mCharKeys[row][col].setText(capitals ? text.toUpperCase(getResources().getConfiguration().locale) : text);
             }
+        }
+
+        if (mShiftKey != null) {
+            mShiftKey.setColorFilter(ContextCompat.getColor(getContext(), capitals ? R.color.you_accent : R.color.you_text_secondary));
         }
 
         // Each switch key names the layout it opens.
@@ -134,6 +191,10 @@ public class SearchKeyboardView extends LinearLayout {
     private void onText(String text) {
         if (mListener != null) {
             mListener.onText(text);
+        }
+
+        if (mShift) {
+            setShift(false);
         }
     }
 
@@ -166,21 +227,26 @@ public class SearchKeyboardView extends LinearLayout {
         return key;
     }
 
-    private void addBackspace(LinearLayout row) {
-        ImageView key = new ImageView(getContext());
-        key.setFocusable(true);
-        key.setBackgroundResource(R.drawable.you_search_key_muted);
-        key.setImageResource(R.drawable.you_ic_backspace);
-        key.setColorFilter(ContextCompat.getColor(getContext(), R.color.you_text_secondary));
-        int padding = dp(RING_DP + 10);
-        key.setPadding(padding, padding, padding, padding);
-        key.setContentDescription(getResources().getString(R.string.you_search_key_backspace));
+    private void addBackspace(LinearLayout row, int backgroundResId) {
+        ImageView key = addIconKey(row, backgroundResId, R.drawable.you_ic_backspace, R.string.you_search_key_backspace);
         key.setOnClickListener(v -> {
             if (mListener != null) {
                 mListener.onBackspace();
             }
         });
+    }
+
+    private ImageView addIconKey(LinearLayout row, int backgroundResId, int iconResId, int labelResId) {
+        ImageView key = new ImageView(getContext());
+        key.setFocusable(true);
+        key.setBackgroundResource(backgroundResId);
+        key.setImageResource(iconResId);
+        key.setColorFilter(ContextCompat.getColor(getContext(), R.color.you_text_secondary));
+        int padding = dp(RING_DP + 10);
+        key.setPadding(padding, padding, padding, padding);
+        key.setContentDescription(getResources().getString(labelResId));
         row.addView(key, keyParams(row, 1));
+        return key;
     }
 
     /** {@code span} keys wide with the gaps between them, plus the ring space; keys overlap by their ring space. */

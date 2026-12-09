@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ShareQr.dc.html: a link as a QR code for the phone, over the dimmed screen it was opened from. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_system_qr"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#CC0D0E10">
+
+    <LinearLayout
+        android:layout_width="580dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/you_system_dialog"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:elevation="20dp"
+        android:orientation="horizontal"
+        android:padding="28dp">
+
+        <FrameLayout
+            android:layout_width="232dp"
+            android:layout_height="232dp"
+            android:background="@drawable/you_signin_qr"
+            android:padding="16dp">
+
+            <com.liskovsoft.smartyoutubetv2.tv.ui.signin.QrCodeView
+                android:id="@+id/you_system_qr_code"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="232dp"
+            android:layout_marginStart="30dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <!-- line-height 1.1 (Unbounded's own is 1.24) -->
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-1.5dp"
+                android:letterSpacing="-0.03"
+                android:lineSpacingMultiplier="0.887"
+                android:text="@string/you_qr_title"
+                android:textColor="@color/you_text"
+                android:textSize="22sp"
+                app:youFont="displayMedium" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_system_qr_lead"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:lineSpacingMultiplier="1.06"
+                android:textColor="@color/you_text_secondary"
+                android:textSize="12sp" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/you_system_qr_video"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/you_system_qr_thumb"
+                    android:layout_width="88dp"
+                    android:layout_height="49.5dp"
+                    android:background="@color/you_card_focused"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        android:id="@+id/you_system_qr_video_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textColor="@color/you_text"
+                        android:textSize="11sp"
+                        app:youFont="bodyBold" />
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        android:id="@+id/you_system_qr_video_author"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:maxLines="1"
+                        android:textColor="@color/you_text_caption"
+                        android:textSize="9sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- The button is 5 dp larger than its pill on every side -->
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_system_qr_done"
+                style="@style/you_onboarding_button_primary"
+                android:layout_marginStart="-5dp"
+                android:layout_marginBottom="-5dp"
+                android:paddingStart="27dp"
+                android:paddingEnd="27dp"
+                android:text="@string/you_input_done" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

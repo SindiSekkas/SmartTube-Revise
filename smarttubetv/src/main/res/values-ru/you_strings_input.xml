@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_input_key_shift">Заглавные буквы</string>
+    <string name="you_input_done">Готово</string>
+    <string name="you_input_cancel_hint">Назад — отмена</string>
+    <string name="you_input_empty">Сначала введите текст</string>
+
+    <string name="you_password_title">Пароль</string>
+    <string name="you_password_show">Показать</string>
+    <string name="you_password_hide">Скрыть</string>
+    <string name="you_password_wrong">Пароль не подошёл, попробуйте ещё раз</string>
+
+    <string name="you_pairing_title">Привяжите\nтелефон</string>
+    <string name="you_pairing_lead">Выбирайте видео на телефоне, а смотрите на телевизоре.</string>
+    <string name="you_pairing_step_open">Откройте приложение YouTube на телефоне</string>
+    <string name="you_pairing_step_settings">Зайдите в «Настройки» → «Смотреть на ТВ»</string>
+    <string name="you_pairing_step_code">Введите код с экрана</string>
+    <string name="you_pairing_code">Код для телефона</string>
+    <string name="you_pairing_gboard">Код набирайте клавиатурой Gboard: с другими он не срабатывает.</string>
+    <string name="you_pairing_error">Не удалось получить код</string>
+
+    <string name="you_qr_title">Наведите камеру</string>
+    <string name="you_qr_video_at">Видео откроется на телефоне с %s</string>
+    <string name="you_qr_video">Видео откроется на телефоне</string>
+    <string name="you_qr_link">Откроется на телефоне: %s</string>
+
+    <string name="you_proxy_title">Прокси</string>
+    <string name="you_proxy_lead">Работает только внутри этого приложения.</string>
+    <string name="you_proxy_use">Использовать прокси</string>
+    <string name="you_proxy_need_address">Сначала укажите адрес и порт</string>
+    <string name="you_proxy_address">Адрес</string>
+    <string name="you_proxy_port">Порт</string>
+    <string name="you_proxy_login">Логин</string>
+    <string name="you_proxy_password">Пароль</string>
+    <string name="you_proxy_not_set">Не задан</string>
+    <string name="you_proxy_check">Проверить соединение</string>
+    <string name="you_proxy_checking">Проверяем…</string>
+    <string name="you_proxy_works">Работает</string>
+    <string name="you_proxy_fails">Не работает</string>
+
+    <string name="you_files_title">Импорт подписок</string>
+    <string name="you_files_lead">Выберите файл из GrayJay, PocketTube или NewPipe.</string>
+    <string name="you_files_from_phone">С телефона</string>
+    <string name="you_files_from_tv">С телевизора</string>
+    <string name="you_files_storage">Память</string>
+    <string name="you_files_empty">Здесь нет файлов</string>
+    <string name="you_files_back_hint">Назад — в папку выше</string>
+    <string name="you_files_scan">Наведите камеру телефона</string>
+    <string name="you_files_or_open">или откройте %s</string>
+    <string name="you_files_same_wifi">Телефон должен быть в той же сети Wi‑Fi, что и телевизор.</string>
+    <string name="you_files_no_network">Телевизор не подключён к сети</string>
+    <string name="you_files_waiting">Ждём файл…</string>
+    <string name="you_files_importing">Импортируем…</string>
+
+    <string name="you_upload_lead">Выберите файл, и он уйдёт на телевизор.</string>
+    <string name="you_upload_choose">Выбрать файл</string>
+    <string name="you_upload_other">Другой</string>
+    <string name="you_upload_send">Отправить на телевизор</string>
+    <string name="you_upload_sent">Готово, смотрите на телевизор.</string>
+    <string name="you_upload_failed">Не получилось отправить, попробуйте ещё раз.</string>
+    <string name="you_upload_kb">КБ</string>
+    <string name="you_upload_mb">МБ</string>
+</resources>

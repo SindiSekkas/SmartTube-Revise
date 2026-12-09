@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pairing.dc.html: how to link a phone on the left, the code for the YouTube app on the card. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_pairing_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/you_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="horizontal"
+    android:paddingStart="56dp"
+    android:paddingTop="36dp"
+    android:paddingEnd="56dp"
+    android:paddingBottom="36dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:orientation="vertical">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_pairing_wordmark"
+            style="@style/you_onboarding_wordmark" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            style="@style/you_onboarding_display"
+            android:layout_marginTop="-4.8dp"
+            android:text="@string/you_pairing_title" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            style="@style/you_onboarding_lead"
+            android:layout_marginTop="17.2dp"
+            android:text="@string/you_pairing_lead" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                style="@style/you_onboarding_number"
+                android:text="1" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/you_pairing_step_open"
+                android:textColor="@color/you_text"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                style="@style/you_onboarding_number"
+                android:text="2" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/you_pairing_step_settings"
+                android:textColor="@color/you_text"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                style="@style/you_onboarding_number"
+                android:text="3" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/you_pairing_step_code"
+                android:textColor="@color/you_text"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- The button is 5 dp larger than its pill, so it starts 5 dp left of the content edge -->
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_pairing_done"
+            style="@style/you_onboarding_button_primary"
+            android:layout_marginStart="-5dp"
+            android:layout_marginBottom="-5dp"
+            android:paddingStart="27dp"
+            android:paddingEnd="27dp"
+            android:text="@string/you_input_done" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="360dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="60dp"
+        android:background="@drawable/you_onboarding_card"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_pairing_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/you_pairing_code"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="12sp"
+            app:youFont="bodySemibold" />
+
+        <!-- 12 digits in four groups of three, two groups a line -->
+        <GridLayout
+            android:id="@+id/you_pairing_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:columnCount="2"
+            android:useDefaultMargins="false" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_pairing_note"
+            android:layout_width="240dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.06"
+            android:text="@string/you_pairing_gboard"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="11sp" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_pairing_error"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/you_pairing_error"
+            android:textColor="@color/you_text"
+            android:textSize="17sp"
+            android:visibility="gone"
+            app:youFont="displayMedium" />
+    </LinearLayout>
+</LinearLayout>

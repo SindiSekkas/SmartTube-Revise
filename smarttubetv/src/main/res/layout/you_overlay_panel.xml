@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A side panel of its own window over the screen it opens from (Proxy.dc.html, FilePicker.dc.html). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/you_overlay_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#990D0E10">
+
+    <include layout="@layout/you_dialog_panel" />
+</FrameLayout>

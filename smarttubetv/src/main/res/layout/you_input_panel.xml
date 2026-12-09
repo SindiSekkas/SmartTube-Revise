@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TextInput.dc.html: a line of text on a panel over the dimmed screen. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/you_input_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#CC0D0E10">
+
+    <LinearLayout
+        android:layout_width="544dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/you_system_dialog"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:elevation="20dp"
+        android:orientation="vertical"
+        android:paddingLeft="28dp"
+        android:paddingTop="26dp"
+        android:paddingRight="28dp"
+        android:paddingBottom="20dp">
+
+        <!-- line-height 1.05 (Unbounded's own is 1.24) -->
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_input_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-2.3dp"
+            android:layout_marginBottom="-2.3dp"
+            android:letterSpacing="-0.03"
+            android:lineSpacingMultiplier="0.847"
+            android:textColor="@color/you_text"
+            android:textSize="24sp"
+            app:youFont="displayMedium" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:id="@+id/you_input_note"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:lineSpacingMultiplier="1.06"
+            android:textColor="@color/you_text_secondary"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="11dp" />
+
+        <include layout="@layout/you_input_field" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/you_input_cancel_hint"
+            android:textColor="@color/you_text_caption"
+            android:textSize="9sp" />
+    </LinearLayout>
+</FrameLayout>

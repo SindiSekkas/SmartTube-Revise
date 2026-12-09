@@ -6,8 +6,10 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.os.Environment;
 import android.text.TextUtils;
 
+import androidx.core.content.ContextCompat;
 import androidx.annotation.NonNull;
 
 import com.liskovsoft.mediaserviceinterfaces.MediaItemService;
@@ -31,6 +33,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.PlaybackPresenter;
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.WebBrowserPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.VideoMenuPresenter.VideoMenuCallback;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.providers.channelgroup.ChannelGroupServiceWrapper;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
@@ -56,9 +59,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import arte.programar.materialfile.MaterialFilePicker;
-import arte.programar.materialfile.ui.FilePickerActivity;
-import arte.programar.materialfile.utils.FileUtils;
 import io.reactivex.Observable;
 import io.reactivex.disposables.Disposable;
 
@@ -83,7 +83,6 @@ public class AppDialogUtil {
     private static final int SUBTITLE_STYLES_ID = 45;
     private static final int SUBTITLE_SIZE_ID = 46;
     private static final int SUBTITLE_POSITION_ID = 47;
-    private static final int FILE_PICKER_REQUEST_CODE = 205;
 
     /**
      * Adds share link items to existing dialog.
@@ -166,8 +165,8 @@ public class AppDialogUtil {
                 UiOptionItem.from(context.getString(R.string.share_qr_link), optionItem -> {
                     dialogPresenter.closeDialog(); // pause bg video
                     if (video.videoId != null) {
-                        Utils.openLink(context, Utils.toQrCodeLink(
-                                Utils.convertToFullVideoUrl(video.videoId, positionSec == -1 ? Utils.toSec(video.getPositionMs()) : positionSec).toString()));
+                        WebBrowserPresenter.instance(context).loadUrl(
+                                Utils.convertToFullVideoUrl(video.videoId, positionSec == -1 ? Utils.toSec(video.getPositionMs()) : positionSec).toString(), video);
                     }
                 }));
     }
@@ -943,60 +942,31 @@ public class AppDialogUtil {
     }
 
     public static OptionItem createSubscriptionsBackupButton(Context context) {
-        AppDialogPresenter dialogPresenter = AppDialogPresenter.instance(context);
-        List<OptionItem> options = new ArrayList<>();
-
         // Import from the file
         String filePickerTitle = context.getString(R.string.import_subscriptions_group) + " (GrayJay/PocketTube/NewPipe)";
-        OptionItem item = UiOptionItem.from(filePickerTitle, optionItem -> {
-            dialogPresenter.closeDialog();
 
-            MotherActivity activity = getMotherActivity(context);
+        return UiOptionItem.from(filePickerTitle, optionItem -> {
+            // The panel opens over the screen under the settings: asking for storage access would close the settings under it.
+            AppDialogPresenter.instance(context).closeDialog();
 
-            if (PermissionHelpers.hasStoragePermissions(activity)) {
-                runFilePicker(activity, filePickerTitle);
-            } else {
-                activity.addOnPermissions((requestCode, permissions, grantResults) -> {
-                    if (requestCode == PermissionHelpers.REQUEST_EXTERNAL_STORAGE) {
-                        if (grantResults.length >= 1 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                            runFilePicker(activity, filePickerTitle);
-                        }
-                    }
-                });
-                PermissionHelpers.verifyStoragePermissions(activity);
-            }
+            ChannelGroupServiceWrapper service = ChannelGroupServiceWrapper.instance(context);
+            AppScreens.sScreens.pickFile(context, storageRoot(context), file ->
+                    RxHelper.execute(service.importGroupsObserve(file), result -> pinGroups(context, result),
+                            error -> MessageHelpers.showLongMessage(context, error.getMessage())));
         });
-
-        return item;
     }
 
-    private static void runFilePicker(Activity activity, String title) {
-        File filesDir = FileUtils.getFile(activity, null);
+    /** The top of the shared storage: the folder above the app's own "Android/data" one. */
+    private static File storageRoot(Context context) {
+        File files = ContextCompat.getExternalFilesDirs(context, null)[0];
 
-        if (filesDir == null) {
-            Log.e(TAG, "Storage device is unavailable");
-            return;
+        if (files == null) {
+            return Environment.getExternalStorageDirectory();
         }
 
-        new MaterialFilePicker()
-                .withActivity(activity)
-                .withTitle(title)
-                .withRootPath(filesDir.getAbsolutePath())
-                .start(FILE_PICKER_REQUEST_CODE);
-    }
-
-    @NonNull
-    private static MotherActivity getMotherActivity(Context context) {
-        ChannelGroupServiceWrapper mService = ChannelGroupServiceWrapper.instance(context);
-        MotherActivity activity = (MotherActivity) context;
-        activity.addOnResult((requestCode, resultCode, data) -> {
-            if (FILE_PICKER_REQUEST_CODE == requestCode && resultCode == Activity.RESULT_OK) {
-                String filePath = data.getStringExtra(FilePickerActivity.RESULT_FILE_PATH);
-                RxHelper.execute(mService.importGroupsObserve(new File(filePath)), result -> pinGroups(context, result),
-                        error -> MessageHelpers.showLongMessage(context, error.getMessage()));
-            }
-        });
-        return activity;
+        String path = files.getPath();
+        int data = path.indexOf("/Android/data");
+        return data > 0 ? new File(path.substring(0, data)) : files;
     }
 
     private static void pinGroups(Context context, @NonNull List<ItemGroup> newGroups) {

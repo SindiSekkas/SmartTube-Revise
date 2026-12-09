@@ -39,6 +39,8 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.playback.PlaybackActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.search.tags.SearchTagsActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.signin.SignInActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.webbrowser.WebBrowserActivity;
+import com.liskovsoft.smartyoutubetv2.common.utils.AppScreens;
+import com.liskovsoft.smartyoutubetv2.tv.you.system.YouScreens;
 import com.liskovsoft.smartyoutubetv2.tv.you.onboarding.OnboardingActivity;
 import com.liskovsoft.smartyoutubetv2.tv.you.system.OfflineActivity;
 import com.liskovsoft.smartyoutubetv2.tv.you.system.UpdateActivity;
@@ -96,6 +98,14 @@ public class MainApplication extends MultiDexApplication implements Configuratio
         YouFonts.preload(this);
         useEnglishUntilChosen();
         setupViewManager();
+        setupScreens();
+    }
+
+    /** The input, proxy and file screens, which the presenters of the common module open. */
+    private void setupScreens() {
+        YouScreens screens = new YouScreens();
+        registerActivityLifecycleCallbacks(screens);
+        AppScreens.sScreens = screens;
     }
 
     /**
@@ -139,8 +149,8 @@ public class MainApplication extends MultiDexApplication implements Configuratio
         viewManager.register(AddDeviceView.class, AddDeviceActivity.class, BrowseActivity.class);
         viewManager.register(ChannelView.class, ChannelActivity.class, BrowseActivity.class);
         viewManager.register(ChannelUploadsView.class, ChannelUploadsActivity.class, BrowseActivity.class);
-        viewManager.register(WebBrowserView.class, WebBrowserActivity.class, BrowseActivity.class);
         // Overlays: they close back to whatever screen is under them
+        viewManager.register(WebBrowserView.class, WebBrowserActivity.class);
         viewManager.register(OfflineView.class, OfflineActivity.class);
         viewManager.register(AppUpdateView.class, UpdateActivity.class);
     }

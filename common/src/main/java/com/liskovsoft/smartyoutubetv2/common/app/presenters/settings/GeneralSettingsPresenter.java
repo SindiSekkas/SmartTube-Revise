@@ -28,7 +28,7 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.SearchData;
 import com.liskovsoft.smartyoutubetv2.common.proxy.ProxyManager;
-import com.liskovsoft.smartyoutubetv2.common.proxy.WebProxyDialog;
+import com.liskovsoft.smartyoutubetv2.common.utils.AppScreens;
 import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
 import com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
@@ -659,23 +659,9 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
     }
 
     private void appendProxyManager(AppDialogPresenter settingsPresenter) {
-        ProxyManager proxyManager = new ProxyManager(getContext());
-
-        if (proxyManager.isProxySupported()) {
-            settingsPresenter.appendSingleSwitch(UiOptionItem.from(getContext().getString(R.string.enable_web_proxy),
-                    option -> {
-                        // Proxy with authentication supported only by OkHttp
-                        mPlayerTweaksData.setPlayerDataSource(
-                                option.isSelected() ? PlayerTweaksData.PLAYER_DATA_SOURCE_OKHTTP : Utils.getFasterDataSource());
-                        mGeneralData.setProxyEnabled(option.isSelected());
-                        new WebProxyDialog(getContext()).enable(option.isSelected());
-                        if (option.isSelected()) {
-                            settingsPresenter.closeDialog();
-                        }
-
-                        OkHttpManager.unhold();
-                    },
-                    mGeneralData.isProxyEnabled()));
+        if (new ProxyManager(getContext()).isProxySupported()) {
+            settingsPresenter.appendSingleButton(UiOptionItem.from(getContext().getString(R.string.proxy_settings_title),
+                    option -> AppScreens.sScreens.proxy(getContext())));
         }
     }
 

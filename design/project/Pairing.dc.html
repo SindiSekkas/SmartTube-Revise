@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Привязка телефона</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0D0E10}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 72px 112px; overflow: hidden; background: #0D0E10; color: #F2F2EE; font-family: Manrope, system-ui, sans-serif; display: flex; gap: 120px">
+
+  <section style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; line-height: 1">you<span style="color: {{accent}}">.</span></div>
+    <div style="display: flex; flex-direction: column; gap: 44px">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 96px; line-height: 1.04; letter-spacing: -0.035em">Привяжите<br>телефон</h1>
+      <p style="margin: 0; max-width: 780px; font-size: 30px; line-height: 1.45; color: #A3A7AE">Выбирайте видео на телефоне, а смотрите на телевизоре.</p>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+        <li style="display: flex; align-items: center; gap: 24px; font-size: 28px"><b style="width: 56px; height: 56px; flex: none; box-sizing: border-box; border-radius: 28px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500">1</b>Откройте приложение YouTube на телефоне</li>
+        <li style="display: flex; align-items: center; gap: 24px; font-size: 28px"><b style="width: 56px; height: 56px; flex: none; box-sizing: border-box; border-radius: 28px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500">2</b>Зайдите в «Настройки» → «Смотреть на ТВ»</li>
+        <li style="display: flex; align-items: center; gap: 24px; font-size: 28px"><b style="width: 56px; height: 56px; flex: none; box-sizing: border-box; border-radius: 28px; border: 2px solid #2A2D33; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 500">3</b>Введите код с экрана</li>
+      </ol>
+    </div>
+    <div style="display: flex; align-items: center">
+      <button type="button" style="height: 80px; padding: 0 44px; border: 0; border-radius: 40px; background: {{accent}}; color: #0D0E10; font-family: Manrope, sans-serif; font-size: 24px; font-weight: 800; outline: 4px solid {{accent}}; outline-offset: 6px">Готово</button>
+    </div>
+  </section>
+
+  <section aria-label="Код для телефона" style="width: 720px; flex: none; box-sizing: border-box; padding: 64px; border-radius: 48px; background: #17191C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px">
+    <span style="font-size: 24px; font-weight: 600; color: #A3A7AE">Код для телефона</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 28px">
+      <sc-for list="{{code}}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; gap: 10px">
+          <sc-for list="{{g.chars}}" as="ch" hint-placeholder-count="3">
+            <span style="width: 84px; height: 112px; border-radius: 24px; background: #202328; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 50px; font-weight: 500">{{ch}}</span>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 0; max-width: 480px; font-size: 22px; line-height: 1.45; color: #A3A7AE; text-align: center">Код набирайте клавиатурой Gboard: с другими он не срабатывает.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF5A45","options":["#FF5A45","#FF2D55","#D7FF3F","#FFB547"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#FF5A45';
+    const code = ['836', '172', '621', '048'].map((g) => ({ chars: g.split('') }));
+    return { accent, code };
+  }
+}
+</script>
+</body>
+</html>

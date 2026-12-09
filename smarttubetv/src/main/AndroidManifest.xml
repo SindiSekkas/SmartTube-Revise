@@ -217,14 +217,16 @@
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.adddevice.AddDeviceActivity"
                   android:launchMode="singleInstance"
                   android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
-                  android:screenOrientation="unspecified"
-                  android:theme="@style/App.Theme.Leanback.GuidedStep"/>
+                  android:screenOrientation="unspecified"/>
 
+        <!-- A link as a QR code over the screen it was opened from. screenOrientation must stay unspecified (crash on Android 8) -->
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.webbrowser.WebBrowserActivity"
             android:launchMode="singleInstance"
+            android:excludeFromRecents="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
-            android:screenOrientation="unspecified"/>
+            android:screenOrientation="unspecified"
+            android:theme="@style/you_system_overlay_theme"/>
 
         <!-- BEGIN "you": first run and system screens -->
 
