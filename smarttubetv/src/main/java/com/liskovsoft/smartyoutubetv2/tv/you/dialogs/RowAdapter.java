@@ -18,6 +18,7 @@ import java.util.List;
 public final class RowAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     /** Room for the focus ring that every row view keeps around its shape, dp. */
     private static final int RING_ROOM = 5;
+    private static final int MAX_RECYCLED = 20;
     private final List<Row> mRows = new ArrayList<>();
 
     /** Sets the adapter on the grid and keeps the gaps of its rows. */
@@ -87,6 +88,12 @@ public final class RowAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int layout) {
+        if (parent instanceof RecyclerView) {
+            // A list keeps 5 views of a kind by default, and a settings section has up to 20 rows of
+            // one kind: the rest would be inflated again on every section, slow on a weak TV.
+            ((RecyclerView) parent).getRecycledViewPool().setMaxRecycledViews(layout, MAX_RECYCLED);
+        }
+
         View view = LayoutInflater.from(parent.getContext()).inflate(layout, parent, false);
         return new RecyclerView.ViewHolder(view) {
         };

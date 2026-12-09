@@ -4,12 +4,15 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 
 import com.liskovsoft.mediaserviceinterfaces.ServiceManager;
+import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
 import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.sharedutils.rx.RxHelper;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AccountSelectionPresenter;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 
 import io.reactivex.disposables.Disposable;
+
+import java.util.List;
 
 public class YTSignInPresenter extends SignInPresenter {
     private static final String TAG = YTSignInPresenter.class.getSimpleName();
@@ -79,7 +82,12 @@ public class YTSignInPresenter extends SignInPresenter {
                                 getView().close();
                             }
 
-                            AccountSelectionPresenter.instance(getContext()).show(true);
+                            // The service selects the account itself; there's only a choice to make when the
+                            // sign-in brought several (a brand account, or one more Google account).
+                            List<Account> accounts = mService.getSignInService().getAccounts();
+                            if (accounts != null && accounts.size() > 1) {
+                                AccountSelectionPresenter.instance(getContext()).show(true);
+                            }
                         }
                  );
     }

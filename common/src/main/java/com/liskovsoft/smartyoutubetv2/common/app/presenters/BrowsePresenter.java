@@ -151,12 +151,39 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         }
 
         // Signed out, YouTube may send a Home feed after something was watched: ask again on each return here.
+        if (mIsHomeSignedOut) {
+            Utils.testUrl("https://www.youtube.com", this::refreshIfHomeHasFeed);
+            return;
+        }
+
         boolean isStale = mLastUpdateTimeMs != -1 && System.currentTimeMillis() - mLastUpdateTimeMs >= 3 * 60 * 60 * 1_000;
-        if (!mIsHomeSignedOut && !isStale) {
+        if (!isStale) {
             return;
         }
 
         Utils.testUrl("https://www.youtube.com", () -> refresh(false));
+    }
+
+    /**
+     * Asks for Home without touching the screen: a refresh would first clear "sign in or search" and take
+     * the focus off it, only to show it again. Home is reloaded only if it has a feed now.
+     */
+    private void refreshIfHomeHasFeed() {
+        Observable<List<MediaGroup>> home = mRowMapping.get(MediaGroup.TYPE_HOME);
+
+        if (home == null || !mIsHomeSignedOut) {
+            return;
+        }
+
+        mActions.add(home.subscribe(
+                mediaGroups -> {
+                    filterHomeIfNeeded(mediaGroups);
+
+                    if (Helpers.containsIf(mediaGroups, group -> !group.isEmpty())) {
+                        refresh(false);
+                    }
+                },
+                error -> Log.e(TAG, "Home check error: %s", error.getMessage())));
     }
 
     private void saveSelectedItems() {

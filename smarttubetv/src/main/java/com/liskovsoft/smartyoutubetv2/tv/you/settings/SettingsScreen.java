@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.you.settings;
 
 import android.content.Context;
+import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import androidx.leanback.widget.VerticalGridView;
 
 import com.liskovsoft.sharedutils.helpers.AppInfoHelpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.SettingsItem;
+import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.Row;
 import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.RowAdapter;
@@ -18,7 +20,6 @@ import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -41,6 +42,10 @@ public final class SettingsScreen {
     private final Listener mListener;
     private int mOpenSection = -1;
     private final Runnable mOpen = this::openSection;
+    /** When the last section finished opening, uptime ms. */
+    private long mOpenedAt;
+    private final int mContentFocusability;
+    private boolean mIsClosed;
 
     public interface Listener {
         void onSectionOpened(SettingsItem item);
@@ -49,6 +54,8 @@ public final class SettingsScreen {
     public SettingsScreen(Context context, ViewGroup parent, List<SettingsItem> items, Listener listener) {
         mItems = items;
         mListener = listener;
+        // The Player section lists every language; have that list ready before the section opens.
+        AppDialogUtil.preloadLanguages();
         mView = (ViewGroup) LayoutInflater.from(context).inflate(R.layout.you_settings_screen, parent, false);
         mTitle = mView.findViewById(R.id.you_settings_title);
         mSections = mView.findViewById(R.id.you_settings_nav);
@@ -68,6 +75,19 @@ public final class SettingsScreen {
         mSectionsAdapter.attach(mSections);
         mSectionsAdapter.setRows(sections);
         mContentAdapter.attach(mContent);
+        mContentFocusability = mContent.getDescendantFocusability();
+
+        // Gone without closing (another screen took the dialog's place): same as closed.
+        mView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View view) {
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View view) {
+                close();
+            }
+        });
 
         // Selection is reported during layout, when the lists can't be changed yet.
         mSections.setOnChildSelectedListener((grid, view, position, id) -> mView.post(() -> onSectionSelected(position)));
@@ -77,10 +97,12 @@ public final class SettingsScreen {
         return mView;
     }
 
-    /** Puts the open section's options on the right. */
+    /** Puts the open section's title and options on the right in place of the previous ones, at once. */
     public void showContent(List<Row> rows) {
+        mTitle.setText(mItems.get(mOpenSection).title);
         mContentAdapter.setRows(rows);
         mContent.setSelectedPosition(0);
+        mContent.setDescendantFocusability(mContentFocusability);
     }
 
     public void refresh() {
@@ -100,19 +122,55 @@ public final class SettingsScreen {
             return;
         }
 
-        boolean isFirst = mOpenSection < 0;
         mOpenSection = position;
         mSectionsAdapter.refresh();
-        mTitle.setText(mItems.get(position).title);
-        // The previous section's options go at once, so they can't be pressed by mistake.
-        mContentAdapter.setRows(Collections.emptyList());
+        // The previous section's options stay until the next ones replace them, as in any TV app,
+        // but take no focus meanwhile, so they can't be pressed by mistake.
+        mContent.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
 
+        // One step opens the section at once. While the remote keeps moving (the step comes right
+        // after the last section opened), only the section the focus stops at is built: a weak TV
+        // takes a while over each, and building every one passed would hold the focus back.
         mView.removeCallbacks(mOpen);
-        mView.postDelayed(mOpen, isFirst ? 0 : SECTION_DELAY_MS);
+        if (SystemClock.uptimeMillis() - mOpenedAt > SECTION_DELAY_MS) {
+            openSection();
+        } else {
+            mView.postDelayed(mOpen, SECTION_DELAY_MS);
+        }
+    }
+
+    /**
+     * Opens the first section right away, before the screen is drawn. Waiting for the section list
+     * to report its selection took two more passes, and a weak TV drew the screen in between with
+     * nothing on the right.
+     */
+    public void openFirstSection() {
+        if (mItems.isEmpty() || mOpenSection >= 0) {
+            return;
+        }
+
+        mOpenSection = 0;
+        mSectionsAdapter.refresh();
+        openSection();
+    }
+
+    /**
+     * The screen starts closing. It stays on screen while its window fades out, and a section opened
+     * meanwhile (one waiting for the remote to stop, or a step not handled yet) would come back as a
+     * panel over the screen below, so none opens any more.
+     */
+    public void close() {
+        mIsClosed = true;
+        mView.removeCallbacks(mOpen);
     }
 
     private void openSection() {
+        if (mIsClosed) {
+            return;
+        }
+
         mListener.onSectionOpened(mItems.get(mOpenSection));
+        mOpenedAt = SystemClock.uptimeMillis();
     }
 
     private final class SectionRow extends Row {

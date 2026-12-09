@@ -27,7 +27,8 @@ import java.util.List;
 /**
  * Logo, section tabs, search, account and clock (Main.dc.html header).
  * Moving focus across the tabs opens the section after a short pause, so the feed doesn't
- * reload for every tab the remote walks past.
+ * reload for every tab the remote walks past. The fill follows the focus at once, and goes back
+ * to the open section if the focus leaves the tabs before the pause is over.
  */
 public class TopBarView extends LinearLayout {
     private static final long SELECT_DELAY_MS = 350;
@@ -44,8 +45,14 @@ public class TopBarView extends LinearLayout {
     private LinearLayout mTabs;
     private YouText mAccount;
     private Listener mListener;
+    /** The tab of the open section. */
     private int mSelected = -1;
+    /** The tab drawn as open: the focused one at once, while its section opens after the pause. */
+    private int mHighlighted = -1;
+    private int mPendingIndex = -1;
     private Runnable mPendingSelect;
+    /** The account shown, "" when signed out. */
+    private String mAccountName;
 
     public TopBarView(Context context) {
         super(context);
@@ -99,7 +106,10 @@ public class TopBarView extends LinearLayout {
             mTabs.addView(createTab(titles.get(i), i));
         }
 
+        // The tabs were rebuilt: a pending index points at the old ones.
+        cancelSelect();
         mSelected = -1;
+        mHighlighted = -1;
         setSelectedTab(selected);
     }
 
@@ -115,29 +125,36 @@ public class TopBarView extends LinearLayout {
         return index >= 0 && index < mTabs.getChildCount() ? mTabs.getChildAt(index) : null;
     }
 
+    /** Marks the tab of the open section. */
     public void setSelectedTab(int index) {
-        if (index == mSelected) {
+        mSelected = index;
+        highlight(index);
+    }
+
+    private void highlight(int index) {
+        if (index == mHighlighted) {
             return;
         }
 
+        // Only the fill and the text colour mark the open tab, so no tab changes its width and the bar stays put.
         for (int i = 0; i < mTabs.getChildCount(); i++) {
-            YouText tab = (YouText) mTabs.getChildAt(i);
-            boolean selected = i == index;
-            tab.setSelected(selected);
-            tab.setFace(selected ? YouFonts.BODY_BOLD : YouFonts.BODY_SEMIBOLD);
-            // The open tab carries the accent dot and is 2 dp wider on the right (Main.dc.html).
-            int ring = YouViews.dp(getContext(), 5);
-            tab.setPadding(ring + YouViews.dp(getContext(), 11), 0,
-                    ring + YouViews.dp(getContext(), selected ? 13 : 11), 0);
-            tab.setCompoundDrawablesWithIntrinsicBounds(
-                    selected ? ContextCompat.getDrawable(getContext(), R.drawable.you_dot_accent) : null, null, null, null);
+            mTabs.getChildAt(i).setSelected(i == index);
         }
 
-        mSelected = index;
+        mHighlighted = index;
     }
 
     /** Shows the first letter of the signed-in account, or a person icon when signed out. */
     public void setAccount(CharSequence name) {
+        String account = TextUtils.isEmpty(name) ? "" : name.toString();
+
+        // Called on every return to the screen: a new background would restart the focus ring's fade.
+        if (account.equals(mAccountName)) {
+            return;
+        }
+
+        mAccountName = account;
+
         if (TextUtils.isEmpty(name)) {
             Drawable icon = ContextCompat.getDrawable(getContext(), R.drawable.you_ic_user).mutate();
             icon.setColorFilter(ContextCompat.getColor(getContext(), R.color.you_text), PorterDuff.Mode.SRC_IN);
@@ -163,13 +180,13 @@ public class TopBarView extends LinearLayout {
 
         LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
         if (index > 0) {
-            // 4 dp between the visible pills; each tab carries 5 dp of ring space on both sides.
-            lp.leftMargin = -YouViews.dp(getContext(), 6);
+            // 12 dp between the visible pills. Each tab's focus ring stands 5 dp out of its pill, so
+            // two rings never meet, even while one fades out and the next fades in.
+            lp.leftMargin = YouViews.dp(getContext(), 2);
         }
         tab.setLayoutParams(lp);
         tab.setGravity(Gravity.CENTER_VERTICAL);
         tab.setPadding(padH, 0, padH, 0);
-        tab.setCompoundDrawablePadding(YouViews.dp(getContext(), 6));
         tab.setText(title);
         tab.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.you_text_body));
         tab.setTextColor(ContextCompat.getColorStateList(getContext(), R.color.you_tab_text));
@@ -179,7 +196,11 @@ public class TopBarView extends LinearLayout {
 
         tab.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
+                highlight(index);
                 scheduleSelect(index);
+            } else {
+                // Checked once the focus has landed, on another tab or outside them.
+                post(this::dropSelectIfTabsLeft);
             }
         });
         tab.setOnClickListener(v -> select(index));
@@ -187,18 +208,37 @@ public class TopBarView extends LinearLayout {
     }
 
     private void scheduleSelect(int index) {
-        if (mPendingSelect != null) {
-            mHandler.removeCallbacks(mPendingSelect);
-        }
+        cancelSelect();
+        mPendingIndex = index;
         mPendingSelect = () -> select(index);
         mHandler.postDelayed(mPendingSelect, SELECT_DELAY_MS);
     }
 
-    private void select(int index) {
+    private void cancelSelect() {
         if (mPendingSelect != null) {
             mHandler.removeCallbacks(mPendingSelect);
             mPendingSelect = null;
         }
+        mPendingIndex = -1;
+    }
+
+    /**
+     * The focus left the tabs before the pause was over (down into the feed, to search or "More"):
+     * the open section stays, so nothing changes under the focus, and the fill goes back to it.
+     */
+    private void dropSelectIfTabsLeft() {
+        View focused = mTabs.getFocusedChild();
+
+        if (focused != null && mTabs.indexOfChild(focused) == mPendingIndex) {
+            return;
+        }
+
+        cancelSelect();
+        highlight(mSelected);
+    }
+
+    private void select(int index) {
+        cancelSelect();
         boolean changed = index != mSelected;
         setSelectedTab(index);
         if (changed && mListener != null) {

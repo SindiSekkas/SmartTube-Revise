@@ -28,6 +28,7 @@ import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.PanelFactory;
 import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.SegmentedControl;
 import com.liskovsoft.smartyoutubetv2.tv.you.settings.SettingsLauncher;
 import com.liskovsoft.smartyoutubetv2.tv.you.settings.SettingsScreen;
+import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouMotion;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -243,6 +244,10 @@ public class AppDialogFragment extends Fragment implements AppDialogView, Option
     }
 
     public void onFinish() {
+        if (mSettings != null) {
+            mSettings.close();
+        }
+
         mPresenter.onFinish();
     }
 
@@ -304,6 +309,10 @@ public class AppDialogFragment extends Fragment implements AppDialogView, Option
             List<SettingsItem> items = AppDataSourceManager.instance().getSettingItems(getActivity());
             mSettings = new SettingsScreen(getActivity(), mRoot, items, this::openSettingsSection);
             mRoot.addView(mSettings.getView(), 0);
+            mSettings.openFirstSection();
+            // The window fades out when it closes (AppDialogActivity.finish) but has no animation to
+            // open with, so the screen fades in itself.
+            YouMotion.fadeIn(mSettings.getView());
         }
 
         updateScrim();
@@ -375,7 +384,8 @@ public class AppDialogFragment extends Fragment implements AppDialogView, Option
     private void uncover(ViewGroup view) {
         view.setVisibility(View.VISIBLE);
         view.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
-        animate(view).alpha(1);
+        // Covered while it still slid in, it stopped where it was caught; it ends the slide now.
+        animate(view).alpha(1).translationX(0).translationY(0);
     }
 
     private void updateScrim() {

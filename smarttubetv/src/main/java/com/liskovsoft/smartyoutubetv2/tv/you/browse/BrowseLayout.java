@@ -12,6 +12,7 @@ import com.liskovsoft.smartyoutubetv2.tv.you.widget.TopBarView;
 /**
  * Root of the Browse screen. Going up out of the feed always lands on the tab of the open section
  * rather than on whatever control sits above the focused card; landing on another tab would open it.
+ * Left and right never leave the feed for the top bar.
  */
 public class BrowseLayout extends FrameLayout {
     private View mContent;
@@ -32,12 +33,18 @@ public class BrowseLayout extends FrameLayout {
     public View focusSearch(View focused, int direction) {
         View next = super.focusSearch(focused, direction);
 
-        if (direction == FOCUS_UP && contains(mContent, focused) && contains(mTopBar, next)) {
+        if (!contains(mContent, focused) || !contains(mTopBar, next)) {
+            return next;
+        }
+
+        if (direction == FOCUS_UP) {
             View tab = mTopBar.getTab(mTopBar.getSelectedTab());
             return tab != null ? tab : next;
         }
 
-        return next;
+        // Only Up leads to the top bar. Sideways from a lone button (Sign in) the nearest view is a tab,
+        // which would open its section: the focus stays put.
+        return direction == FOCUS_LEFT || direction == FOCUS_RIGHT ? focused : next;
     }
 
     private static boolean contains(View parent, View view) {

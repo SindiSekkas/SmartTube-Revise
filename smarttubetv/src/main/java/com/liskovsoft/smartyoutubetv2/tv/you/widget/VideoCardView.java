@@ -44,6 +44,11 @@ public class VideoCardView extends LinearLayout {
         mTitle = findViewById(R.id.you_card_title);
         mMeta = findViewById(R.id.you_card_meta);
 
+        // The fill spans the bar and is scaled down to the watched part: no layout to wait for, so a
+        // recycled card never shows the last video's progress for a frame.
+        mProgressFill.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        mProgressFill.setPivotX(0);
+
         YouViews.clipRound(findViewById(R.id.you_card_thumb_frame), getResources().getDimension(R.dimen.you_radius_thumb));
         YouFocus.scaleFromTop(this);
     }
@@ -84,11 +89,7 @@ public class VideoCardView extends LinearLayout {
         }
 
         mProgress.setVisibility(View.VISIBLE);
-        mProgress.post(() -> {
-            ViewGroup.LayoutParams lp = mProgressFill.getLayoutParams();
-            lp.width = Math.round(mProgress.getWidth() * Math.min(percentWatched, 100f) / 100f);
-            mProgressFill.setLayoutParams(lp);
-        });
+        mProgressFill.setScaleX(Math.min(percentWatched, 100f) / 100f);
     }
 
     private void loadThumb(String url) {

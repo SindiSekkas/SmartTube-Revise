@@ -172,5 +172,28 @@
             app:focusOutFront="true" />
     </LinearLayout>
 
+    <!-- Loading state in place of the list: 336 dp of the left column and the list's 36 dp margin to its left. -->
+    <LinearLayout
+        android:id="@+id/you_playlist_skeleton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="372dp"
+        android:layout_marginLeft="372dp"
+        android:layout_marginTop="84dp"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <include layout="@layout/you_playlist_skeleton_row" />
+
+        <include layout="@layout/you_playlist_skeleton_row" />
+
+        <include layout="@layout/you_playlist_skeleton_row" />
+
+        <include layout="@layout/you_playlist_skeleton_row" />
+
+        <include layout="@layout/you_playlist_skeleton_row" />
+    </LinearLayout>
+
     <include layout="@layout/you_channel_top_bar" />
 </FrameLayout>

@@ -4,4 +4,6 @@
     <item name="you_motion_shown" type="id" />
     <!-- YouMotion.setShown: the container's descendant focusability, kept while it fades out -->
     <item name="you_motion_focusability" type="id" />
+    <!-- YouMotion: the fade-in that waits for the next frame, so a newer fade can call it off -->
+    <item name="you_motion_fade_in" type="id" />
 </resources>

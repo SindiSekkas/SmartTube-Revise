@@ -168,6 +168,11 @@ public final class PanelFactory {
         tabs.setSegments(Arrays.asList(mContext.getString(R.string.you_dialog_comments), mContext.getString(R.string.you_dialog_description)), false, true);
         tabs.select(0);
         tabs.setListener(index -> {
+            // The open tab is already shown: building it again would flash the list and lose its place.
+            if (index == tabs.getSelectedIndex()) {
+                return;
+            }
+
             tabs.select(index);
             grid.setAdapter(index == 0 ? comments : description);
             YouMotion.fadeIn(grid);

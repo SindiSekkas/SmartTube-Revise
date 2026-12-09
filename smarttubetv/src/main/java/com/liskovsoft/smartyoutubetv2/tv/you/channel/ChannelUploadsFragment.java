@@ -97,7 +97,10 @@ public class ChannelUploadsFragment extends Fragment implements ChannelUploadsVi
 
     @Override
     public void showProgressBar(boolean show) {
-        ChannelUploadsView page = mChannelPage != null ? mChannelPage : mPlaylistPage;
+        // The page comes with the loading rather than with the first content, so its header and the
+        // skeleton stand there while the network answers.
+        ChannelUploadsView page = show && mContainer != null && mPresenter.getChannel() != null ? getPage() :
+                mChannelPage != null ? mChannelPage : mPlaylistPage;
         if (page != null) {
             page.showProgressBar(show);
         }

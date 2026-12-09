@@ -50,6 +50,13 @@ public class WebBrowserActivity extends MotherActivity implements WebBrowserView
         mPresenter.onViewDestroyed();
     }
 
+    /** It faded in (YouMotion.fadeIn) and fades out the same way: the window has no animation of its own. */
+    @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(0, R.anim.you_dialog_exit);
+    }
+
     /** The window stays translucent, as the manifest theme makes it. */
     @Override
     protected void initTheme() {

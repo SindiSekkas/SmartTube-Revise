@@ -2,13 +2,10 @@ package com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 
 import com.liskovsoft.mediaserviceinterfaces.ServiceManager;
 import com.liskovsoft.mediaserviceinterfaces.SignInService;
 import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
-import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.R;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
@@ -18,7 +15,6 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.AccountSett
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
-import com.liskovsoft.smartyoutubetv2.common.utils.GlideIconFetcher;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 
@@ -57,9 +53,7 @@ public class AccountSelectionPresenter extends BasePresenter<Void> {
             return;
         }
 
-        GlideIconFetcher.fetchDrawables(getContext(),
-                Helpers.map(mSignInService.getAccounts(), Account::getAvatarImageUrl),
-                icons -> createAndShowDialog(mSignInService.getAccounts(), icons, force));
+        createAndShowDialog(mSignInService.getAccounts(), force);
     }
 
     public void nextAccountOrDialog() {
@@ -70,35 +64,32 @@ public class AccountSelectionPresenter extends BasePresenter<Void> {
         sInstance = null;
     }
 
-    private void createAndShowDialog(List<Account> accounts, List<Drawable> icons, boolean force) {
+    private void createAndShowDialog(List<Account> accounts, boolean force) {
         if (accounts.size() <= 1 && !force) {
             return;
         }
 
         AppDialogPresenter dialogPresenter = AppDialogPresenter.instance(getContext());
 
-        appendAccountSelection(accounts, icons, dialogPresenter);
+        appendAccountSelection(accounts, dialogPresenter);
 
         dialogPresenter.showDialog(getContext().getString(R.string.settings_accounts), this::unhold);
     }
 
-    private void appendAccountSelection(List<Account> accounts, List<Drawable> icons, AppDialogPresenter settingsPresenter) {
+    /** Accounts are listed by name: their avatars came out as small circles cut off at the top and bottom. */
+    private void appendAccountSelection(List<Account> accounts, AppDialogPresenter settingsPresenter) {
         List<OptionItem> optionItems = new ArrayList<>();
 
         optionItems.add(UiOptionItem.from(
                 getContext().getString(R.string.dialog_account_none), optionItem -> {
                     selectAccount(null);
                     settingsPresenter.closeDialog();
-                }, true
+                }, mSignInService.getSelectedAccount() == null
         ));
 
-        int index = -1;
-
         for (Account account : accounts) {
-            index++;
-            CharSequence icon = Utils.icon(accounts.size() == icons.size() ? icons.get(index) : null);
             optionItems.add(UiOptionItem.from(
-                    TextUtils.concat(icon, " ", formatAccount(account)), option -> {
+                    formatAccount(account), option -> {
                         selectAccount(account);
                         settingsPresenter.closeDialog();
                     }, account.isSelected()

@@ -2,6 +2,7 @@ package com.liskovsoft.smartyoutubetv2.tv.you.widget;
 
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.Interpolator;
@@ -29,6 +30,7 @@ public final class YouMotion {
 
     /** Fades the view out, then runs {@code then}; it doesn't run if another animation of the view takes over. */
     public static void fadeOut(View view, Runnable then) {
+        view.setTag(R.id.you_motion_fade_in, null); // a fade-in still waiting to start won't
         view.animate().cancel();
         view.animate()
                 .alpha(0)
@@ -91,12 +93,36 @@ public final class YouMotion {
         }
     }
 
+    /**
+     * The frame after a swap lays out and draws what was swapped in. On a weak TV that one frame can
+     * outlast the whole fade, which then shows up finished, as a jump. So the fade starts on the
+     * frame after it, once the new content is ready and only waits for its turn on screen.
+     */
     private static void animateIn(View view) {
-        view.animate()
-                .alpha(1)
-                .setDuration(view.getResources().getInteger(R.integer.you_anim_panel))
-                .setInterpolator(IN)
-                .withLayer()
-                .start();
+        Object fade = new Object();
+        view.setTag(R.id.you_motion_fade_in, fade);
+
+        view.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                view.getViewTreeObserver().removeOnPreDrawListener(this);
+                // Runs after this frame is drawn; skipped if another fade has taken over meanwhile.
+                view.post(() -> {
+                    if (view.getTag(R.id.you_motion_fade_in) != fade) {
+                        return;
+                    }
+
+                    view.setTag(R.id.you_motion_fade_in, null);
+                    view.animate()
+                            .alpha(1)
+                            .setDuration(view.getResources().getInteger(R.integer.you_anim_panel))
+                            .setInterpolator(IN)
+                            .withLayer()
+                            .start();
+                });
+                return true;
+            }
+        });
+        view.invalidate();
     }
 }

@@ -72,6 +72,8 @@ public class BrowseFragment extends Fragment implements BrowseView {
     private int mPaneType = -1;
     private boolean mIsLoading;
     private boolean mFocusOnContent;
+    /** What had the focus in the top bar when it was asked into the feed; moving on from it calls that off. */
+    private View mFocusFrom;
     private boolean mIsFragmentCreated;
 
     @Override
@@ -234,6 +236,7 @@ public class BrowseFragment extends Fragment implements BrowseView {
         }
 
         mFocusOnContent = focusOnContent;
+        mFocusFrom = mTopBar.findFocus();
         openSection(section);
         focusContentIfNeeded();
     }
@@ -319,6 +322,7 @@ public class BrowseFragment extends Fragment implements BrowseView {
     @Override
     public void focusOnContent() {
         mFocusOnContent = true;
+        mFocusFrom = mTopBar.findFocus();
         focusContentIfNeeded();
     }
 
@@ -348,10 +352,19 @@ public class BrowseFragment extends Fragment implements BrowseView {
         mPresenter.onSectionFocused(section.getId());
     }
 
-    /** Opens the section and moves into its feed as soon as there is something to focus. */
+    /**
+     * Opens the section and moves into its feed as soon as there is something to focus. The open section
+     * isn't loaded again: OK on its tab goes back into the feed where it was, or waits for the one on its
+     * way. Only an open section with nothing to enter (an error, an empty feed) loads again.
+     */
     private void openAndEnter(BrowseSection section) {
         mFocusOnContent = true;
-        openSection(section);
+        mFocusFrom = mTopBar.findFocus();
+
+        if (!section.equals(mSection) || !mIsLoading && !focusContent()) {
+            openSection(section);
+        }
+
         focusContentIfNeeded();
     }
 
@@ -424,16 +437,33 @@ public class BrowseFragment extends Fragment implements BrowseView {
         change.run();
         updateState();
 
-        if (hadFocus && !mContent.hasFocus()) {
-            mFocusOnContent = true;
+        // An emptied pane keeps the focus until its next layout and then holds it itself, with no ring
+        // anywhere: that focus is gone too.
+        boolean lost = !mContent.hasFocus() || mPane != null && mPane.isEmpty() && ((View) mPane).hasFocus();
+
+        if (hadFocus && lost) {
             focusSelectedTab();
+            mFocusOnContent = true;
+            mFocusFrom = mTopBar.findFocus();
         }
 
         focusContentIfNeeded();
     }
 
     private void focusContentIfNeeded() {
-        if (mFocusOnContent && focusContent()) {
+        if (!mFocusOnContent) {
+            return;
+        }
+
+        // The remote moved on in the top bar (another tab, search, the account) while the feed was on its way:
+        // the focus stays there.
+        View focused = mTopBar.findFocus();
+        if (focused != null && focused != mFocusFrom && focused != mTopBar.getTab(mTopBar.getSelectedTab())) {
+            mFocusOnContent = false;
+            return;
+        }
+
+        if (focusContent()) {
             mFocusOnContent = false;
         }
     }
@@ -473,6 +503,13 @@ public class BrowseFragment extends Fragment implements BrowseView {
 
         YouMotion.setShown(mSkeleton, mIsLoading && empty && !error);
         YouMotion.setShown(mLoading, mIsLoading && !empty && !error);
+
+        // The error takes the skeleton's place at once: fading out under it, the placeholder cards show
+        // through its text.
+        if (error && mSkeleton.getVisibility() == View.VISIBLE) {
+            mSkeleton.animate().cancel();
+            mSkeleton.setVisibility(View.GONE);
+        }
     }
 
     private void bindError(ErrorFragmentData data) {
@@ -638,6 +675,9 @@ public class BrowseFragment extends Fragment implements BrowseView {
         @Override
         public void onTabSelected(int index) {
             if (index < mTabs.size()) {
+                // Passing over a tab opens its section and leaves the focus on the tabs, even if OK on
+                // another tab had asked for the feed.
+                mFocusOnContent = false;
                 openSection(mTabs.get(index));
             }
         }

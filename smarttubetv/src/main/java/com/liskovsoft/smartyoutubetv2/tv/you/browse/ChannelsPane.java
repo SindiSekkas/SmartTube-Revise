@@ -3,11 +3,14 @@ package com.liskovsoft.smartyoutubetv2.tv.you.browse;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Resources;
+import android.view.KeyEvent;
+import android.view.View;
 import android.widget.LinearLayout;
 
 import androidx.leanback.widget.HorizontalGridView;
 import androidx.leanback.widget.ItemBridgeAdapter;
 
+import com.liskovsoft.sharedutils.helpers.KeyHelpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.interfaces.VideoGroupPresenter;
@@ -20,18 +23,26 @@ import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 /**
  * Channels section: a row of the subscribed channels and, below it, the uploads of the focused one.
  * The presenter sends the channels as group position 0 and the uploads as position 1.
+ * Like the top-bar tabs, the uploads follow the focus after a short pause, so they don't reload for every
+ * channel the remote walks past; going down into them before the pause is over keeps the shown ones.
  */
 @SuppressLint("ViewConstructor")
 final class ChannelsPane extends LinearLayout implements VideoSection {
     private static final int CHANNELS = 0;
     private static final int UPLOADS = 1;
+    private static final long SELECT_DELAY_MS = 350;
     private final VideoGroupPresenter mPresenter;
     private final HorizontalGridView mChannels;
     private final VideoGroupObjectAdapter mChannelsAdapter;
     private final GridPane mUploads;
     private final Runnable mRestoreTask = this::restorePosition;
+    private final Runnable mSelectTask = this::selectPendingChannel;
     private int mPendingIndex = -1;
     private Video mPendingItem;
+    /** The channel whose uploads are shown or on their way. */
+    private Video mSelected;
+    /** The focused channel waiting out the pause. */
+    private Video mPendingChannel;
 
     ChannelsPane(Context context, VideoGroupPresenter presenter) {
         super(context);
@@ -49,8 +60,17 @@ final class ChannelsPane extends LinearLayout implements VideoSection {
         mChannels.setRowHeight(LayoutParams.WRAP_CONTENT);
         mChannels.setItemSpacing(res.getDimensionPixelSize(R.dimen.you_browse_card_spacing));
         Grids.alignToStart(mChannels);
-        mChannelsAdapter = new VideoGroupObjectAdapter(new ChannelCardPresenter(presenter, presenter::onVideoItemSelected));
+        mChannelsAdapter = new VideoGroupObjectAdapter(new ChannelCardPresenter(presenter, this::onChannelFocused));
         mChannels.setAdapter(new ItemBridgeAdapter(mChannelsAdapter));
+        // OK before the pause is over reports the focus before the click, in the presenter's order: with
+        // uploads auto-load off, the click loads the uploads that the focus report clears.
+        mChannels.setOnKeyInterceptListener(event -> {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && KeyHelpers.isConfirmKey(event.getKeyCode()) && mPendingChannel != null) {
+                removeCallbacks(mSelectTask);
+                selectPendingChannel();
+            }
+            return false;
+        });
 
         LayoutParams channelsParams = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         channelsParams.topMargin = top;
@@ -134,8 +154,46 @@ final class ChannelsPane extends LinearLayout implements VideoSection {
 
     @Override
     public void clear() {
+        removeCallbacks(mSelectTask);
+        mPendingChannel = null;
+        mSelected = null;
         mChannelsAdapter.clear();
         mUploads.clear();
+    }
+
+    @Override
+    public void requestChildFocus(View child, View focused) {
+        super.requestChildFocus(child, focused);
+
+        // Down into the uploads before the pause is over: they stay those of the shown channel, and the row
+        // goes back to it, so nothing changes under the focus.
+        if (child == mUploads && mPendingChannel != null && mSelected != null) {
+            removeCallbacks(mSelectTask);
+            mPendingChannel = null;
+            int index = mChannelsAdapter.indexOf(mSelected);
+            if (index != -1) {
+                mChannels.setSelectedPositionSmooth(index);
+            }
+        }
+    }
+
+    /**
+     * Asks for the focused channel's uploads after the pause, or at once when none are shown yet; nothing
+     * when they are already shown.
+     */
+    private void onChannelFocused(Video channel) {
+        removeCallbacks(mSelectTask);
+        mPendingChannel = channel.equals(mSelected) ? null : channel;
+
+        if (mPendingChannel != null) {
+            postDelayed(mSelectTask, mSelected == null ? 0 : SELECT_DELAY_MS);
+        }
+    }
+
+    private void selectPendingChannel() {
+        mSelected = mPendingChannel;
+        mPendingChannel = null;
+        mPresenter.onVideoItemSelected(mSelected);
     }
 
     @Override

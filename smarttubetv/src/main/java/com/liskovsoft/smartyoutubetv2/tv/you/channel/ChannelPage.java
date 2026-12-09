@@ -97,7 +97,15 @@ public class ChannelPage implements ChannelView, ChannelUploadsView {
                 updateCollapse();
             }
         });
-        root.getViewTreeObserver().addOnGlobalFocusChangeListener((oldFocus, newFocus) -> updateCollapse());
+        root.getViewTreeObserver().addOnGlobalFocusChangeListener((oldFocus, newFocus) -> {
+            // The page's first focus comes from no view, or from one that was just removed; a move from
+            // one view of the page to another is the user's, and content that arrives after it leaves
+            // the focus where the user put it.
+            if (oldFocus != null && newFocus != null && newFocus != mSkeleton && PageChrome.contains(mRoot, oldFocus)) {
+                mFocusContent = false;
+            }
+            updateCollapse();
+        });
 
         ((BrowseFrameLayout) root).setOnFocusSearchListener(this::onFocusSearch);
 
@@ -231,16 +239,33 @@ public class ChannelPage implements ChannelView, ChannelUploadsView {
         mTabAdapters.add(index, adapter);
         mTabs.addTab(index, tabTitle(group));
 
+        if (mFocusContent) {
+            // Before the tab opens: the skeleton holding the focus goes with it, and the focus would
+            // fall on Subscribe for a moment. The grid passes it to its first card once laid out.
+            focusContent();
+        }
+
         if (mTabs.getSelectedIndex() == -1 || index == mPendingTab) {
             mPendingTab = -1;
             selectTab(index);
         }
+    }
 
-        if (mFocusContent) {
+    private void focusContent() {
+        if (mGrid.isAttachedToWindow()) {
             mFocusContent = false;
-            // Posted: the first content may arrive before the page is attached to the window.
-            mGrid.post(mGrid::requestFocus);
+            mGrid.requestFocus();
+            return;
         }
+
+        // The first content may arrive before the page is attached to the window. Checked when it
+        // runs: the user may have moved the focus meanwhile.
+        mGrid.post(() -> {
+            if (mFocusContent) {
+                mFocusContent = false;
+                mGrid.requestFocus();
+            }
+        });
     }
 
     private void removeTab(VideoGroupObjectAdapter adapter) {
@@ -330,6 +355,13 @@ public class ChannelPage implements ChannelView, ChannelUploadsView {
     private void updateSkeleton() {
         boolean empty = mCardGrid.getAdapter() == null || mCardGrid.getAdapter().size() == 0;
         YouMotion.setShown(mSkeleton, mLoading && empty);
+
+        // While the first videos load, the focus waits on the skeleton, which draws no ring: on
+        // Subscribe it would light up and jump to the first video a moment later.
+        if (mLoading && empty && mFocusContent) {
+            mSkeleton.setFocusable(true);
+            mSkeleton.requestFocus();
+        }
     }
 
     private void updateCollapse() {

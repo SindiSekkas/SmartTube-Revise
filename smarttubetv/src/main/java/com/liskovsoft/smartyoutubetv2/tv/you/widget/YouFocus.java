@@ -1,5 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.you.widget;
 
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.Interpolator;
@@ -33,20 +35,22 @@ public final class YouFocus {
 
     private static void listen(View view, float scale) {
         View.OnFocusChangeListener previous = view.getOnFocusChangeListener();
+        // Not view.animate(): a RecyclerView's item animator cancels that one whenever it slides or removes
+        // a card, which left the card that took the focus small and a recycled card still grown.
+        // One animator per view, so each focus change takes over from where the last one is.
+        ObjectAnimator animator = new ObjectAnimator();
+        animator.setTarget(view);
+        animator.setDuration(view.getResources().getInteger(R.integer.you_anim_focus));
+        animator.setInterpolator(EASE);
+
         view.setOnFocusChangeListener((v, hasFocus) -> {
-            animateScale(v, hasFocus ? scale : 1f);
+            float to = hasFocus ? scale : 1f;
+            animator.cancel();
+            animator.setValues(PropertyValuesHolder.ofFloat(View.SCALE_X, to), PropertyValuesHolder.ofFloat(View.SCALE_Y, to));
+            animator.start();
             if (previous != null) {
                 previous.onFocusChange(v, hasFocus);
             }
         });
-    }
-
-    public static void animateScale(View view, float scale) {
-        view.animate()
-                .scaleX(scale)
-                .scaleY(scale)
-                .setDuration(view.getResources().getInteger(R.integer.you_anim_focus))
-                .setInterpolator(EASE)
-                .start();
     }
 }

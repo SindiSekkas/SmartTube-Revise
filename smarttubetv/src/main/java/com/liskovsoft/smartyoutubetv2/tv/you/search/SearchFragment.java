@@ -233,7 +233,7 @@ public class SearchFragment extends Fragment implements SearchView {
 
     @Override
     public void clearSearchTags() {
-        removeSuggestions();
+        removeSuggestions(0);
     }
 
     @Override
@@ -262,7 +262,9 @@ public class SearchFragment extends Fragment implements SearchView {
             mLoading = show;
             YouMotion.setShown(mSkeleton, show && mResults.isEmpty());
 
-            if (finished && mResults.isEmpty() && !TextUtils.isEmpty(mSubmittedQuery)) {
+            // A search cancelled for a new one ends just before the new one starts: with a search still
+            // running, nothing has been found yet.
+            if (finished && mResults.isEmpty() && !TextUtils.isEmpty(mSubmittedQuery) && !mPresenter.hasPendingActions()) {
                 mNothingTitle.setText(getString(R.string.you_search_nothing_found, mSubmittedQuery));
                 YouMotion.setShown(mNothing, true);
             }
@@ -406,18 +408,23 @@ public class SearchFragment extends Fragment implements SearchView {
             return;
         }
 
-        removeSuggestions();
-
-        if (tags == null) {
-            return;
-        }
-
+        int count = tags != null ? Math.min(tags.size(), MAX_SUGGESTIONS) : 0;
         String typed = getSearchText();
         LayoutInflater inflater = LayoutInflater.from(getContext());
 
-        for (int i = 0; i < Math.min(tags.size(), MAX_SUGGESTIONS); i++) {
+        // The rows there are take the new suggestions in place, so the focus stays on the row the user is on.
+        for (int i = 0; i < count; i++) {
             Tag tag = tags.get(i);
-            View row = inflater.inflate(R.layout.you_search_suggestion, mSuggestions, false);
+            View row = mSuggestions.getChildAt(i);
+
+            if (row == null) {
+                row = inflater.inflate(R.layout.you_search_suggestion, mSuggestions, false);
+                // 4 dp between the visible rows; each row carries 5 dp of ring space above and below.
+                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) row.getLayoutParams();
+                lp.topMargin = i > 0 ? -YouViews.dp(getContext(), 6) : 0;
+                mSuggestions.addView(row, lp);
+            }
+
             ((TextView) row.findViewById(R.id.you_search_suggestion_text)).setText(highlight(tag.tag, typed));
             row.setTag(tag);
             row.setOnClickListener(v -> submit(tag.tag));
@@ -425,20 +432,19 @@ public class SearchFragment extends Fragment implements SearchView {
                 mPresenter.onTagLongClicked(tag);
                 return true;
             });
-
-            // 4 dp between the visible rows; each row carries 5 dp of ring space above and below.
-            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) row.getLayoutParams();
-            lp.topMargin = i > 0 ? -YouViews.dp(getContext(), 6) : 0;
-            mSuggestions.addView(row, lp);
         }
+
+        removeSuggestions(count);
     }
 
-    private void removeSuggestions() {
-        // A removed view takes focus with it; keep it on the keyboard instead.
-        if (mSuggestions.hasFocus()) {
-            mKeyboard.getFirstKey().requestFocus();
+    /** Removes the rows from {@code from} on. */
+    private void removeSuggestions(int from) {
+        // A removed view takes focus with it; keep it on the last row left, or on the keyboard.
+        View focused = mSuggestions.getFocusedChild();
+        if (focused != null && mSuggestions.indexOfChild(focused) >= from) {
+            (from > 0 ? mSuggestions.getChildAt(from - 1) : mKeyboard.getFirstKey()).requestFocus();
         }
-        mSuggestions.removeAllViews();
+        mSuggestions.removeViews(from, mSuggestions.getChildCount() - from);
     }
 
     /** The typed part as is, the completion in bold white. */
