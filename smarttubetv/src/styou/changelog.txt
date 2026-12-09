@@ -1,2 +1,5 @@
-Automatic updates: the app checks GitHub releases and offers the new version
-Home without signing in: a clear "sign in or search" screen with a Search button instead of endless retries
+Your own screens for typing text and passwords, with capital letters on the keyboard
+Linking a phone shows the code for the YouTube app in big digits
+Links and videos go to the phone as a QR code the TV draws itself
+Proxy panel: changes apply at once, with a connection check
+Import subscriptions from the phone: scan the code on the TV and send the file
