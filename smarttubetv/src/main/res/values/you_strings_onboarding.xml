@@ -14,6 +14,18 @@
     <string name="you_onboarding_quality_1080" translatable="false">1080p</string>
     <string name="you_onboarding_quality_auto">Auto</string>
     <string name="you_onboarding_quality_hint">Maximum is the highest resolution and the highest bitrate in it</string>
+    <string name="you_onboarding_dub">Video audio</string>
+    <string name="you_onboarding_dub_original">Original</string>
+    <!-- The dubbed audio in the interface language -->
+    <string name="you_onboarding_dub_mine">English</string>
+    <string name="you_onboarding_dub_other">Other language</string>
+    <string name="you_onboarding_dub_hint">If a video has no such dub, it plays the original</string>
+    <string name="you_onboarding_dub_picker_title">Dub language</string>
+    <string name="you_onboarding_dub_picker_lead">If a video has no dub in this language, it plays the original. You can change it any time in the player.</string>
+    <string name="you_onboarding_autoplay">When a video ends</string>
+    <string name="you_onboarding_autoplay_stop">Stop</string>
+    <string name="you_onboarding_autoplay_next">Play the next one</string>
+    <string name="you_onboarding_autoplay_hint">The next video starts in 10 seconds, and you can cancel it</string>
     <string name="you_onboarding_skip_segments">Skip segments</string>
     <string name="you_onboarding_skip_segments_hint">Sponsors, intros and self-promotion, from SponsorBlock</string>
     <string name="you_onboarding_start">Start</string>

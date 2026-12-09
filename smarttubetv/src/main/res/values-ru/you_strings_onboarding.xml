@@ -9,6 +9,17 @@
     <string name="you_onboarding_quality_max">Максимум</string>
     <string name="you_onboarding_quality_auto">Авто</string>
     <string name="you_onboarding_quality_hint">Максимум — лучшее разрешение и самый высокий битрейт в нём</string>
+    <string name="you_onboarding_dub">Озвучка видео</string>
+    <string name="you_onboarding_dub_original">Оригинал</string>
+    <string name="you_onboarding_dub_mine">Русская</string>
+    <string name="you_onboarding_dub_other">Другой язык</string>
+    <string name="you_onboarding_dub_hint">Если у видео нет выбранной озвучки, звучит оригинал</string>
+    <string name="you_onboarding_dub_picker_title">Язык озвучки</string>
+    <string name="you_onboarding_dub_picker_lead">Если у видео нет такой озвучки, звучит оригинал. Поменять можно в любой момент в плеере.</string>
+    <string name="you_onboarding_autoplay">Когда видео закончится</string>
+    <string name="you_onboarding_autoplay_stop">Остановиться</string>
+    <string name="you_onboarding_autoplay_next">Включать следующее</string>
+    <string name="you_onboarding_autoplay_hint">Следующее включится через 10 секунд, его можно отменить</string>
     <string name="you_onboarding_skip_segments">Пропускать вставки</string>
     <string name="you_onboarding_skip_segments_hint">Спонсоры, интро и самореклама, по данным SponsorBlock</string>
     <string name="you_onboarding_start">Начать</string>

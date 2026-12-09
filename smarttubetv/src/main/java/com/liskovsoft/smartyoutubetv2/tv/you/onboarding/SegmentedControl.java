@@ -29,6 +29,7 @@ public class SegmentedControl extends LinearLayout {
 
     private OnSelectListener mListener;
     private int mSelected = -1;
+    private int mReselectable = -1;
 
     public SegmentedControl(Context context) {
         super(context);
@@ -58,6 +59,16 @@ public class SegmentedControl extends LinearLayout {
 
     public void setOnSelectListener(OnSelectListener listener) {
         mListener = listener;
+    }
+
+    /** OK on this segment reaches the listener even when it's already selected (it opens a choice of its own). */
+    public void setReselectable(int index) {
+        mReselectable = index;
+    }
+
+    /** Renames a segment in place, so the focus stays on it. */
+    public void setOptionTitle(int index, CharSequence title) {
+        ((YouText) getChildAt(index)).setText(title);
     }
 
     public void setSelection(int index) {
@@ -105,7 +116,7 @@ public class SegmentedControl extends LinearLayout {
         segment.setBackgroundResource(R.drawable.you_onboarding_segment);
         segment.setFocusable(true);
         segment.setOnClickListener(v -> {
-            boolean changed = index != mSelected;
+            boolean changed = index != mSelected || index == mReselectable;
             setSelection(index);
             if (changed && mListener != null) {
                 mListener.onSelect(index);

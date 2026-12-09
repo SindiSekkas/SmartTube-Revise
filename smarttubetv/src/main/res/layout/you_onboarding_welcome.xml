@@ -17,9 +17,37 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
-            android:id="@+id/you_onboarding_wordmark"
-            style="@style/you_onboarding_wordmark" />
+        <!-- The wordmark, and the interface language on the right of it -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:id="@+id/you_onboarding_wordmark"
+                style="@style/you_onboarding_wordmark" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/you_onboarding_language"
+                android:textColor="@color/you_text_caption"
+                android:textSize="10sp"
+                app:youFont="bodySemibold" />
+
+            <com.liskovsoft.smartyoutubetv2.tv.you.onboarding.SegmentedControl
+                android:id="@+id/you_onboarding_language"
+                android:layout_width="160dp"
+                android:layout_height="30dp" />
+        </LinearLayout>
 
         <Space
             android:layout_width="0dp"
@@ -93,14 +121,14 @@
         <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/you_onboarding_language"
+            android:layout_marginTop="14dp"
+            android:text="@string/you_onboarding_dub"
             android:textColor="@color/you_text"
             android:textSize="11sp"
             app:youFont="bodySemibold" />
 
         <com.liskovsoft.smartyoutubetv2.tv.you.onboarding.SegmentedControl
-            android:id="@+id/you_onboarding_language"
+            android:id="@+id/you_onboarding_dub"
             android:layout_width="match_parent"
             android:layout_height="34dp"
             android:layout_marginTop="6dp" />
@@ -108,7 +136,16 @@
         <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="13dp"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.025"
+            android:text="@string/you_onboarding_dub_hint"
+            android:textColor="@color/you_text_caption"
+            android:textSize="9sp" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:text="@string/you_onboarding_quality"
             android:textColor="@color/you_text"
             android:textSize="11sp"
@@ -126,6 +163,30 @@
             android:layout_marginTop="6dp"
             android:lineSpacingMultiplier="1.025"
             android:text="@string/you_onboarding_quality_hint"
+            android:textColor="@color/you_text_caption"
+            android:textSize="9sp" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/you_onboarding_autoplay"
+            android:textColor="@color/you_text"
+            android:textSize="11sp"
+            app:youFont="bodySemibold" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.onboarding.SegmentedControl
+            android:id="@+id/you_onboarding_autoplay"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="6dp" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.025"
+            android:text="@string/you_onboarding_autoplay_hint"
             android:textColor="@color/you_text_caption"
             android:textSize="9sp" />
 

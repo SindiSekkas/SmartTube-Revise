@@ -101,6 +101,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     private final Runnable mPersistStateInt = this::persistStateInt;
     private boolean mIsLegacyCodecsForced;
     private boolean mIsAudioDelayEnabled;
+    private boolean mIsSafeDefaultsApplied;
 
     private static class SpeedItem {
         public String channelId;
@@ -839,8 +840,10 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         mLastSpeed = Helpers.parseFloat(split, 48, 1.0f);
         mRotationAngle = Helpers.parseInt(split, 49, 0);
         mZoomPercents = Helpers.parseInt(split, 50, -1);
-        mPlaybackMode = Helpers.parseInt(split, 51, PlayerConstants.PLAYBACK_MODE_ALL);
-        mAudioLanguage = Helpers.parseStr(split, 52, LocaleUtility.getCurrentLanguage(mPrefs.getContext()));
+        // A video stops at its end (a playlist still goes on) and plays its original audio track,
+        // unless the person picks otherwise: on the welcome screen, in the player or in settings.
+        mPlaybackMode = Helpers.parseInt(split, 51, PlayerConstants.PLAYBACK_MODE_LIST);
+        mAudioLanguage = Helpers.parseStr(split, 52, "");
         mSubtitleLanguage = Helpers.parseStr(split, 53, LocaleUtility.getCurrentLanguage(mPrefs.getContext()));
         mEnabledSubtitlesPerChannel = Helpers.parseStrList(split, 54);
         mIsSubtitlesPerChannelEnabled = Helpers.parseBoolean(split, 55, true);
@@ -851,6 +854,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         mLastAudioLanguages = Helpers.parseStrList(split, 60);
         mIsVideoFlipEnabled = Helpers.parseBoolean(split, 61, false);
         mIsAudioDelayEnabled = Helpers.parseBoolean(split, 62, false);
+        mIsSafeDefaultsApplied = Helpers.parseBoolean(split, 63, false);
 
         if (speeds != null) {
             for (String speedSpec : speeds) {
@@ -866,6 +870,31 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         if (mSubtitleStyleIndex >= mSubtitleStyles.size()) {
             mSubtitleStyleIndex = yellowOnSemiBgSubIdx;
         }
+
+        applySafeDefaultsOnce();
+    }
+
+    /**
+     * Installs from before the welcome screen asked had autoplay and the dubbed audio of the interface
+     * language on by default. Once, those old defaults turn into the new ones; a language set by hand stays.
+     */
+    private void applySafeDefaultsOnce() {
+        if (mIsSafeDefaultsApplied) {
+            return;
+        }
+
+        if (mPlaybackMode == PlayerConstants.PLAYBACK_MODE_ALL) {
+            mPlaybackMode = PlayerConstants.PLAYBACK_MODE_LIST;
+        }
+
+        // The old default was the interface language of the first run; a language picked by hand
+        // is in the list of the last ones (setAudioLanguage), the default never was.
+        if (mLastAudioLanguages == null || !mLastAudioLanguages.contains(mAudioLanguage)) {
+            mAudioLanguage = "";
+        }
+
+        mIsSafeDefaultsApplied = true;
+        persistState();
     }
 
     public void persistNow() {
@@ -888,7 +917,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
                 mIsNumberKeySeekEnabled, mIsSkip24RateEnabled, mAfrPauseMs, mIsLiveChatEnabled, mLastSubtitleFormats, mLastSpeed, mRotationAngle,
                 mZoomPercents, mPlaybackMode, mAudioLanguage, mSubtitleLanguage, mEnabledSubtitlesPerChannel, mIsSubtitlesPerChannelEnabled,
                 mIsSpeedPerChannelEnabled, Helpers.mergeArray(mSpeeds.values().toArray()), mPitch, mIsSkipShortsEnabled, mLastAudioLanguages,
-                mIsVideoFlipEnabled, mIsAudioDelayEnabled
+                mIsVideoFlipEnabled, mIsAudioDelayEnabled, mIsSafeDefaultsApplied
         ));
     }
 

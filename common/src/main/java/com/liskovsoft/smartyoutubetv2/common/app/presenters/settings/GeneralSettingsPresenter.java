@@ -761,7 +761,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
             mMainUIData.setMenuItemEnabled(MainUIData.MENU_ITEM_DEFAULT);
             BrowsePresenter.instance(getContext()).enableAllSections(true);
             tweaksData.setSuggestionsDisabled(false);
-            mPlayerData.setPlaybackMode(PlayerConstants.PLAYBACK_MODE_ALL);
+            mPlayerData.setPlaybackMode(PlayerConstants.PLAYBACK_MODE_LIST); // the default: stop after a video
             searchData.setPopularSearchesDisabled(false);
         }
     }
