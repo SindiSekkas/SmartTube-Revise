@@ -89,6 +89,8 @@
     <dimen name="you_text_title">22sp</dimen>
     <dimen name="you_text_title_small">14sp</dimen>
     <dimen name="you_text_logo">20sp</dimen>
+    <!-- The wordmark is drawn this much higher than its box: its letters are all lowercase, which sit low -->
+    <dimen name="you_logo_raise">-3dp</dimen>
     <dimen name="you_text_clock">18sp</dimen>
     <dimen name="you_text_lead">15sp</dimen>
     <dimen name="you_text_card_title">12sp</dimen>

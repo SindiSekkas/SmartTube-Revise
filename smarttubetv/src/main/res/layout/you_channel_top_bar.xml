@@ -19,6 +19,7 @@
 
     <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
         android:id="@+id/you_channel_logo"
+        android:translationY="@dimen/you_logo_raise"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:letterSpacing="-0.02"

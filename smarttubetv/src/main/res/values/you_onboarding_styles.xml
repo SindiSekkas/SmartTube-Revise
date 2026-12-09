@@ -11,6 +11,8 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">-2.4dp</item>
         <item name="android:layout_marginBottom">-2.4dp</item>
+        <!-- Lowercase letters sit low in Unbounded's line: raised so the wordmark looks centred -->
+        <item name="android:translationY">@dimen/you_logo_raise</item>
         <item name="android:letterSpacing">-0.02</item>
         <item name="android:textColor">@color/you_text</item>
         <item name="android:textSize">@dimen/you_text_logo</item>
