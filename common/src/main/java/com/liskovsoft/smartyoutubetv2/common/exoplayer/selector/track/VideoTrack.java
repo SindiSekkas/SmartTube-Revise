@@ -14,6 +14,8 @@ public class VideoTrack extends MediaTrack {
     private static final int COMPARE_TYPE_NORMAL = 2;
     private static final int MAX_ALT_PRESET_BITRATE = 120_000_000; // 120 Mbit
     public static boolean sIsAltPresetsEnabled;
+    /** HDR switch of the player, PlayerAudio.dc.html. Until the user flips it, it's on for an HDR screen. */
+    public static boolean sIsHdrEnabled;
 
     public VideoTrack(int rendererIndex) {
         super(rendererIndex);
@@ -89,6 +91,12 @@ public class VideoTrack extends MediaTrack {
     @Override
     public int inBounds(MediaTrack track2) {
         if (format == null) {
+            return -1;
+        }
+
+        // The HDR switch picks the dynamic range for any quality: off keeps to SDR tracks,
+        // on lets HDR in and compare() prefers it over SDR of the same size and frame rate
+        if (!sIsHdrEnabled && track2 != null && TrackSelectorUtil.isHdrFormat(track2.format)) {
             return -1;
         }
 
@@ -171,11 +179,7 @@ public class VideoTrack extends MediaTrack {
             result = 0;
         //} else if (sizeLessOrEquals(size2, size1) && fpsLessOrEquals(frameRate2, frameRate1) && bitrateLessOrEquals(bitrate2, bitrate1)) {
         } else if (sizeLessOrEquals(size2, size1) && fpsLessOrEquals(frameRate2, frameRate1)) { // NOTE: Removed bitrate check to fix shorts?
-            if (TrackSelectorUtil.isHdrFormat(id1, codecs1) == TrackSelectorUtil.isHdrFormat(id2, codecs2)) {
-                result = 1;
-            } else if (TrackSelectorUtil.isHdrFormat(id1, codecs1)) {
-                result = 1;
-            }
+            result = 1; // dynamic range: see the HDR switch in inBounds()
         }
 
         return result;
@@ -187,9 +191,7 @@ public class VideoTrack extends MediaTrack {
             return 0;
         }
 
-        if (!TrackSelectorUtil.isHdrFormat(id1, codecs1) && TrackSelectorUtil.isHdrFormat(id2, codecs2)) {
-            return -1;
-        }
+        // Dynamic range: see the HDR switch in inBounds()
 
         if (fpsLess(frameRate1, frameRate2)) {
             return -1;

@@ -18,6 +18,7 @@ import androidx.leanback.widget.PlaybackControlsRow;
 import androidx.leanback.widget.PlaybackControlsRow.MultiAction;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.playback.actions.TwoStateAction;
+import com.liskovsoft.smartyoutubetv2.tv.you.dialogs.ToggleView;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouDrawables;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFonts;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText;
@@ -33,6 +34,8 @@ public class PlayerButtonView extends LinearLayout {
     private View mButton;
     private ImageView mIcon;
     private TextView mLabel;
+    private ToggleView mToggle;
+    private Action mBoundAction;
     private final GradientDrawable mFill = new GradientDrawable();
 
     public PlayerButtonView(Context context, AttributeSet attrs) {
@@ -46,6 +49,7 @@ public class PlayerButtonView extends LinearLayout {
         mButton = findViewById(R.id.button);
         mIcon = findViewById(R.id.icon);
         mLabel = findViewById(R.id.label);
+        mToggle = findViewById(R.id.toggle);
         mFill.setCornerRadius(getResources().getDisplayMetrics().density * 100);
         mButton.setBackground(YouDrawables.ringed(getContext(), mFill));
     }
@@ -67,8 +71,10 @@ public class PlayerButtonView extends LinearLayout {
 
     private void bindRow(Action action) {
         boolean divider = action.getId() == R.id.you_player_divider;
+        boolean toggle = action.getId() == R.id.action_hdr;
         mDivider.setVisibility(divider ? View.VISIBLE : View.GONE);
         mButton.setVisibility(divider ? View.GONE : View.VISIBLE);
+        mToggle.setVisibility(toggle ? View.VISIBLE : View.GONE);
         if (divider) {
             return;
         }
@@ -108,14 +114,20 @@ public class PlayerButtonView extends LinearLayout {
         setIcon(icon, iconSizeDp(action));
         ((LayoutParams) mLabel.getLayoutParams()).leftMargin = icon != null ? dp(5) : 0;
 
+        // PlayerAudio.dc.html: "HDR" with a switch after it, the accent track when on
+        if (toggle) {
+            mToggle.setChecked(((MultiAction) action).getIndex() == 1, action == mBoundAction);
+        }
+
         // Text pills get side padding, icon buttons stay round
         int ring = dp(5);
-        int start = pill ? ring + dp(icon != null ? 10 : 12) : ring;
-        int end = pill ? ring + dp(12) : ring;
+        int start = pill ? ring + dp(icon != null ? 10 : toggle ? 11 : 12) : ring;
+        int end = pill ? ring + dp(toggle ? 6 : 12) : ring;
         mButton.setPadding(start, ring, end, ring);
         int size = dp(play ? 58 : 42);
         mButton.setMinimumWidth(size);
         mButton.setMinimumHeight(size);
+        mBoundAction = action;
     }
 
     /** Shorts.dc.html: a small white "Subscribe" pill next to the channel, dark once subscribed. */
@@ -171,7 +183,8 @@ public class PlayerButtonView extends LinearLayout {
         if (id == R.id.you_player_action_go_live) {
             return action.getLabel1();
         }
-        if (id == R.id.action_thumbs_up || id == R.id.lb_control_high_quality || id == R.id.action_video_speed) {
+        if (id == R.id.action_thumbs_up || id == R.id.lb_control_high_quality || id == R.id.action_video_speed
+                || id == R.id.action_audio_track || id == R.id.action_hdr) {
             return action.getLabel2();
         }
         return null;
@@ -213,6 +226,8 @@ public class PlayerButtonView extends LinearLayout {
             return R.drawable.you_ic_dislike;
         } else if (id == R.id.action_playlist_add) {
             return R.drawable.you_ic_playlist_add;
+        } else if (id == R.id.action_audio_track) {
+            return R.drawable.you_ic_audio;
         } else if (id == R.id.lb_control_closed_captioning) {
             return R.drawable.you_ic_cc;
         } else if (id == R.id.you_player_action_more) {
@@ -251,7 +266,7 @@ public class PlayerButtonView extends LinearLayout {
             return 17;
         } else if (id == R.id.lb_control_fast_rewind || id == R.id.lb_control_fast_forward) {
             return 14;
-        } else if (id == R.id.action_thumbs_up || id == R.id.action_thumbs_down || id == R.id.action_chat) {
+        } else if (id == R.id.action_thumbs_up || id == R.id.action_thumbs_down || id == R.id.action_chat || id == R.id.action_audio_track) {
             return 12;
         }
         return 13;

@@ -92,7 +92,9 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
             return;
         }
 
-        if (sPendingHandler != null && sPendingHandler.mAnchor == view) {
+        boolean pending = sPendingHandler != null && sPendingHandler.mAnchor == view;
+
+        if (pending) {
             setPendingHandler(null);
         }
 
@@ -117,7 +119,20 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
             // Circle through the button states
             if (sameAnchor) {
                 handler.show(false);
+            } else if (pending) {
+                // The focused button bound again (with a sleep timer every key rebinds the player
+                // buttons) keeps its tooltip coming: its new handler sees no focus change
+                setPendingHandler(handler);
             }
+        }
+    }
+
+    /** Hides the shown or coming tooltip, e.g. when the panel with its button fades out. */
+    public static void hideActive() {
+        setPendingHandler(null);
+
+        if (sActiveHandler != null) {
+            sActiveHandler.hide();
         }
     }
 

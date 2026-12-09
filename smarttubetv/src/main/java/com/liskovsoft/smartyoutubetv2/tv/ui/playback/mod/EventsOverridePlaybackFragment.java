@@ -51,6 +51,17 @@ public class EventsOverridePlaybackFragment extends SurfacePlaybackFragment {
             return true;
         }
 
+        // Up opens hidden controls on the timeline and goes no further: applied too, it would pass the
+        // timeline to the top edge, and focusing the top edge hides the controls again.
+        if (keyCode == KeyEvent.KEYCODE_DPAD_UP && controlsHidden && keyAction == KeyEvent.ACTION_DOWN) {
+            tickle();
+            View timeline = getView() != null ? getView().findViewById(androidx.leanback.R.id.playback_progress) : null;
+            if (timeline != null) {
+                timeline.requestFocus();
+            }
+            return true;
+        }
+
         switch (keyCode) {
             // Confirm key
             case KeyEvent.KEYCODE_DPAD_CENTER:

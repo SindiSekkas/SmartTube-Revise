@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The end of a video: the countdown to the next one and the autoplay switch on the Up next card. -->
+<resources>
+    <string name="you_player_autoplay">Autoplay</string>
+    <string name="you_player_next_in">Next in %d s</string>
+    <string name="you_player_next_cancel">Don\'t play</string>
+</resources>

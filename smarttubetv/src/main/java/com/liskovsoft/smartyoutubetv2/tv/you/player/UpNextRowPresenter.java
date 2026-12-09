@@ -1,5 +1,6 @@
 package com.liskovsoft.smartyoutubetv2.tv.you.player;
 
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +14,8 @@ import androidx.leanback.widget.PlaybackControlsRow;
 import androidx.leanback.widget.RowPresenter;
 import com.liskovsoft.googlecommon.common.helpers.ServiceHelper;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
+import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFormat;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
@@ -20,6 +23,8 @@ import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouViews;
 /**
  * The first row under the player controls, PlayerUpNext.dc.html: what plays now with its progress,
  * the next video with "Watch now", and the buttons that open the comments and the description.
+ * When a video ends with autoplay on, the next card counts down to the next video and offers
+ * "Don't play"; its autoplay switch turns autoplay on and off for good (End.dc.html).
  */
 public class UpNextRowPresenter extends RowPresenter {
     private static final long PROGRESS_UPDATE_MS = 500;
@@ -32,6 +37,10 @@ public class UpNextRowPresenter extends RowPresenter {
         void onDescription();
 
         void onSelectedChanged();
+
+        void onCancelNext();
+
+        void onAutoplayChanged(boolean enabled);
     }
 
     private final Listener mListener;
@@ -47,7 +56,14 @@ public class UpNextRowPresenter extends RowPresenter {
         final TextView mNextTitle;
         final TextView mNextMeta;
         final TextView mAboutText;
+        final TextView mNextLabel;
+        final View mNextWatch;
+        final View mNextCancel;
+        final View mAutoplay;
+        final View mAutoplayKnob;
         PlaybackControlsRow mControlsRow;
+        UpNextRow mRow;
+        private int mShownSeconds = -1;
 
         private final Runnable mUpdateProgress = new Runnable() {
             @Override
@@ -69,6 +85,11 @@ public class UpNextRowPresenter extends RowPresenter {
             mNextTitle = view.findViewById(R.id.you_player_next_title);
             mNextMeta = view.findViewById(R.id.you_player_next_meta);
             mAboutText = view.findViewById(R.id.you_player_about_text);
+            mNextLabel = view.findViewById(R.id.you_player_next_label);
+            mNextWatch = view.findViewById(R.id.you_player_next_watch);
+            mNextCancel = view.findViewById(R.id.you_player_next_cancel);
+            mAutoplay = view.findViewById(R.id.you_player_next_autoplay);
+            mAutoplayKnob = view.findViewById(R.id.you_player_next_autoplay_knob);
 
             float radius = YouViews.dp(view.getContext(), 1.5f);
             YouViews.clipRound(view.findViewById(R.id.you_player_now_track), radius);
@@ -86,6 +107,37 @@ public class UpNextRowPresenter extends RowPresenter {
             mNowPosition.setText(ServiceHelper.millisToTimeText(position));
             mNowDuration.setText(" / " + ServiceHelper.millisToTimeText(duration));
             mNowProgress.setScaleX(duration > 0 ? Math.min(1f, (float) position / duration) : 0);
+            updateCountdown();
+        }
+
+        /** "Next in 8 s" while the next video counts down, "Up next" otherwise; the text changes once a second at most. */
+        void updateCountdown() {
+            long nextAt = mRow != null ? mRow.getNextAt() : 0;
+            int seconds = nextAt > 0 ? (int) Math.max(0, (nextAt - SystemClock.uptimeMillis() + 999) / 1000) : -1;
+
+            if (seconds == mShownSeconds) {
+                return;
+            }
+
+            mShownSeconds = seconds;
+            mNextLabel.setText(seconds >= 0
+                    ? view.getContext().getString(R.string.you_player_next_in, seconds)
+                    : view.getContext().getString(R.string.you_player_up_next));
+        }
+
+        void showAutoplay(boolean enabled, boolean animate) {
+            mAutoplay.setActivated(enabled);
+            float x = enabled ? YouViews.dp(view.getContext(), 11) : 0;
+
+            if (animate) {
+                mAutoplayKnob.animate()
+                        .translationX(x)
+                        .setDuration(view.getResources().getInteger(R.integer.you_anim_focus))
+                        .start();
+            } else {
+                mAutoplayKnob.animate().cancel();
+                mAutoplayKnob.setTranslationX(x);
+            }
         }
     }
 
@@ -99,6 +151,16 @@ public class UpNextRowPresenter extends RowPresenter {
     protected RowPresenter.ViewHolder createRowViewHolder(ViewGroup parent) {
         ViewHolder vh = new ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.you_player_up_next, parent, false));
         vh.view.findViewById(R.id.you_player_next_watch).setOnClickListener(v -> mListener.onWatchNext());
+        vh.mNextCancel.setOnClickListener(v -> {
+            // The button goes away with the countdown: the focus moves on first.
+            vh.mNextWatch.requestFocus();
+            mListener.onCancelNext();
+        });
+        vh.mAutoplay.setOnClickListener(v -> {
+            boolean enabled = !vh.mAutoplay.isActivated();
+            vh.showAutoplay(enabled, true);
+            mListener.onAutoplayChanged(enabled);
+        });
         vh.view.findViewById(R.id.you_player_comments).setOnClickListener(v -> mListener.onComments());
         vh.view.findViewById(R.id.you_player_description).setOnClickListener(v -> mListener.onDescription());
         return vh;
@@ -116,6 +178,10 @@ public class UpNextRowPresenter extends RowPresenter {
         ViewHolder vh = (ViewHolder) holder;
         UpNextRow row = (UpNextRow) item;
         vh.mControlsRow = row.getControlsRow();
+        vh.mRow = row;
+        vh.mShownSeconds = -2; // the label is set anew
+        vh.mNextCancel.setVisibility(row.getNextAt() > 0 ? View.VISIBLE : View.GONE);
+        vh.showAutoplay(isAutoplay(vh.view), false);
 
         Video video = row.getVideo();
         vh.mNowTitle.setText(video != null ? video.getTitleFull() : null);
@@ -143,6 +209,7 @@ public class UpNextRowPresenter extends RowPresenter {
         ViewHolder vh = (ViewHolder) holder;
         Glide.with(vh.view.getContext().getApplicationContext()).clear(vh.mNextThumb);
         vh.mControlsRow = null;
+        vh.mRow = null;
         super.onUnbindRowViewHolder(holder);
     }
 
@@ -158,6 +225,11 @@ public class UpNextRowPresenter extends RowPresenter {
         ViewHolder vh = (ViewHolder) holder;
         vh.view.removeCallbacks(vh.mUpdateProgress);
         super.onRowViewDetachedFromWindow(holder);
+    }
+
+    private static boolean isAutoplay(View view) {
+        int mode = PlayerData.instance(view.getContext()).getPlaybackMode();
+        return mode == PlayerConstants.PLAYBACK_MODE_ALL || mode == PlayerConstants.PLAYBACK_MODE_SHUFFLE;
     }
 
     @Override

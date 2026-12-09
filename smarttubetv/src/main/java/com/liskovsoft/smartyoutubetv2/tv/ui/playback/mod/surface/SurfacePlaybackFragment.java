@@ -1,6 +1,12 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.playback.mod.surface;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -30,6 +36,7 @@ public class SurfacePlaybackFragment extends PlaybackSupportFragment {
     private SubtitleView mLeanbackSubtitles;
     private int mSubtitlesPadding;
     private int mBackgroundResId;
+    private ValueAnimator mBackgroundFade;
     private float mAspectRatio;
     private float mPixelRatio = 1.0f;
     private float mVideoAspectRatio;
@@ -187,9 +194,80 @@ public class SurfacePlaybackFragment extends PlaybackSupportFragment {
 
         View backgroundView = (View) Helpers.getField(this, "mBackgroundView");
 
-        if (backgroundView != null) {
-            backgroundView.setBackgroundResource(resId);
-            mBackgroundResId = resId;
+        if (backgroundView == null) {
+            return;
+        }
+
+        mBackgroundResId = resId;
+
+        if (mBackgroundFade != null) {
+            mBackgroundFade.end(); // settles the previous fade on its target
+        }
+
+        // The overlay fades the background through its alpha: the new one takes it over
+        Object bgAlpha = Helpers.getField(this, "mBgAlpha");
+        int alpha = bgAlpha instanceof Integer ? (Integer) bgAlpha : 255;
+        Drawable from = backgroundView.getBackground();
+        Drawable to = ContextCompat.getDrawable(backgroundView.getContext(), resId);
+        to.setAlpha(alpha);
+
+        // Between the controls and Up next the shown background cross-fades instead of switching in one frame
+        if (from == null || alpha < 255) {
+            backgroundView.setBackground(to);
+            return;
+        }
+
+        CrossFadeDrawable fade = new CrossFadeDrawable(from, to);
+        backgroundView.setBackground(fade);
+        mBackgroundFade = ValueAnimator.ofFloat(0, 1);
+        mBackgroundFade.setDuration(getResources().getInteger(com.liskovsoft.smartyoutubetv2.tv.R.integer.you_anim_panel));
+        mBackgroundFade.addUpdateListener(animator -> fade.setProgress(animator.getAnimatedFraction()));
+        mBackgroundFade.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                mBackgroundFade = null;
+                if (backgroundView.getBackground() == fade) {
+                    to.setAlpha(fade.getAlpha());
+                    backgroundView.setBackground(to);
+                }
+            }
+        });
+        mBackgroundFade.start();
+    }
+
+    /** Draws one drawable fading into another; its own alpha (the overlay fade) applies to both. */
+    private static final class CrossFadeDrawable extends LayerDrawable {
+        private int mAlpha = 255;
+        private float mProgress;
+
+        CrossFadeDrawable(Drawable from, Drawable to) {
+            super(new Drawable[] {from, to});
+        }
+
+        void setProgress(float progress) {
+            mProgress = progress;
+            invalidateSelf();
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            mAlpha = alpha;
+            invalidateSelf();
+        }
+
+        @Override
+        public int getAlpha() {
+            return mAlpha;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Drawable from = getDrawable(0);
+            Drawable to = getDrawable(1);
+            from.setAlpha(Math.round(mAlpha * (1 - mProgress)));
+            from.draw(canvas);
+            to.setAlpha(Math.round(mAlpha * mProgress));
+            to.draw(canvas);
         }
     }
 

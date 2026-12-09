@@ -157,6 +157,11 @@ public class EmbedPlayerView extends PlayerView implements PlaybackView {
     }
 
     @Override
+    public void setButtonLabel(int buttonId, CharSequence label) {
+
+    }
+
+    @Override
     public void setChannelIcon(String iconUrl) {
 
     }
@@ -168,6 +173,11 @@ public class EmbedPlayerView extends PlayerView implements PlaybackView {
 
     @Override
     public void setNextTitle(Video nextVideo) {
+
+    }
+
+    @Override
+    public void setNextCountdown(long nextAtUptimeMs) {
 
     }
 

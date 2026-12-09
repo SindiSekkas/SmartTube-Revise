@@ -182,7 +182,9 @@ public final class OptionRows {
         }
 
         for (OptionItem item : category.options) {
-            if (TextUtils.isEmpty(item.getTitle()) || item.getTitle().length() > MAX_SEGMENT_TITLE) {
+            // A segment has no room for a second line (the audio tracks: "Original · author's voice").
+            if (TextUtils.isEmpty(item.getTitle()) || item.getTitle().length() > MAX_SEGMENT_TITLE
+                    || !TextUtils.isEmpty(item.getDescription())) {
                 return false;
             }
         }

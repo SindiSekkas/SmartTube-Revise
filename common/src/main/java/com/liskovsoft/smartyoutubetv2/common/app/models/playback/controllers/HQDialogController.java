@@ -1,18 +1,28 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
+import android.text.TextUtils;
+
+import com.google.android.exoplayer2.Format;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
 import com.liskovsoft.smartyoutubetv2.common.R;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.BasePlayerController;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerUI;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionCategory;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.ExoFormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorManager;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorUtil;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.VideoTrack;
 import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -40,7 +50,159 @@ public class HQDialogController extends BasePlayerController {
     public void onButtonClicked(int buttonId, int buttonState) {
         if (buttonId == R.id.lb_control_high_quality) {
             onHighQualityClicked();
+        } else if (buttonId == R.id.action_audio_track) {
+            onAudioTrackClicked();
+        } else if (buttonId == R.id.action_hdr) {
+            onHdrClicked();
         }
+    }
+
+    @Override
+    public void onTrackChanged(FormatItem track) {
+        // Tracks are known now: the audio track button and the HDR switch show if the video has a choice
+        updateAudioTrackButton();
+        updateHdrButton();
+    }
+
+    /** Audio.dc.html: the original first, then the dubs. The pick plays in this video only. */
+    private void onAudioTrackClicked() {
+        if (getPlayer() == null) {
+            return;
+        }
+
+        String current = getAudioLanguage();
+        List<OptionItem> options = new ArrayList<>();
+
+        for (String language : getAudioLanguages()) {
+            boolean original = isOriginal(language);
+            CharSequence title = original ? getContext().getString(R.string.you_player_audio_original) : languageName(language);
+            CharSequence description = original ? getContext().getString(R.string.you_player_audio_author, languageName(language)) :
+                    isAutoDub(language) ? getContext().getString(R.string.you_player_audio_auto_translation) : null;
+            options.add(UiOptionItem.from(title, description, option -> selectAudioLanguage(language), language.equals(current)));
+        }
+
+        String title = getContext().getString(R.string.you_player_audio_track);
+        mAppDialogPresenter.appendRadioCategory(title, options);
+        mAppDialogPresenter.showDialog(title);
+    }
+
+    /** Not saved: the dub played by default stays the one of the player settings. */
+    private void selectAudioLanguage(String language) {
+        if (getPlayer() == null) {
+            return;
+        }
+
+        // The quality of the playing track in the other language (no id: any of its tracks may fit)
+        FormatItem current = getPlayer().getAudioFormat();
+        Format format = current != null && current.getTrack() != null ? current.getTrack().format : null;
+        String codecs = format != null && format.codecs != null ? format.codecs : "mp4a";
+        getPlayer().setFormat(ExoFormatItem.from(FormatItem.TYPE_AUDIO, TrackSelectorManager.RENDERER_INDEX_AUDIO,
+                null, codecs, 0, 0, 0, language, false, -1, false));
+    }
+
+    /** PlayerAudio.dc.html: "Original" or the dub ("Russian · auto"), only for a video with more than one. */
+    private void updateAudioTrackButton() {
+        if (getPlayer() == null) {
+            return;
+        }
+
+        String language = getAudioLanguage();
+        CharSequence label = null;
+
+        if (language != null && getAudioLanguages().size() > 1) {
+            label = isOriginal(language) ? getContext().getString(R.string.you_player_audio_original) :
+                    isAutoDub(language) ? getContext().getString(R.string.you_player_audio_auto, languageName(language)) :
+                    languageName(language);
+        }
+
+        getPlayer().setButtonLabel(R.id.action_audio_track, label);
+    }
+
+    /**
+     * PlayerAudio.dc.html: on or off for every video, like the quality. Off plays the same quality
+     * without HDR, on plays HDR (see {@link VideoTrack#sIsHdrEnabled}).
+     */
+    private void onHdrClicked() {
+        if (getPlayer() == null) {
+            return;
+        }
+
+        boolean enabled = !VideoTrack.sIsHdrEnabled;
+        VideoTrack.sIsHdrEnabled = enabled;
+        getPlayerTweaksData().setHdrEnabled(enabled);
+        getPlayer().setButtonState(R.id.action_hdr, enabled ? PlayerUI.BUTTON_ON : PlayerUI.BUTTON_OFF);
+
+        // The playing quality again, without its exact track (no id): the switch changes which tracks fit it
+        FormatItem current = getPlayer().getVideoFormat();
+        Format format = current != null && current.getTrack() != null ? current.getTrack().format : null;
+        if (format != null && format.codecs != null) {
+            getPlayer().setFormat(ExoFormatItem.from(FormatItem.TYPE_VIDEO, TrackSelectorManager.RENDERER_INDEX_VIDEO,
+                    null, format.codecs, format.width, format.height, format.frameRate, null, false, -1, false));
+        }
+    }
+
+    /** The HDR switch shows only for a video that has HDR tracks. */
+    private void updateHdrButton() {
+        if (getPlayer() == null) {
+            return;
+        }
+
+        boolean hasHdr = false;
+        List<FormatItem> formats = getPlayer().getVideoFormats();
+
+        if (formats != null) {
+            for (FormatItem format : formats) {
+                if (format.getTrack() != null && TrackSelectorUtil.isHdrFormat(format.getTrack().format)) {
+                    hasHdr = true;
+                    break;
+                }
+            }
+        }
+
+        int state = VideoTrack.sIsHdrEnabled ? PlayerUI.BUTTON_ON : PlayerUI.BUTTON_OFF;
+        if (getPlayer().getButtonState(R.id.action_hdr) != state) {
+            getPlayer().setButtonState(R.id.action_hdr, state);
+        }
+        getPlayer().setButtonLabel(R.id.action_hdr, hasHdr ? getContext().getString(R.string.video_feature_hdr) : null);
+    }
+
+    private String getAudioLanguage() {
+        FormatItem current = getPlayer() != null ? getPlayer().getAudioFormat() : null;
+        return current != null && !TextUtils.isEmpty(current.getLanguage()) ? current.getLanguage() : null;
+    }
+
+    /** The audio languages of the video, e.g. "en (original)", "ru (dubbed-auto)"; the original first. */
+    private List<String> getAudioLanguages() {
+        List<String> languages = new ArrayList<>();
+        List<FormatItem> formats = getPlayer() != null ? getPlayer().getAudioFormats() : null;
+
+        if (formats == null) {
+            return languages;
+        }
+
+        for (FormatItem format : formats) {
+            String language = format.getLanguage();
+            if (!TextUtils.isEmpty(language) && !languages.contains(language)) {
+                languages.add(isOriginal(language) ? 0 : languages.size(), language);
+            }
+        }
+
+        return languages;
+    }
+
+    private static boolean isOriginal(String language) {
+        return language.endsWith("(original)");
+    }
+
+    private static boolean isAutoDub(String language) {
+        return language.endsWith("(dubbed-auto)");
+    }
+
+    /** "ru (dubbed-auto)" → "Russian"; the code may have U+2010 in place of "-" ("en‐us (original)"). */
+    private static String languageName(String language) {
+        String code = language.split("[ _\\-‐]")[0];
+        String name = new Locale(code).getDisplayLanguage();
+        return name.isEmpty() ? code : name.substring(0, 1).toUpperCase() + name.substring(1);
     }
 
     private void onHighQualityClicked() {

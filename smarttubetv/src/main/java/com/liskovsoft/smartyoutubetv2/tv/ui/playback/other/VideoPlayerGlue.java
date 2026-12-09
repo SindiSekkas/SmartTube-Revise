@@ -3,6 +3,7 @@ package com.liskovsoft.smartyoutubetv2.tv.ui.playback.other;
 import android.content.Context;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
 import androidx.leanback.media.PlaybackGlueHost;
@@ -145,6 +146,11 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         putAction(new RotateAction(context));
         putAction(new FlipAction(context));
         putAction(new SoundOffAction(context));
+        // PlayerAudio.dc.html: shown only for a video with a choice, see setButtonLabel()
+        putAction(new Action(R.id.action_audio_track, context.getString(R.string.you_player_audio_track)));
+        Action hdrAction = new MultiAction(R.id.action_hdr) {}; // index 1: on
+        hdrAction.setLabel1(context.getString(R.string.video_feature_hdr));
+        putAction(hdrAction);
 
         mOptionalActions.put(mSkipPreviousAction, PlayerTweaksData.PLAYER_BUTTON_PREVIOUS);
         mOptionalActions.put(mSkipNextAction, PlayerTweaksData.PLAYER_BUTTON_NEXT);
@@ -199,6 +205,7 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
     private void arrangeActions() {
         mLeftActions.clear();
         mRightActions.clear();
+        int moreIndex = -1;
 
         switch (mLayout) {
             case LAYOUT_LIVE:
@@ -219,9 +226,13 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
                 addOnScreen(mLeftActions, mSkipNextAction);
                 addOnScreen(mRightActions, R.id.action_thumbs_up, R.id.action_thumbs_down, R.id.action_playlist_add);
                 int videoGroupSize = mRightActions.size();
-                addOnScreen(mRightActions, R.id.lb_control_high_quality, R.id.action_video_speed, R.id.lb_control_closed_captioning);
+                addOnScreen(mRightActions, R.id.action_video_speed, R.id.action_audio_track, R.id.lb_control_closed_captioning);
+                moreIndex = mRightActions.size();
+                // PlayerAudio.dc.html: quality and HDR close the group, after "More"
+                addOnScreen(mRightActions, R.id.lb_control_high_quality, R.id.action_hdr);
                 if (videoGroupSize > 0 && mRightActions.size() > videoGroupSize) {
                     mRightActions.add(videoGroupSize, mDivider);
+                    moreIndex++;
                 }
                 break;
         }
@@ -234,7 +245,7 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         }
 
         if (!mMoreActions.isEmpty()) {
-            mRightActions.add(mMoreAction);
+            mRightActions.add(moreIndex >= 0 ? moreIndex : mRightActions.size(), mMoreAction);
         }
     }
 
@@ -255,6 +266,10 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
             return mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_PLAY_PAUSE);
         }
 
+        if (action != null && (action.getId() == R.id.action_audio_track || action.getId() == R.id.action_hdr)) {
+            return !TextUtils.isEmpty(action.getLabel2());
+        }
+
         Integer button = mOptionalActions.get(action);
         return button == null || mPlayerTweaksData.isPlayerButtonEnabled(button);
     }
@@ -262,22 +277,31 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
     /** Rebuilds both groups when the video switches between regular, live and Shorts layouts. */
     private void updateLayout() {
         int layout = isShorts() ? LAYOUT_SHORTS : isLive() ? LAYOUT_LIVE : LAYOUT_REGULAR;
+
+        if (layout != mLayout) {
+            mLayout = layout;
+            rearrange();
+        }
+    }
+
+    private void rearrange() {
         PlaybackControlsRow row = getControlsRow();
 
-        if (layout == mLayout || row == null) {
-            mLayout = layout;
+        if (row == null) {
             return;
         }
 
-        mLayout = layout;
         arrangeActions();
         replace((ArrayObjectAdapter) row.getPrimaryActionsAdapter(), mLeftActions);
         replace((ArrayObjectAdapter) row.getSecondaryActionsAdapter(), mRightActions);
     }
 
+    /**
+     * One change for the whole group: emptied first, the bar would drop the focused button and the
+     * focus would fall to the progress bar.
+     */
     private static void replace(ArrayObjectAdapter adapter, List<Action> actions) {
-        adapter.clear();
-        adapter.addAll(0, actions);
+        adapter.setItems(actions, null);
     }
 
     /** Live.dc.html: "Go live" is there only while the stream plays behind its edge. */
@@ -320,9 +344,33 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
     /** Quality button, Player.dc.html: the height of the current video track, e.g. "2160p". */
     @Override
     public void setQualityInfo(String info) {
+        // The next video clears the info while it loads: the last label stays meanwhile, or the
+        // buttons beside it jump twice
+        if (TextUtils.isEmpty(info)) {
+            return;
+        }
+
         Action quality = mActions.get(R.id.lb_control_high_quality);
         quality.setLabel2(PlayerQualityLabel.from(info));
         invalidateUi(quality);
+    }
+
+    /** Text of a button that shows a value (audio track, HDR); no text hides the button. */
+    public void setButtonLabel(int buttonId, CharSequence label) {
+        Action action = mActions.get(buttonId);
+
+        if (action == null || TextUtils.equals(action.getLabel2(), label)) {
+            return;
+        }
+
+        boolean wasShown = isEnabled(action);
+        action.setLabel2(label);
+
+        if (isEnabled(action) != wasShown) {
+            rearrange();
+        } else {
+            invalidateUi(action);
+        }
     }
 
     /** Speed button, Player.dc.html: "1×", "1.5×". */

@@ -28,9 +28,13 @@ public interface PlayerUI {
     boolean isControlsShown();
     int getButtonState(int buttonId);
     void setButtonState(int buttonId, int buttonState);
+    /** Text of a button that shows a value (audio track, HDR); null hides the button. */
+    void setButtonLabel(int buttonId, CharSequence label);
     void setChannelIcon(String iconUrl);
     void setSeekPreviewTitle(String title);
     void setNextTitle(Video nextVideo);
+    /** Shows the countdown to the next video, which starts by itself at {@code nextAtUptimeMs}; 0 hides it. */
+    void setNextCountdown(long nextAtUptimeMs);
     void showDebugInfo(boolean show);
     void showSubtitles(boolean show);
     void loadStoryboard();

@@ -108,6 +108,7 @@ public final class SeekBar extends View {
     private int mSecondProgress;
     private int mMax;
     private float mDisplayedProgress;
+    private boolean mScrubAnimated = true;
 
     private AccessibilitySeekListener mAccessibilitySeekListener;
 
@@ -220,7 +221,7 @@ public final class SeekBar extends View {
         mScrubAnimator.cancel();
         mScrubAnimator.removeAllUpdateListeners();
 
-        if (isFocused() && jumpPx > ANIMATE_JUMP_PX) {
+        if (mScrubAnimated && isFocused() && jumpPx > ANIMATE_JUMP_PX) {
             float from = mDisplayedProgress;
             float to = mProgress;
             mScrubAnimator.addUpdateListener(animation -> {
@@ -232,6 +233,14 @@ public final class SeekBar extends View {
             mDisplayedProgress = mProgress;
             invalidate();
         }
+    }
+
+    /**
+     * Jumps of the thumb are animated only while the bar is on screen. A hidden panel gets no
+     * progress, so the first one after it shows must not slide in from where it was hidden.
+     */
+    public void setScrubAnimated(boolean animated) {
+        mScrubAnimated = animated;
     }
 
     /**

@@ -12,6 +12,7 @@ public class UpNextRow extends Row {
     private final PlaybackControlsRow mControlsRow;
     private Video mVideo;
     private Video mNextVideo;
+    private long mNextAt;
 
     public UpNextRow(PlaybackControlsRow controlsRow) {
         mControlsRow = controlsRow;
@@ -35,5 +36,14 @@ public class UpNextRow extends Row {
 
     public void setNextVideo(Video nextVideo) {
         mNextVideo = nextVideo;
+    }
+
+    /** When the next video starts by itself, uptime ms; 0 while nothing counts down to it. */
+    public long getNextAt() {
+        return mNextAt;
+    }
+
+    public void setNextAt(long nextAt) {
+        mNextAt = nextAt;
     }
 }

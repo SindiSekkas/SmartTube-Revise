@@ -52,6 +52,8 @@ import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoLoaderController;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerUI;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.ChatReceiver;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarSegment;
@@ -126,6 +128,7 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     private DoubleTapPlayerAdapter mDoubleTapPlayerAdapter;
     private YouTubeOverlay mYouTubeOverlay;
     private Boolean mIsControlsShownPreviously;
+    private boolean mShowControlsRowNext;
     private Video mPendingFocus;
     private String mSelectedVideoId;
 
@@ -753,6 +756,22 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
             public void onSelectedChanged() {
                 updatePlayerBackground();
             }
+
+            @Override
+            public void onCancelNext() {
+                mPlaybackPresenter.getController(VideoLoaderController.class).cancelNextCountdown();
+            }
+
+            @Override
+            public void onAutoplayChanged(boolean enabled) {
+                // For good, as the welcome screen and the settings set it: a single video stops at its end, a playlist goes on.
+                PlayerData.instance(getContext()).setPlaybackMode(enabled ? PlayerConstants.PLAYBACK_MODE_ALL : PlayerConstants.PLAYBACK_MODE_LIST);
+                setButtonState(R.id.action_repeat, PlayerData.instance(getContext()).getPlaybackMode());
+
+                if (!enabled) {
+                    mPlaybackPresenter.getController(VideoLoaderController.class).cancelNextCountdown();
+                }
+            }
         });
     }
 
@@ -1293,6 +1312,13 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
     @Override
     public void showControlsOverlay(boolean runAnimation) {
+        // Back to the controls the overlay was hidden for (see showControls), before it fades in
+        if (mShowControlsRowNext) {
+            mShowControlsRowNext = false;
+            setPlayerRowIndex(0);
+            resetFocus(); // the progress bar, as when the overlay faded out on the controls
+        }
+
         // Player.dc.html: the overlay always fades in, 220 ms (see you_player_leanback.xml)
         super.showControlsOverlay(true);
 
@@ -1374,7 +1400,13 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
         showOverlay(show);
 
-        setPlayerRowIndex(0);
+        // Scrolled to the controls while the overlay fades out, they flash over the video (a related
+        // video picked or comments opened from Up next): hidden, it scrolls when it shows again
+        if (show) {
+            setPlayerRowIndex(0);
+        } else {
+            mShowControlsRowNext = true;
+        }
     }
 
     @Override
@@ -1390,6 +1422,13 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     public void setButtonState(int buttonId, int buttonState) {
         if (mPlayerGlue != null) {
             mPlayerGlue.setButtonState(buttonId, buttonState);
+        }
+    }
+
+    @Override
+    public void setButtonLabel(int buttonId, CharSequence label) {
+        if (mPlayerGlue != null) {
+            mPlayerGlue.setButtonLabel(buttonId, label);
         }
     }
 
@@ -1417,6 +1456,14 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
         if (mUpNextRow != null) {
             mUpNextRow.setNextVideo(nextVideo);
+            notifyUpNextChanged();
+        }
+    }
+
+    @Override
+    public void setNextCountdown(long nextAtUptimeMs) {
+        if (mUpNextRow != null && mUpNextRow.getNextAt() != nextAtUptimeMs) {
+            mUpNextRow.setNextAt(nextAtUptimeMs);
             notifyUpNextChanged();
         }
     }

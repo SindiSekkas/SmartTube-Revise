@@ -112,6 +112,8 @@ public class PlayerTweaksData implements ProfileChangeListener {
     private boolean mIsSuggestionsHorizontallyScrolled;
     private boolean mIsQueueRespectsPlaybackMode;
     private boolean mIsLiveEdgeEnabled;
+    /** HDR switch of the player: -1 until the user flips it, then 0 (off) or 1 (on). */
+    private int mHdrMode;
     private final Runnable mPersistDataInt = this::persistDataInt;
 
     private PlayerTweaksData(Context context) {
@@ -715,6 +717,16 @@ public class PlayerTweaksData implements ProfileChangeListener {
         persistData();
     }
 
+    /** @param byDefault the state until the user flips the switch (on for an HDR screen) */
+    public boolean isHdrEnabled(boolean byDefault) {
+        return mHdrMode == -1 ? byDefault : mHdrMode == 1;
+    }
+
+    public void setHdrEnabled(boolean enable) {
+        mHdrMode = enable ? 1 : 0;
+        persistData();
+    }
+
     private void restoreData() {
         String data = mPrefs.getProfileData(VIDEO_PLAYER_TWEAKS_DATA);
 
@@ -790,6 +802,7 @@ public class PlayerTweaksData implements ProfileChangeListener {
         //mIsSabrLiveEnabled = Helpers.parseBoolean(split, 61, false);
         mIsLiveEdgeEnabled = Helpers.parseBoolean(split, 62, false);
         mIsQuickSkipChaptersEnabled = Helpers.parseBoolean(split, 63, false);
+        mHdrMode = Helpers.parseInt(split, 64, -1);
 
         updateDefaultValues();
     }
@@ -818,7 +831,7 @@ public class PlayerTweaksData implements ProfileChangeListener {
                 mIsOculusQuestFixEnabled, null, mIsExtraLongSpeedListEnabled, mIsQuickSkipVideosEnabled, mIsNetworkErrorFixingDisabled, mIsCommentsPlacedLeft,
                 null, mIsAudioFocusEnabled, mIsDontResizeVideoToFitDialogEnabled, mIsSuggestionsHorizontallyScrolled,
                 mIsQuickSkipShortsAltEnabled, mIsQuickSkipVideosAltEnabled, mIsAudioTimeStretchingEnabled, mIsQueueRespectsPlaybackMode, null,
-                mIsLiveEdgeEnabled, mIsQuickSkipChaptersEnabled
+                mIsLiveEdgeEnabled, mIsQuickSkipChaptersEnabled, mHdrMode
                 ));
     }
 

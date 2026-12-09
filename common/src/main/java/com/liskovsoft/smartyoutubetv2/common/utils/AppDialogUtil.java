@@ -53,6 +53,7 @@ import com.liskovsoft.youtubeapi.playlist.impl.YouTubePlaylistInfo;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -300,8 +301,9 @@ public class AppDialogUtil {
         //                setFormat(noVideo, playerData, onFormatSelected),
         //        isPresetSelection && Helpers.equals(noVideo, selectedFormat)));
 
+        // No preset means the default format: the best the device plays, HDR included on an HDR screen.
         result.add(0, UiOptionItem.from(
-                context.getString(R.string.option_disabled),
+                context.getString(R.string.video_preset_max),
                 optionItem -> setFormat(playerData.getDefaultVideoFormat(), playerData, onFormatSelected),
                 !isPresetSelection));
 
@@ -351,28 +353,22 @@ public class AppDialogUtil {
 
         List<OptionItem> options = new ArrayList<>();
 
-        List<String> addedCodes = new ArrayList<>();
         List<String> lastLanguages = playerData.getLastAudioLanguages();
 
-        for (Locale locale : Locale.getAvailableLocales()) {
-            String languageCode = locale.getLanguage().toLowerCase();
+        for (String[] language : getLanguages()) {
+            String languageCode = language[0];
 
-            if (addedCodes.contains(languageCode) || lastLanguages.contains(languageCode)) {
+            if (lastLanguages.contains(languageCode)) {
                 continue;
             }
 
-            options.add(UiOptionItem.from(locale.getDisplayLanguage(),
+            options.add(UiOptionItem.from(language[1],
                     optionItem -> {
                         playerData.setAudioLanguage(languageCode);
                         onSetCallback.run();
                     },
                     languageCode.equals(playerData.getAudioLanguage())));
-            addedCodes.add(languageCode);
         }
-
-        // NOTE: Comparator.comparing API >= 24
-        // Alphabetical order
-        Collections.sort(options, (o1, o2) -> ((String) o1.getTitle()).compareTo((String) o2.getTitle()));
 
         int idx = 0;
 
@@ -399,6 +395,47 @@ public class AppDialogUtil {
                 "".equals(playerData.getAudioLanguage())));
 
         return OptionCategory.from(AUDIO_LANGUAGE_ID, OptionCategory.TYPE_RADIO_LIST, title, options);
+    }
+
+    private static List<String[]> sLanguages;
+    private static Locale sLanguagesLocale;
+
+    /**
+     * Every language the system knows, as {code, name} in name order. Building it asks ICU for a
+     * thousand locales, which takes a weak TV most of a second, so it is built once per interface
+     * language; {@link #preloadLanguages} builds it ahead, off the main thread.
+     */
+    private static synchronized List<String[]> getLanguages() {
+        Locale uiLocale = Locale.getDefault();
+
+        if (sLanguages == null || !uiLocale.equals(sLanguagesLocale)) {
+            Map<String, String> names = new HashMap<>();
+
+            for (Locale locale : Locale.getAvailableLocales()) {
+                String code = locale.getLanguage().toLowerCase();
+
+                if (!names.containsKey(code)) {
+                    names.put(code, locale.getDisplayLanguage());
+                }
+            }
+
+            List<String[]> languages = new ArrayList<>();
+            for (Entry<String, String> name : names.entrySet()) {
+                languages.add(new String[] {name.getKey(), name.getValue()});
+            }
+            // NOTE: Comparator.comparing API >= 24
+            Collections.sort(languages, (l1, l2) -> l1[1].compareTo(l2[1]));
+
+            sLanguages = languages;
+            sLanguagesLocale = uiLocale;
+        }
+
+        return sLanguages;
+    }
+
+    /** Builds the language list in the background, so the audio language option opens without a wait. */
+    public static void preloadLanguages() {
+        new Thread(AppDialogUtil::getLanguages, "preload-languages").start();
     }
 
     public static OptionCategory createAudioDelayCategory(Context context) {

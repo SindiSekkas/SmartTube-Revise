@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_player_autoplay">Автоплей</string>
+    <string name="you_player_next_in">Далее через %d с</string>
+    <string name="you_player_next_cancel">Не включать</string>
+</resources>

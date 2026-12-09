@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 import android.os.Build.VERSION;
+import android.os.SystemClock;
 
 import com.liskovsoft.mediaserviceinterfaces.MediaItemService;
 import com.liskovsoft.mediaserviceinterfaces.ServiceManager;
@@ -30,6 +31,8 @@ import io.reactivex.disposables.Disposable;
 
 public class VideoLoaderController extends BasePlayerController {
     private static final String TAG = VideoLoaderController.class.getSimpleName();
+    /** With autoplay on, a suggested video starts this long after the current one ends, so it can be called off. */
+    private static final long NEXT_COUNTDOWN_MS = 10_000;
     private static final int MIN_SHUFFLE_SIZE = 30;
     private final Playlist mPlaylist;
     private Video mPendingVideo;
@@ -76,6 +79,8 @@ public class VideoLoaderController extends BasePlayerController {
         if (item == null) {
             return;
         }
+
+        cancelNextCountdown();
 
         item.isShuffled = false;
 
@@ -180,6 +185,39 @@ public class VideoLoaderController extends BasePlayerController {
             getAppDialogPresenter().setOnFinish(mOnApplyPlaybackMode);
         } else {
             applyPlaybackMode(playbackMode);
+        }
+    }
+
+    @Override
+    public void onPlay() {
+        // Played again (from the start or after a seek back): the next video isn't coming.
+        cancelNextCountdown();
+    }
+
+    /**
+     * The video ended with autoplay on. A queue or a playlist goes straight on; a suggested video
+     * starts after a countdown on the Up next card, where "Don't play" or the autoplay switch call it off.
+     */
+    private void startNextCountdown() {
+        Video video = getVideo();
+
+        if (mPlaylist.getNext() != null || (video != null && video.hasNextPlaylist())) {
+            loadNext();
+            return;
+        }
+
+        stopPlayback();
+        Utils.removeCallbacks(mLoadNext);
+        getPlayer().setNextCountdown(SystemClock.uptimeMillis() + NEXT_COUNTDOWN_MS);
+        Utils.postDelayed(mLoadNext, NEXT_COUNTDOWN_MS);
+    }
+
+    /** Calls off the next video that the end of this one started counting down to. */
+    public void cancelNextCountdown() {
+        Utils.removeCallbacks(mLoadNext);
+
+        if (getPlayer() != null) {
+            getPlayer().setNextCountdown(0);
         }
     }
 
@@ -421,7 +459,7 @@ public class VideoLoaderController extends BasePlayerController {
                 }
             case PlayerConstants.PLAYBACK_MODE_ALL:
             case PlayerConstants.PLAYBACK_MODE_SHUFFLE:
-                loadNext();
+                startNextCountdown();
                 break;
             case PlayerConstants.PLAYBACK_MODE_ONE:
                 if (VERSION.SDK_INT <= 19) {

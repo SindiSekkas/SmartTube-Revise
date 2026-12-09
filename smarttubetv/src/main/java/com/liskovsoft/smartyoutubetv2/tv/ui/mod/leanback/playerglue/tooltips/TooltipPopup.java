@@ -175,11 +175,11 @@ class TooltipPopup {
                 outParams.y = yBelow;
             }
         } else {
-            // MOD: the player controls sit at the bottom of the screen, so prefer the space above them
-            if (yAbove >= 0) {
-                outParams.y = yAbove;
-            } else {
+            // MOD: below the player buttons, over the "Up next" hint: above them it covers the time
+            if (yBelow + tooltipHeight <= mTmpDisplayFrame.height()) {
                 outParams.y = yBelow;
+            } else {
+                outParams.y = yAbove;
             }
         }
     }

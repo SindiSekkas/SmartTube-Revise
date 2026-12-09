@@ -123,13 +123,65 @@
                 android:clipChildren="false"
                 android:orientation="vertical">
 
-                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/you_player_up_next"
-                    android:textColor="@color/you_text_secondary"
-                    android:textSize="10.5sp"
-                    app:youFont="bodySemibold" />
+                <!-- "Up next" (or the countdown to it) and the autoplay switch on the right -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                        android:id="@+id/you_player_next_label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/you_player_up_next"
+                        android:textColor="@color/you_text_secondary"
+                        android:textSize="10.5sp"
+                        app:youFont="bodySemibold" />
+
+                    <!-- 5 dp larger than the pill on every side: the focus ring is drawn there -->
+                    <LinearLayout
+                        android:id="@+id/you_player_next_autoplay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginTop="-7dp"
+                        android:layout_marginRight="-5dp"
+                        android:layout_marginBottom="-7dp"
+                        android:background="@drawable/you_btn_secondary"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="15dp"
+                        android:paddingRight="10dp">
+
+                        <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/you_player_autoplay"
+                            android:textColor="@color/you_text"
+                            android:textSize="10sp"
+                            app:youFont="bodySemibold" />
+
+                        <FrameLayout
+                            android:id="@+id/you_player_next_autoplay_switch"
+                            android:layout_width="26dp"
+                            android:layout_height="15dp"
+                            android:layout_marginLeft="7dp"
+                            android:background="@drawable/you_onboarding_switch"
+                            android:padding="1.5dp">
+
+                            <View
+                                android:id="@+id/you_player_next_autoplay_knob"
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:background="@drawable/you_onboarding_knob" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </LinearLayout>
 
                 <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
                     android:id="@+id/you_player_next_title"
@@ -154,12 +206,19 @@
                     android:textSize="10sp" />
 
                 <LinearLayout
-                    android:id="@+id/you_player_next_watch"
                     android:layout_width="wrap_content"
-                    android:layout_height="46dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginLeft="-5dp"
                     android:layout_marginTop="7dp"
                     android:layout_marginBottom="-5dp"
+                    android:clipChildren="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/you_player_next_watch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
                     android:background="@drawable/you_btn_primary"
                     android:focusable="true"
                     android:gravity="center_vertical"
@@ -182,6 +241,24 @@
                         android:textColor="@color/you_on_accent"
                         android:textSize="11sp"
                         app:youFont="bodyExtraBold" />
+                </LinearLayout>
+
+                <!-- Calls off the countdown to the next video; shown only while it runs -->
+                <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                    android:id="@+id/you_player_next_cancel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:layout_marginLeft="-3dp"
+                    android:background="@drawable/you_btn_secondary"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingLeft="21dp"
+                    android:paddingRight="21dp"
+                    android:text="@string/you_player_next_cancel"
+                    android:textColor="@color/you_text"
+                    android:textSize="11sp"
+                    android:visibility="gone"
+                    app:youFont="bodySemibold" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

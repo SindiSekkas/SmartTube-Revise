@@ -28,9 +28,20 @@ final class ChannelAvatar {
         initials.setTextColor(tint[1]);
         initials.setText(initials(name));
 
+        // The next video of the same channel resets the picture until its metadata brings the same
+        // one back: the picture stays meanwhile instead of turning into the initials, and isn't loaded again
+        String channel = name != null ? name.toString() : null;
+        String[] shown = (String[]) image.getTag(R.id.you_player_avatar_image); // {channel, url}
+        boolean sameChannel = shown != null && TextUtils.equals(shown[0], channel);
+
+        if (sameChannel && (TextUtils.isEmpty(iconUrl) || iconUrl.equals(shown[1]))) {
+            return;
+        }
+
         if (TextUtils.isEmpty(iconUrl)) {
             Glide.with(context.getApplicationContext()).clear(image);
             image.setImageDrawable(null);
+            image.setTag(R.id.you_player_avatar_image, null);
             return;
         }
 
@@ -39,6 +50,7 @@ final class ChannelAvatar {
                 .circleCrop()
                 .transition(DrawableTransitionOptions.withCrossFade(150))
                 .into(image);
+        image.setTag(R.id.you_player_avatar_image, new String[] {channel, iconUrl});
     }
 
     /** "Техно Гараж" → "ТГ", "dimon_pc" → "D". */

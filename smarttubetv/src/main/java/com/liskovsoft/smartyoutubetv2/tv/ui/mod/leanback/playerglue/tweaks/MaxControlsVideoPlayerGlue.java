@@ -11,6 +11,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.LiveStatePro
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarSegment;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.controller.PlayerView;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.framedrops.PlaybackTransportControlGlue;
+import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tooltips.TooltipCompatHandler;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlaybackTransportRowPresenter.TopEdgeFocusListener;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlaybackTransportRowPresenter.ViewHolder;
 import com.liskovsoft.smartyoutubetv2.tv.you.player.PlayerTitlePresenter;
@@ -79,10 +80,23 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
 
     @Override
     public void setControlsVisibility(boolean show) {
+        ViewHolder vh = getTransportViewHolder();
+
+        // The panel shows the thumb where the video is, not sliding from where it was hidden
+        if (vh != null) {
+            vh.mProgressBar.setScrubAnimated(false);
+        }
+
         super.setControlsVisibility(show);
 
-        if (getTransportViewHolder() != null) {
-            getTransportViewHolder().setDateVisibility(show);
+        if (vh != null) {
+            vh.setDateVisibility(show);
+            vh.mProgressBar.setScrubAnimated(show);
+        }
+
+        if (!show) {
+            // A button tooltip fades out with the panel instead of staying over the video
+            TooltipCompatHandler.hideActive();
         }
     }
 
@@ -133,16 +147,15 @@ public abstract class MaxControlsVideoPlayerGlue<T extends PlayerAdapter>
         return mVideo != null && mVideo.isLive;
     }
 
-    /** True while a live stream plays noticeably behind its live edge. */
+    /** True while a live stream plays noticeably behind its live edge (the same state as the "behind by" label). */
     protected boolean isBehindLiveEdge() {
-        PlaybackControlsRow row = getControlsRow();
-        return isLive() && !isSeekBlocked() && row != null
-                && row.getDuration() - row.getCurrentPosition() > PlaybackTransportRowPresenter.LIVE_EDGE_MS;
+        ViewHolder vh = getTransportViewHolder();
+        return isLive() && !isSeekBlocked() && vh != null && vh.mIsBehindLive;
     }
 
     private void applyVideo(ViewHolder viewHolder) {
         viewHolder.setLive(isLive());
-        viewHolder.setShorts(isShorts());
+        viewHolder.setShorts(isShorts(), isControlsVisible());
         viewHolder.getShorts().bind(mVideo, mChannelIconUrl);
     }
 

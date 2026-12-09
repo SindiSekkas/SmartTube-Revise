@@ -42,5 +42,14 @@
             android:textColor="@color/you_text"
             android:textSize="10.5sp"
             app:youFont="bodyBold" />
+
+        <!-- The HDR switch, PlayerAudio.dc.html -->
+        <com.liskovsoft.smartyoutubetv2.tv.you.dialogs.ToggleView
+            android:id="@+id/toggle"
+            android:layout_width="26dp"
+            android:layout_height="15dp"
+            android:layout_marginLeft="6dp"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
     </LinearLayout>
 </com.liskovsoft.smartyoutubetv2.tv.you.player.PlayerButtonView>

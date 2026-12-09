@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Audio track button and panel of the player, PlayerAudio and Audio mockups. -->
+<resources>
+    <string name="you_player_audio_track">Audio track</string>
+    <string name="you_player_audio_original">Original</string>
+    <string name="you_player_audio_author">%s · author\'s voice</string>
+    <string name="you_player_audio_auto">%s · auto</string>
+    <string name="you_player_audio_auto_translation">YouTube auto-translation</string>
+</resources>

@@ -1,8 +1,11 @@
 package com.liskovsoft.smartyoutubetv2.common.exoplayer.controller;
 
+import android.annotation.TargetApi;
 import android.content.Context;
 import android.os.Build;
 import android.os.Build.VERSION;
+import android.view.Display.HdrCapabilities;
+import android.view.WindowManager;
 
 import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.ExoPlaybackException;
@@ -76,9 +79,22 @@ public class ExoPlayerController implements Player.EventListener, LiveStateProvi
         mMediaSourceFactory.setTrackErrorFixer(new TrackErrorFixer(mTrackSelectorManager));
         mEventListener = eventListener;
         
+        VideoTrack.sIsHdrEnabled = playerTweaksData.isHdrEnabled(isHdrDisplay(context));
         applyShield720pFix();
         VideoTrack.sIsAltPresetsEnabled = playerTweaksData.isAltPresetsEnabled();
         MediaTrack.setAvcOverVp9Preferred(playerTweaksData.isAvcOverVp9Preferred());
+    }
+
+    /** Whether the screen shows HDR: the HDR switch of the player is on for it until the user flips it. */
+    private static boolean isHdrDisplay(Context context) {
+        return VERSION.SDK_INT >= 24 && isHdrDisplayApi24(context);
+    }
+
+    @TargetApi(24)
+    private static boolean isHdrDisplayApi24(Context context) {
+        WindowManager windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+        HdrCapabilities capabilities = windowManager != null ? windowManager.getDefaultDisplay().getHdrCapabilities() : null;
+        return capabilities != null && capabilities.getSupportedHdrTypes().length > 0;
     }
 
     private void applyShield720pFix() {

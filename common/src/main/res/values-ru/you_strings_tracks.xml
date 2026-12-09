@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_player_audio_track">Звуковая дорожка</string>
+    <string name="you_player_audio_original">Оригинал</string>
+    <string name="you_player_audio_author">%s · голос автора</string>
+    <string name="you_player_audio_auto">%s · авто</string>
+    <string name="you_player_audio_auto_translation">Автоматический перевод YouTube</string>
+</resources>

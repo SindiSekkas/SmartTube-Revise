@@ -39,6 +39,7 @@ public class StoryboardManager {
     private int mCurrentImgNum = -1;
     private final Set<Integer> mCachedImageNums = new ArraySet<>();
     private int mSeekDirection = DIRECTION_RIGHT;
+    private int mPreviewRequest;
 
     public interface Callback {
         void onBitmapLoaded(Bitmap bitmap);
@@ -142,6 +143,10 @@ public class StoryboardManager {
 
         //Log.d(TAG, "Loading preview. Position: %s, groupNum: %s, groupDurationMS: %s, groupSize", currentPosition, groupNum, mStoryboard.getGroupDurationMS(), size);
 
+        // The preview card shows one frame: an earlier request that loads later (its storyboard
+        // image wasn't cached yet) must not replace the frame of a newer one
+        int request = ++mPreviewRequest;
+
         Glide.with(mContext)
                 .asBitmap()
                 .load(mStoryboard.getGroupUrl(groupNum))
@@ -152,7 +157,9 @@ public class StoryboardManager {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                         //Log.d(TAG, "onPreviewLoaded: image hashCode: %s", resource.hashCode());
-                        callback.onBitmapLoaded(resource);
+                        if (request == mPreviewRequest) {
+                            callback.onBitmapLoaded(resource);
+                        }
                     }
 
                     @Override

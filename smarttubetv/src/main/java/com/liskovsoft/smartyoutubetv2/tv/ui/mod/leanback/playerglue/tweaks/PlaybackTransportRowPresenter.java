@@ -19,6 +19,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Build;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -73,6 +74,8 @@ import java.util.List;
 public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
     /** A live stream played closer to its edge than this is shown as live, not as behind. */
     public static final long LIVE_EDGE_MS = 20_000;
+    /** ...and further than the edge plus this is shown as behind, see onSetCurrentPositionLabel(). */
+    private static final long LIVE_EDGE_HYSTERESIS_MS = 10_000;
     private static final String MINUS = "\u2212";
 
     static class BoundData extends ControlBarPresenter.BoundData {
@@ -113,6 +116,8 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         final String mEndingTimeFormat;
         final String mBehindLiveFormat;
         boolean mIsLive;
+        /** Live stream noticeably behind its edge: the "behind by" label and "Go live" show. */
+        boolean mIsBehindLive;
         boolean mIsShorts;
         boolean mHasSidePanel;
         long mTotalTimeInMs = Long.MIN_VALUE;
@@ -719,9 +724,9 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             formatTime(totalTimeMs, mTempBuilder);
             if (mIsLive) {
                 // Live.dc.html: the stream length is on the right
-                mEndingTime.setText(mTempBuilder.toString());
+                setText(mEndingTime, mTempBuilder);
             } else {
-                mTotalTime.setText(mTempBuilder.toString());
+                setText(mTotalTime, mTempBuilder);
             }
         }
 
@@ -748,13 +753,16 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
          */
         protected void onSetCurrentPositionLabel(long currentTimeMs) {
             if (mIsLive) {
-                // Live.dc.html: "behind by 2:14" while not at the live edge
+                // Live.dc.html: "behind by 2:14" while not at the live edge. The lag jitters by a
+                // segment ("Go live" leaves the stream 15 s behind), so it takes 10 s more to turn
+                // "behind" on than to turn it off, or the label and "Go live" blink.
                 long behindMs = mTotalTimeInMs - currentTimeMs;
+                mIsBehindLive = behindMs > (mIsBehindLive ? LIVE_EDGE_MS : LIVE_EDGE_MS + LIVE_EDGE_HYSTERESIS_MS);
                 formatTime(behindMs, mTempBuilder);
-                mCurrentTime.setText(behindMs > LIVE_EDGE_MS ? String.format(mBehindLiveFormat, mTempBuilder) : "");
+                setText(mCurrentTime, mIsBehindLive ? String.format(mBehindLiveFormat, mTempBuilder) : "");
             } else {
                 formatTime(currentTimeMs, mTempBuilder);
-                mCurrentTime.setText(mTempBuilder.toString());
+                setText(mCurrentTime, mTempBuilder);
             }
 
             if (mIsShorts && mTotalTimeInMs > 0) {
@@ -804,10 +812,10 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
 
             if (mPlayerData.isRemainingTimeEnabled()) {
                 formatTime(remainingTimeMs, mTempBuilder);
-                mEndingTime.setText(MINUS + mTempBuilder);
+                setText(mEndingTime, MINUS + mTempBuilder);
                 mEndingTime.setVisibility(View.VISIBLE);
             } else if (mPlayerData.isEndingTimeEnabled()) {
-                mEndingTime.setText(String.format(mEndingTimeFormat,
+                setText(mEndingTime, String.format(mEndingTimeFormat,
                         DateHelper.toShortTime(System.currentTimeMillis() + remainingTimeMs)));
                 mEndingTime.setVisibility(View.VISIBLE);
             } else {
@@ -837,11 +845,26 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         }
 
         /** Switches between the regular overlay and the Shorts layout. */
-        void setShorts(boolean shorts) {
+        void setShorts(boolean shorts, boolean controlsShown) {
+            // Focus in the block that hides would fall to the first focusable left (the progress bar,
+            // or the top edge that hides the overlay): it moves to the block that shows, before the old one hides
+            boolean moveFocus = shorts != mIsShorts && view.hasFocus();
             mIsShorts = shorts;
             mDescriptionDock.setVisibility(shorts ? View.INVISIBLE : View.VISIBLE);
-            mBottomBlock.setVisibility(shorts ? View.GONE : View.VISIBLE);
-            mShorts.setVisible(shorts);
+            if (shorts) {
+                mShorts.setVisible(true);
+                if (moveFocus) {
+                    mShortsColumnVh.view.requestFocus();
+                }
+                mBottomBlock.setVisibility(View.GONE);
+            } else {
+                mBottomBlock.setVisibility(View.VISIBLE);
+                if (moveFocus) {
+                    // Hidden controls keep the focus on the progress bar, where OK pauses
+                    (controlsShown ? mControlsVh.view : mProgressBar).requestFocus();
+                }
+                mShorts.setVisible(false);
+            }
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) mTopBlock.getLayoutParams();
             lp.topMargin = YouViews.dp(view.getContext(), shorts ? 32 : 28);
             mTopBlock.setLayoutParams(lp);
@@ -897,6 +920,16 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             timeMs = (long) (timeMs / mPlayerData.getSpeed());
 
             return timeMs >= 0 ? timeMs : 0;
+        }
+    }
+
+    /**
+     * The time labels get a value ten times a second. setText lays out a wrap_content label again
+     * even for the same text, so only a new text is set (Profile HWUI showed ~10 layouts a second).
+     */
+    static void setText(TextView view, CharSequence text) {
+        if (!TextUtils.equals(view.getText(), text)) {
+            view.setText(text);
         }
     }
 
