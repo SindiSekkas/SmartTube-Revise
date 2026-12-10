@@ -132,12 +132,14 @@ public class HQDialogController extends BasePlayerController {
         getPlayerTweaksData().setHdrEnabled(enabled);
         getPlayer().setButtonState(R.id.action_hdr, enabled ? PlayerUI.BUTTON_ON : PlayerUI.BUTTON_OFF);
 
-        // The playing quality again, without its exact track (no id): the switch changes which tracks fit it
+        // The playing quality again as a preset (no id), so the switch decides which track fits it.
+        // A preset: a plain item of the same size, rate and codecs counts as the playing one, and
+        // the player would keep the track it has.
         FormatItem current = getPlayer().getVideoFormat();
         Format format = current != null && current.getTrack() != null ? current.getTrack().format : null;
         if (format != null && format.codecs != null) {
             getPlayer().setFormat(ExoFormatItem.from(FormatItem.TYPE_VIDEO, TrackSelectorManager.RENDERER_INDEX_VIDEO,
-                    null, format.codecs, format.width, format.height, format.frameRate, null, false, -1, false));
+                    null, format.codecs, format.width, format.height, format.frameRate, null, true, -1, false));
         }
     }
 

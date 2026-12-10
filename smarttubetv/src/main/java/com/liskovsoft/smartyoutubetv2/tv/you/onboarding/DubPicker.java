@@ -86,8 +86,8 @@ public final class DubPicker extends FrameLayout {
         VerticalGridView grid = new VerticalGridView(context);
         mGrid = grid;
         grid.setNumColumns(2);
-        grid.setClipToPadding(false);
-        grid.setClipChildren(false);
+        // Clipped: scrolled languages go under its top edge, not over the text above it. Each item
+        // keeps its focus ring inside its own bounds.
         grid.setAdapter(new LanguageAdapter(selected));
         int ring = YouViews.dp(context, 3);
         LinearLayout.LayoutParams gridLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1);
