@@ -1,5 +1,4 @@
-Your own screens for typing text and passwords, with capital letters on the keyboard
-Linking a phone shows the code for the YouTube app in big digits
-Links and videos go to the phone as a QR code the TV draws itself
-Proxy panel: changes apply at once, with a connection check
-Import subscriptions from the phone: scan the code on the TV and send the file
+A video stops at its end and plays its original audio by default; the welcome screen asks about both
+Before the next video: a countdown with "Don't play", and an autoplay switch on the Up next card
+In the player: an audio track button for dubbed videos and an HDR switch
+Home, channels, search, settings and the player: over 30 fixes for jumps, flicker and lost focus

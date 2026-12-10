@@ -193,8 +193,8 @@ android {
         styou {
             // "you": the redesigned build. No crash reporting to the upstream Firebase project.
             applicationId "app.you"
-            versionCode 3
-            versionName "0.3.0"
+            versionCode 4
+            versionName "0.4.0"
             // Modules without a "styou" flavor build their F-Droid variant: no Crashlytics, no upstream updates.
             matchingFallbacks = ['stfdroid']
             targetSdkVersion project.properties.compileSdkVersion
