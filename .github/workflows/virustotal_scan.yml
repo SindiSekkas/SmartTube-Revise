@@ -39,19 +39,30 @@ jobs:
         run: |
           gh release download "$TAG_NAME" --pattern "*.apk"
 
+      # On a release event the action matches `files` against the release's asset names as a regular
+      # expression ("*.apk" fails there with "Nothing to repeat"); run by hand, it globs local files.
       - name: VirusTotal Scan
-        if: ${{ env.HAS_VT_KEY == 'true' }}
-        id: vt
+        if: ${{ env.HAS_VT_KEY == 'true' && github.event_name == 'release' }}
+        id: vt_release
         uses: crazy-max/ghaction-virustotal@936d8c5c00afe97d3d9a1af26d017cfdf26800a2 # v5.0.0
         with:
           vt_api_key: ${{ secrets.VIRUS_TOTAL_API_KEY }}
-          # On a release event the action matches this against the release's asset names, otherwise against local files
+          files: |
+            \.apk$
+          request_rate: 4
+
+      - name: VirusTotal Scan (by hand)
+        if: ${{ env.HAS_VT_KEY == 'true' && github.event_name != 'release' }}
+        id: vt_manual
+        uses: crazy-max/ghaction-virustotal@936d8c5c00afe97d3d9a1af26d017cfdf26800a2 # v5.0.0
+        with:
+          vt_api_key: ${{ secrets.VIRUS_TOTAL_API_KEY }}
           files: |
             *.apk
           request_rate: 4
 
       - name: Generate Report
-        if: steps.vt.outputs.analysis != ''
+        if: (steps.vt_release.outputs.analysis != '' || steps.vt_manual.outputs.analysis != '')
         env:
           VT_API_KEY: ${{ secrets.VIRUS_TOTAL_API_KEY }}
         run: |
@@ -88,7 +99,7 @@ jobs:
           done
 
       - name: Update Release Notes
-        if: steps.vt.outputs.analysis != ''
+        if: (steps.vt_release.outputs.analysis != '' || steps.vt_manual.outputs.analysis != '')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
