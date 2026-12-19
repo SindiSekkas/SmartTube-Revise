@@ -358,7 +358,7 @@ public class SuggestionsController extends BasePlayerController {
         }
 
         // Frees a lot of memory
-        if (video.isRemote || !getPlayer().isSuggestionsShown()) {
+        if (video.isRemote || !getPlayer().isSuggestionsSelected()) {
             getPlayer().clearSuggestions();
         }
     }
@@ -377,8 +377,9 @@ public class SuggestionsController extends BasePlayerController {
             return;
         }
 
-        if (!video.isRemote && getPlayer().isSuggestionsShown()) {
+        if (!video.isRemote && getPlayer().isSuggestionsSelected()) {
             Log.d(TAG, "Suggestions is opened. Seems that user want to stay here.");
+            replaceChapters(mediaItemMetadata);
             return;
         }
 
@@ -573,6 +574,18 @@ public class SuggestionsController extends BasePlayerController {
         appendChapterSuggestionsIfNeeded();
         startChapterNotificationServiceIfNeeded();
         focusCurrentChapter();
+    }
+
+    /** The suggestions stay as they are, but the chapters of the previous video would seek in this one. */
+    private void replaceChapters(MediaItemMetadata mediaItemMetadata) {
+        VideoGroup topRow = getPlayer().getSuggestionsByIndex(0);
+
+        if (topRow != null && topRow.isChapters()) {
+            getPlayer().removeSuggestions(VideoGroup.from(new ArrayList<>(topRow.getVideos()))); // a copy: topRow is the row's own list
+        }
+
+        mChapters = mediaItemMetadata.getChapters();
+        addChapterMarkersIfNeeded();
     }
 
     private void appendSectionPlaylistIfNeeded(Video video) {

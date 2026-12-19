@@ -24,6 +24,8 @@ public interface PlayerUI {
     boolean isOverlayShown();
     void showSuggestions(boolean show);
     boolean isSuggestionsShown();
+    /** A suggestions row is picked, not the controls or the Up next card, which opens by itself when a video ends. */
+    boolean isSuggestionsSelected();
     void showControls(boolean show);
     boolean isControlsShown();
     int getButtonState(int buttonId);

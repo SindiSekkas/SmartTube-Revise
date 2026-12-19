@@ -137,6 +137,11 @@ public class EmbedPlayerView extends PlayerView implements PlaybackView {
     }
 
     @Override
+    public boolean isSuggestionsSelected() {
+        return false;
+    }
+
+    @Override
     public void showControls(boolean show) {
 
     }
