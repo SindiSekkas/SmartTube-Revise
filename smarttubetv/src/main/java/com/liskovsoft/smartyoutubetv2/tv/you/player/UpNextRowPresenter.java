@@ -14,7 +14,6 @@ import androidx.leanback.widget.PlaybackControlsRow;
 import androidx.leanback.widget.RowPresenter;
 import com.liskovsoft.googlecommon.common.helpers.ServiceHelper;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
-import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFormat;
@@ -108,6 +107,11 @@ public class UpNextRowPresenter extends RowPresenter {
             mNowDuration.setText(" / " + ServiceHelper.millisToTimeText(duration));
             mNowProgress.setScaleX(duration > 0 ? Math.min(1f, (float) position / duration) : 0);
             updateCountdown();
+
+            // The mode can also change in the player's menu while the card is there
+            if (mAutoplay.isActivated() != isAutoplay(view)) {
+                showAutoplay(!mAutoplay.isActivated(), true);
+            }
         }
 
         /** "Next in 8 s" while the next video counts down, "Up next" otherwise; the text changes once a second at most. */
@@ -145,6 +149,8 @@ public class UpNextRowPresenter extends RowPresenter {
         mListener = listener;
         setHeaderPresenter(null);
         setSelectEffectEnabled(false);
+        // Or the row passes its own "activated" down to the autoplay switch, which then shows on while it's off
+        setSyncActivatePolicy(SYNC_ACTIVATED_CUSTOM);
     }
 
     @Override
@@ -228,8 +234,7 @@ public class UpNextRowPresenter extends RowPresenter {
     }
 
     private static boolean isAutoplay(View view) {
-        int mode = PlayerData.instance(view.getContext()).getPlaybackMode();
-        return mode == PlayerConstants.PLAYBACK_MODE_ALL || mode == PlayerConstants.PLAYBACK_MODE_SHUFFLE;
+        return PlayerData.instance(view.getContext()).isAutoplayEnabled();
     }
 
     @Override

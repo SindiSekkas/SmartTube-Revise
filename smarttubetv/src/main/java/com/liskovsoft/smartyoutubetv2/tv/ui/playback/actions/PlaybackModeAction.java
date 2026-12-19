@@ -9,6 +9,8 @@ import androidx.leanback.widget.PlaybackControlsRow.MultiAction;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
+import java.util.Arrays;
+
 /**
  * An action for displaying two repeat states: none and all.
  */
@@ -57,14 +59,8 @@ public class PlaybackModeAction extends MultiAction {
         setDrawables(drawables);
 
         String[] labels = new String[drawables.length];
-        // Note, labels denote the action taken when clicked
-        labels[INDEX_NONE] = context.getString(R.string.repeat_mode_none);
-        labels[INDEX_ONE] = context.getString(R.string.repeat_mode_one);
-        labels[INDEX_ALL] = context.getString(R.string.repeat_mode_all);
-        labels[INDEX_PAUSE] = context.getString(R.string.repeat_mode_pause);
-        labels[INDEX_LIST] = context.getString(R.string.repeat_mode_pause_alt);
-        labels[INDEX_SHUFFLE] = context.getString(R.string.repeat_mode_shuffle);
-        labels[INDEX_REVERSE_LIST] = context.getString(R.string.repeat_mode_reverse_list);
+        // A click opens the list of modes, whichever one is on
+        Arrays.fill(labels, context.getString(R.string.action_repeat_mode));
         setLabels(labels);
     }
 

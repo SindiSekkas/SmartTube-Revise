@@ -262,6 +262,13 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         return mPlaybackMode;
     }
 
+    /** Whether something plays by itself after a single video ends: the next video or, on repeat, the same one again. */
+    public boolean isAutoplayEnabled() {
+        return mPlaybackMode != PlayerConstants.PLAYBACK_MODE_LIST
+                && mPlaybackMode != PlayerConstants.PLAYBACK_MODE_PAUSE
+                && mPlaybackMode != PlayerConstants.PLAYBACK_MODE_CLOSE;
+    }
+
     public boolean isAllSpeedEnabled() {
         return mIsAllSpeedEnabled;
     }
