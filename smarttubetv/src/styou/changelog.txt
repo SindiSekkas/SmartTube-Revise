@@ -1,4 +1,3 @@
-A video stops at its end and plays its original audio by default; the welcome screen asks about both
-Before the next video: a countdown with "Don't play", and an autoplay switch on the Up next card
-In the player: an audio track button for dubbed videos and an HDR switch
-Home, channels, search, settings and the player: over 30 fixes for jumps, flicker and lost focus
+A video no longer starts over at its end with autoplay off
+Playback mode in the player menu opens a list with the current mode marked, one press no longer switches it unseen
+The Autoplay switch on the Up next card always shows what is really on, and turns off repeat too
