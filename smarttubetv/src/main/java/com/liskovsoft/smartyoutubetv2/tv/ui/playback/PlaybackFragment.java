@@ -1306,6 +1306,11 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     }
 
     @Override
+    public boolean isSuggestionsSelected() {
+        return isControlsOverlayVisible() && getPlayerRowIndex() >= SUGGESTIONS_START_INDEX;
+    }
+
+    @Override
     public boolean isControlsShown() {
         return isControlsOverlayVisible() && getPlayerRowIndex() == 0;
     }
