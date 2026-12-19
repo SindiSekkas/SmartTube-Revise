@@ -1,3 +1,2 @@
-A video no longer starts over at its end with autoplay off
-Playback mode in the player menu opens a list with the current mode marked, one press no longer switches it unseen
-The Autoplay switch on the Up next card always shows what is really on, and turns off repeat too
+The next video no longer shows the chapters and suggestions of the previous one
+Since 0.4.1: a video no longer starts over at its end with autoplay off, and the Autoplay switch turns off repeat too
