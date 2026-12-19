@@ -21,7 +21,6 @@ import com.liskovsoft.smartyoutubetv2.common.R;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.BasePlayerController;
-import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerUI;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionCategory;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem;
@@ -594,7 +593,7 @@ public class PlayerUIController extends BasePlayerController {
         } else if (buttonId == R.id.action_afr) {
             applyAfr(buttonState);
         } else if (buttonId == R.id.action_repeat) {
-            applyRepeatMode(buttonState);
+            showPlaybackModeDialog(); // pick by name: cycling turned "play continuously" into "repeat current" unseen
         } else if (buttonId == R.id.action_channel) {
             openChannel();
         } else if (buttonId == R.id.action_playback_queue) {
@@ -1067,17 +1066,6 @@ public class PlayerUIController extends BasePlayerController {
         getPlayer().setButtonState(R.id.action_afr, buttonState == PlayerUI.BUTTON_OFF ? PlayerUI.BUTTON_ON : PlayerUI.BUTTON_OFF);
     }
 
-    private void applyRepeatMode(int buttonState) {
-        if (getPlayer() == null) {
-            return;
-        }
-
-        int nextMode = getNextRepeatMode(buttonState);
-
-        getPlayerData().setPlaybackMode(nextMode);
-        getPlayer().setButtonState(R.id.action_repeat, nextMode);
-    }
-
     private void showPlaybackModeDialog() {
         if (getPlayer() == null) {
             return;
@@ -1091,13 +1079,6 @@ public class PlayerUIController extends BasePlayerController {
         AppDialogPresenter settingsPresenter = getAppDialogPresenter();
         settingsPresenter.appendRadioCategory(category.title, category.options);
         settingsPresenter.showDialog();
-    }
-
-    private int getNextRepeatMode(int buttonState) {
-        Integer[] modeList = {PlayerConstants.PLAYBACK_MODE_ALL, PlayerConstants.PLAYBACK_MODE_ONE, PlayerConstants.PLAYBACK_MODE_SHUFFLE,
-                PlayerConstants.PLAYBACK_MODE_LIST, PlayerConstants.PLAYBACK_MODE_REVERSE_LIST, PlayerConstants.PLAYBACK_MODE_PAUSE, PlayerConstants.PLAYBACK_MODE_CLOSE};
-        int nextMode = Helpers.getNextValue(modeList, buttonState);
-        return nextMode;
     }
 
     private void reorderSubtitles(List<FormatItem> subtitleFormats) {

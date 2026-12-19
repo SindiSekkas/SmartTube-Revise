@@ -89,7 +89,7 @@ public class WelcomeView extends LinearLayout {
         autoplay.setOptions(new CharSequence[] {
                 context.getString(R.string.you_onboarding_autoplay_stop),
                 context.getString(R.string.you_onboarding_autoplay_next)
-        }, isAutoplay() ? 1 : 0);
+        }, PlayerData.instance(context).isAutoplayEnabled() ? 1 : 0);
         // Stop: a single video stops at its end, a playlist still goes on.
         autoplay.setOnSelectListener(index -> PlayerData.instance(context).setPlaybackMode(
                 index == 1 ? PlayerConstants.PLAYBACK_MODE_ALL : PlayerConstants.PLAYBACK_MODE_LIST));
@@ -231,11 +231,6 @@ public class WelcomeView extends LinearLayout {
                 mDub.getChildAt(currentDub()).requestFocus();
             }
         });
-    }
-
-    private boolean isAutoplay() {
-        int mode = PlayerData.instance(getContext()).getPlaybackMode();
-        return mode == PlayerConstants.PLAYBACK_MODE_ALL || mode == PlayerConstants.PLAYBACK_MODE_SHUFFLE;
     }
 
     /**
