@@ -344,7 +344,10 @@ public class SplashPresenter extends BasePresenter<SplashView> {
         // No passwd or the app already started
         if (password == null || getViewManager().getTopView() != null) {
             onSuccess.run();
-            getView().finishView(); // critical part, fix black screen on app exit
+            // Critical part, fix black screen on app exit.
+            // Not right away: an activity that finishes in its onCreate() leaves the one it has just brought back
+            // (the open player) without the input focus, so the remote is dead and the system reports an ANR.
+            Utils.post(getView()::finishView);
         } else {
             SimpleEditDialog.showPassword(
                     getContext(),
