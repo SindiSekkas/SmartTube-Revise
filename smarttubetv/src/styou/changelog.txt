@@ -1,2 +1,2 @@
-The remote no longer stops working when a video or the app is opened from outside while the player is on screen
-Since 0.4.1: the next video shows its own chapters and suggestions, and a video no longer starts over at its end with autoplay off
+With autoplay on, the same video no longer starts over instead of the next one: a repeat mode left on by an older version is switched to autoplay once
+When repeat is on, the switch on the Up next card says "Repeat", not "Autoplay"
