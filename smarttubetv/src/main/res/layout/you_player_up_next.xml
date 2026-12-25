@@ -159,6 +159,7 @@
                         android:paddingRight="10dp">
 
                         <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+                            android:id="@+id/you_player_next_autoplay_label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/you_player_autoplay"
