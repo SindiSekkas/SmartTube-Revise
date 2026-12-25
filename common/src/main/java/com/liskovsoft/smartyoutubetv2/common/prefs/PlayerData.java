@@ -102,6 +102,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     private boolean mIsLegacyCodecsForced;
     private boolean mIsAudioDelayEnabled;
     private boolean mIsSafeDefaultsApplied;
+    private boolean mIsStuckRepeatFixed;
 
     private static class SpeedItem {
         public String channelId;
@@ -862,6 +863,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         mIsVideoFlipEnabled = Helpers.parseBoolean(split, 61, false);
         mIsAudioDelayEnabled = Helpers.parseBoolean(split, 62, false);
         mIsSafeDefaultsApplied = Helpers.parseBoolean(split, 63, false);
+        mIsStuckRepeatFixed = Helpers.parseBoolean(split, 64, false);
 
         if (speeds != null) {
             for (String speedSpec : speeds) {
@@ -879,6 +881,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         }
 
         applySafeDefaultsOnce();
+        fixStuckRepeatOnce();
     }
 
     /**
@@ -904,6 +907,23 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         persistState();
     }
 
+    /**
+     * Up to 0.4.0 a press on "Play videos continuously" in the player menu switched to repeat unseen, and the
+     * autoplay switch didn't tell them apart. Once, such a repeat goes back to autoplay; one picked later stays.
+     */
+    private void fixStuckRepeatOnce() {
+        if (mIsStuckRepeatFixed) {
+            return;
+        }
+
+        if (mPlaybackMode == PlayerConstants.PLAYBACK_MODE_ONE) {
+            mPlaybackMode = PlayerConstants.PLAYBACK_MODE_ALL;
+        }
+
+        mIsStuckRepeatFixed = true;
+        persistState();
+    }
+
     public void persistNow() {
         Utils.post(mPersistStateInt);
     }
@@ -924,7 +944,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
                 mIsNumberKeySeekEnabled, mIsSkip24RateEnabled, mAfrPauseMs, mIsLiveChatEnabled, mLastSubtitleFormats, mLastSpeed, mRotationAngle,
                 mZoomPercents, mPlaybackMode, mAudioLanguage, mSubtitleLanguage, mEnabledSubtitlesPerChannel, mIsSubtitlesPerChannelEnabled,
                 mIsSpeedPerChannelEnabled, Helpers.mergeArray(mSpeeds.values().toArray()), mPitch, mIsSkipShortsEnabled, mLastAudioLanguages,
-                mIsVideoFlipEnabled, mIsAudioDelayEnabled, mIsSafeDefaultsApplied
+                mIsVideoFlipEnabled, mIsAudioDelayEnabled, mIsSafeDefaultsApplied, mIsStuckRepeatFixed
         ));
     }
 

@@ -14,6 +14,7 @@ import androidx.leanback.widget.PlaybackControlsRow;
 import androidx.leanback.widget.RowPresenter;
 import com.liskovsoft.googlecommon.common.helpers.ServiceHelper;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouFormat;
@@ -60,6 +61,7 @@ public class UpNextRowPresenter extends RowPresenter {
         final View mNextCancel;
         final View mAutoplay;
         final View mAutoplayKnob;
+        final TextView mAutoplayLabel;
         PlaybackControlsRow mControlsRow;
         UpNextRow mRow;
         private int mShownSeconds = -1;
@@ -89,6 +91,7 @@ public class UpNextRowPresenter extends RowPresenter {
             mNextCancel = view.findViewById(R.id.you_player_next_cancel);
             mAutoplay = view.findViewById(R.id.you_player_next_autoplay);
             mAutoplayKnob = view.findViewById(R.id.you_player_next_autoplay_knob);
+            mAutoplayLabel = view.findViewById(R.id.you_player_next_autoplay_label);
 
             float radius = YouViews.dp(view.getContext(), 1.5f);
             YouViews.clipRound(view.findViewById(R.id.you_player_now_track), radius);
@@ -112,6 +115,10 @@ public class UpNextRowPresenter extends RowPresenter {
             if (mAutoplay.isActivated() != isAutoplay(view)) {
                 showAutoplay(!mAutoplay.isActivated(), true);
             }
+
+            // On repeat the next video never comes: the switch says so instead of "Autoplay"
+            boolean isRepeat = PlayerData.instance(view.getContext()).getPlaybackMode() == PlayerConstants.PLAYBACK_MODE_ONE;
+            mAutoplayLabel.setText(isRepeat ? R.string.you_player_repeat : R.string.you_player_autoplay);
         }
 
         /** "Next in 8 s" while the next video counts down, "Up next" otherwise; the text changes once a second at most. */
