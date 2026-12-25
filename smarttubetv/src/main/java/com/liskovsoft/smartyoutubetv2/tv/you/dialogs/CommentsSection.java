@@ -15,7 +15,7 @@ import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.CommentsReceiver;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.chat.ChatItemMessage;
-import com.liskovsoft.smartyoutubetv2.tv.you.widget.YouDrawables;
+import com.liskovsoft.smartyoutubetv2.tv.you.channel.AvatarView;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -200,11 +200,6 @@ final class CommentsSection {
         return name.replace("@", "").replace(" ", "").toLowerCase();
     }
 
-    private static String initial(String name) {
-        String trimmed = name != null ? name.replace("@", "").trim() : "";
-        return trimmed.isEmpty() ? "" : trimmed.substring(0, trimmed.offsetByCodePoints(0, 1)).toUpperCase();
-    }
-
     private static final class Backup implements CommentsReceiver.Backup {
         final List<CommentItem> items;
         final int selected;
@@ -251,11 +246,9 @@ final class CommentsSection {
         @Override
         public void bind(View view) {
             String name = mItem.getAuthorName();
-            int[] tint = YouDrawables.tintFor(mContext, name);
-            TextView avatar = view.findViewById(R.id.you_dialog_avatar);
-            avatar.setText(initial(name));
-            avatar.setTextColor(tint[1]);
-            avatar.setBackground(YouDrawables.oval(tint[0]));
+            // Without the "@" of a handle, which has no initial
+            ((AvatarView) view.findViewById(R.id.you_dialog_avatar))
+                    .bind(name != null ? name.replace("@", "") : null, mItem.getAuthorPhoto());
 
             ((TextView) view.findViewById(R.id.you_dialog_title)).setText(name);
             ((TextView) view.findViewById(R.id.you_dialog_value)).setText(mItem.getPublishedDate());

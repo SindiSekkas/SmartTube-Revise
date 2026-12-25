@@ -12,14 +12,10 @@
     android:paddingRight="17dp"
     android:paddingBottom="16dp">
 
-    <com.liskovsoft.smartyoutubetv2.tv.you.widget.YouText
+    <com.liskovsoft.smartyoutubetv2.tv.you.channel.AvatarView
         android:id="@+id/you_dialog_avatar"
         android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:gravity="center"
-        android:maxLines="1"
-        android:textSize="8.5sp"
-        app:youFont="display" />
+        android:layout_height="24dp" />
 
     <LinearLayout
         android:layout_width="0dp"

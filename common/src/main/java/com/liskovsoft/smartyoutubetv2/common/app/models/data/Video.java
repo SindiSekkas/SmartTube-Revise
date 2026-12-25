@@ -93,6 +93,7 @@ public final class Video {
     public String likeCount;
     public String dislikeCount;
     public String subscriberCount;
+    public String authorImageUrl;
     public float volume = 1.0f;
     public boolean deArrowProcessed;
     public boolean isLiveEnd;
@@ -774,6 +775,7 @@ public final class Video {
         likeCount = metadata.getLikeCount();
         dislikeCount = metadata.getDislikeCount();
         subscriberCount = metadata.getSubscriberCount();
+        authorImageUrl = metadata.getAuthorImageUrl();
         notificationStates = metadata.getNotificationStates();
         author = metadata.getAuthor();
         durationMs = metadata.getDurationMs();

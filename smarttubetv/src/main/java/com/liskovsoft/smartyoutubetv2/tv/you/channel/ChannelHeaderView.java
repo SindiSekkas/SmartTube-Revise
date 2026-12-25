@@ -36,8 +36,8 @@ import java.util.List;
 import io.reactivex.disposables.Disposable;
 
 /**
- * Channel header of Channel.dc.html. It shows what the data has: the name, the picture of a channel
- * item (initials otherwise), the handle, the subscriber count and the subscription. A channel opened
+ * Channel header of Channel.dc.html. It shows what the data has: the name, the channel's
+ * picture (initials otherwise), the handle, the subscriber count and the subscription. A channel opened
  * from a video that hasn't been loaded yet reads those details from the video page, the way the
  * video menu does before it offers to subscribe.
  */
@@ -97,7 +97,7 @@ public class ChannelHeaderView extends LinearLayout {
             name = mChannelId;
         }
         mName.setText(name);
-        mAvatar.bind(name, channel != null && channel.isChannel() ? channel.getCardImageUrl() : null);
+        mAvatar.bind(name, channel == null ? null : channel.isChannel() ? channel.getCardImageUrl() : channel.authorImageUrl);
 
         CharSequence meta = createMeta(channel);
         mMeta.setText(meta);
