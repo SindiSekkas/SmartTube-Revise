@@ -1,2 +1,4 @@
 With autoplay on, the same video no longer starts over instead of the next one: a repeat mode left on by an older version is switched to autoplay once
 When repeat is on, the switch on the Up next card says "Repeat", not "Autoplay"
+Comments and channel pages show real profile pictures
+With seek confirmation on, OK after a seek hides the player controls right away
