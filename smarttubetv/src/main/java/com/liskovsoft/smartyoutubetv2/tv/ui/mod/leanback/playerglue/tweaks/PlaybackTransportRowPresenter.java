@@ -461,10 +461,7 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             mTopEdge.setOnFocusChangeListener((v, hasFocus) -> {
                 if (hasFocus) {
                     mTopEdge.clearFocus();
-
-                    if (mTopEdgeFocusListener != null && mTopEdgeFocusListener.get() != null) {
-                        mTopEdgeFocusListener.get().onTopEdgeFocused();
-                    }
+                    hideControls();
                 }
             });
             mProgressBar = (SeekBar) rootView.findViewById(R.id.playback_progress);
@@ -528,6 +525,7 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
                             }
                             if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
                                 stopSeek(false);
+                                hideControls(); // MOD: the position is confirmed, back to the video
                             }
                             // Fix: is video is paused previously then you should click OK twice to play
                             return mIsPlaying; // use pause toggle handler only if playback is paused
@@ -903,6 +901,13 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
 
         void setPlay(boolean play) {
             mIsPlaying = play;
+        }
+
+        /** The listener hides the controls, whether the focus went past the top edge or a seek was confirmed. */
+        private void hideControls() {
+            if (mTopEdgeFocusListener != null && mTopEdgeFocusListener.get() != null) {
+                mTopEdgeFocusListener.get().onTopEdgeFocused();
+            }
         }
 
         void setTopEdgeFocusListener(TopEdgeFocusListener listener) {
